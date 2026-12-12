@@ -283,6 +283,58 @@ Topics searched for this component across the whole field, and the confirmed pap
 | CNN Architectures and Feature Extraction Methods for EEG Imaginary Speech Recognition | 2022 |  |
 | Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity | 2025 |  |
 
+## inner-speech-decoder-tested-on-self-generated-content
+
+- Table: [`inner-speech-decoder-tested-on-self-generated-content.csv`](inner-speech-decoder-tested-on-self-generated-content.csv) (5595 slot-filled, 18 pattern match, usual design in 32, 10 read in full)
+- Inclusion rule: Decoders of inner, imagined or covert speech content from any recording (scalp EEG, MEG, fMRI, fNIRS, EMG, ECoG, sEEG, intracortical): (1) all earlier decoders whose title names imagined, covert, inner, silent or subvocal speech, speech imagery or yes/no thoughts, screened study by study; (2) keyword matches for self-generated, spontaneous, freely chosen, uncued or uninstructed inner speech and covert generation in the main text of the whole collection; (3) the inner-speech decoders the target cites; (4) a counterexample search for cross-task transfer and for yes/no answer decoders. Design compared: where the test items come from and what the decoder was trained on (A: items chosen by the participant under identical cues and reported, decoder trained only on cued trials; B: decoder trained on another cued task such as overt, mimed or whispered speech and applied to cued inner speech; C: cued inner speech trained and tested on the same task, including yes/no answers fixed by the question; D: self-chosen content trained and tested on that same task; E: trained on known-answer questions and applied to open questions without verified labels). Boundary: reviews, activation or phenomenology studies without a decoder, overt-only and perception-only decoders are excluded; versions of one study count once. Prior = first public before 2020-11; [concurrent] 2020-11 to 2021-11 (target first public 2021-05); [later] after 2021-11.
+- Used in: [A note on decoding elicited and self-generated inner speech](../../reviews/a-note-on-decoding-elicited-and-self-generated-inner-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data | 2026 |  |
+| Decoding silent reading from non-invasive EEG | 2026 |  |
+| Progressive transfer learning Unifies Multi-Corpus EEG for robust and scalable Imagined-Speech decoding |  |  |
+| Neural representations of the content and production of human vocalization | 2022 |  |
+| Representation of verbal thought in motor cortex and implications for speech neuroprostheses | 2024 |  |
+| Towards decoding inner speech from EEG and MEG | 2025 |  |
+| What Was I Thinking? Using Multi-Voxel Pattern Analysis to Identify Shared Neural Representations Between External and Internal Speech | 2017 |  |
+| Can we decode phonetic features in inner speech using surface electromyography? | 2020 |  |
+| Comparison of Lightweight EEG Pipelines for Silent Speech Interfaces | 2026 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Detecting Silent Vocalizations in a Locked-In Subject | 2015 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech | 2016 |  |
+| ICA-Based Imagined Conceptual Words Classification on EEG Signals | 2017 |  |
+| Simulation Experiment of BCI Based on Imagined Speech EEG Decoding | 2017-05 |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface | 2018 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals | 2018-09 |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Decoding covert speech for intuitive control of brain-computer | 2019 |  |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG | 2019-04 |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning | 2019-04 |  |
+| Decoding Imagined Speech and Computer Control using Brain Waves | 2019-11 |  |
+| A BCI based Smart Home System Combined with Event-related Potentials and Speech Imagery Task | 2020 |  |
+| Continuous Silent Speech Recognition using EEG | 2020-02 |  |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG | 2020-03 |  |
+| Decoding Imagined Speech using Wavelet Features and Deep Neural Networks | 2020-03 |  |
+| Classification of Imagined Speech Using Siamese Neural Network | 2020-08 |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques | 2020-10 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG | 2020 |  |
+| Classify Imaginary Mandarin Tones with Cortical EEG Signals | 2020-10 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset | 2020-10 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+
 ## inner-speech-sentence-decoding
 
 - Table: [`inner-speech-sentence-decoding.csv`](inner-speech-sentence-decoding.csv) (5595 slot-filled, 1053 pattern match, usual design in 69, 6 read in full)
