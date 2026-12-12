@@ -100,12 +100,12 @@ Accuracy degrades without user-specific fine-tuning (about 40% WER) and when gla
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
+- [HPSpeech: Silent Speech Interface for Commodity Headphones](../hpspeech-silent-speech-interface-for-commodity-headphones/) (2023). First silent-command interface using an over-ear headphone's own speakers: about 90% on 8 music commands per user, but with exaggerated mouthing, added microphones and noise cancellation off.
 - [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER cuts cloud-ASR WER on whisper from 44.7% to 26.7%, with no shared test against earlier converters; pair-free training was not new, and a recognizer fine-tuned on whisper gets 13.8%.
 - [Transcranial Magnetic Stimulation Facilitates Neural Speech Decoding](../transcranial-magnetic-stimulation-facilitates-neural-speech-decoding/) (2024). Reports only Bayes factors for differences between stimulation sites, with no absolute decoding accuracy; 2 of 14 tests reach 3, so the claim that TMS helps decoding is not shown.
 - [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 - [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
-- [Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor](../machine-learning-methods-for-automatic-silent-speech-recognition-using-a-wearable-graphene-strain-ga/) (2022). Below the field at publication: 55% on 15 words from one throat strain gauge and one person, where EMG had reached 95.13% on 65 words. Voiced or mouthed is never stated.
 
 ---
 

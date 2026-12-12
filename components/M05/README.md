@@ -349,7 +349,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ear-worn-sensor-speech-production-decoding.csv`](ear-worn-sensor-speech-production-decoding.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Decoders of produced speech (silently articulated, attempted, imagined, whispered or murmured words or sentences) whose sensors are worn at, in or around the ear (ear-EEG, around-ear arrays, earphone, earbud or headphone electrodes or acoustic sensors), any signal. Boundary: perception and auditory-attention decoding, speech enhancement, non-speech BCIs, reviews, datasets without a decoder and studies that only mention ear-EEG are excluded; versions count once; first public within six months of 2026-04 is concurrent.
-- Used in: [Large-scale training data enhances silent speech decoding with around-ear EEG](../../reviews/large-scale-training-data-enhances-silent-speech-decoding-with-around-ear-eeg/)
+- Used in: [HPSpeech: Silent Speech Interface for Commodity Headphones](../../reviews/hpspeech-silent-speech-interface-for-commodity-headphones/), [Large-scale training data enhances silent speech decoding with around-ear EEG](../../reviews/large-scale-training-data-enhances-silent-speech-decoding-with-around-ear-eeg/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
