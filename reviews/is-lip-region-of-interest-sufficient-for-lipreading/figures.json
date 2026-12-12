@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRS3 TED talks, voiced"
+     ],
+     "field": "Recorded speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged; public benchmark."
+    },
+    "M02": {
+     "choice": [
+      "Audio-visual cluster targets; text labels"
+     ],
+     "field": "Paired audio and text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pretraining targets from audio-visual clusters, as in the baseline."
+    },
+    "M03": {
+     "choice": [
+      "AV-HuBERT, one extra iteration on face-derived targets"
+     ],
+     "field": "Self-supervised audio-visual pretraining",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Starts from a lip-trained checkpoint; the extra iteration is not matched for the lip model."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, video only at test"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Whole face, 96×96, unaligned"
+     ],
+     "field": "Mouth or lip RoI (mentions), of 308 prior",
+     "n": 308,
+     "matched": 254,
+     "verdict": "ahead",
+     "note": "Face beats lip RoI at 30 h and 433 h with matched targets; region, alignment and resolution confounded."
+    },
+    "M06": {
+     "choice": [
+      "ResNet-18 + BASE transformer, seq2seq"
+     ],
+     "field": "Conformer or transformer encoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Baseline architecture unchanged."
+    },
+    "M07": {
+     "choice": [
+      "Subword decoder, no LM stated"
+     ],
+     "field": "No external LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M08": {
+     "choice": [
+      "English text"
+     ],
+     "field": "Word strings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "LRS3 test, one run per cell"
+     ],
+     "field": "LRS3 test WER",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No spread; matters only for the 57.1% against 57.8% from-scratch claim."
+    },
+    "M13": {
+     "choice": [
+      "Saving claimed, not measured"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Pipeline saving and identity leakage not measured."
+    }
+   }
+  }
+ ]
+}

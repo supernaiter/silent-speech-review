@@ -1,0 +1,27 @@
+{
+ "target": "arxiv-2205.14295",
+ "first_public": "2022-05",
+ "slots": {
+  "changed": [
+   "M05"
+  ],
+  "incidental": [],
+  "baseline_lineage": "AV-HuBERT BASE (Shi et al. 2022) for M01-M04, M06-M12"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reuse": "components/M05/visual-speech-roi-selection.json (published, appended under slug-suffixed keys)",
+   "inclusion_rule": "Lip-reading decoders classified by the facial region fed to the visual front end (aligned mouth or lip RoI, face-track centre crop, whole face) and by self-supervised pretraining; full-face tracking followed by a mouth crop counts as a mouth RoI; mentions are not designs.",
+   "pattern": "see published topic",
+   "design_regex": {
+    "mouth_roi": "mouth (region|area|roi|image|sub-?image)|lip (region|area|roi|image)s?|region[- ]of[- ]interest|\\bROI\\b",
+    "whole_face": "(whole|full|entire|complete)[- ]face",
+    "extraoral": "extra-?oral|beyond the lips|upper face|cheeks?",
+    "self_supervised": "self-?supervis"
+   },
+   "metric": "LRS3 visual-only WER (lower is better)"
+  }
+ ]
+}
