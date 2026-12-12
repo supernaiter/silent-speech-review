@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2404.05466",
+ "changed": [
+  "M05",
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "ChatCLR Task 2 free-talk Mandarin video, far-field camera.",
+  "M02": "No training-only supervision.",
+  "M03": "Augmentation, speed perturbation and fine-tuning recipe of the CNVSRC 2023 system.",
+  "M04": "Voiced conversational speech, offline.",
+  "M08": "Chinese character transcript.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Challenge transcripts.",
+  "M12": "One CER per system, challenge evaluation set.",
+  "M13": "Parameter counts only."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reuse": "components/M05/visual-speech-roi-selection.json",
+   "inclusion_rule": "Lip-reading and AVSR decoders of the shared sentence-level population dated against 2024-04, classified by whether they compare region coverage, size the region from the detected face, or fuse systems trained on different coverages.",
+   "metric": "ChatCLR Task 2 eval CER"
+  },
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-encoder-architecture",
+   "reuse": "components/M06/sentence-lipreading-encoder-architecture.json",
+   "inclusion_rule": "Same population, classified by the temporal encoder named (recurrent, Transformer, Conformer, Branchformer family).",
+   "metric": "single-system ChatCLR eval CER"
+  },
+  {
+   "slot": "M07",
+   "topic": "avsr-rover-system-combination",
+   "reuse": "components/M07/avsr-rover-system-combination.json",
+   "inclusion_rule": "Same population, classified by use-time combination of several recognisers' outputs and whether the members are visual-only.",
+   "metric": "ChatCLR eval CER after combination"
+  }
+ ]
+}

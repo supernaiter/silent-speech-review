@@ -50,7 +50,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-rover-system-combination.csv`](avsr-rover-system-combination.csv) (119 slot-filled, 5 pattern match, 2 read in full)
 - Inclusion rule: AVSR decoders of the shared lip-reading population (257 unique AVSR studies, target excluded), classified by whether the full text names ROVER (recogniser output voting) to combine the outputs of several recognisers at use time; prior and [concurrent] hits read and classified as used or mentioned. Boundary: single-system and combined scores are kept apart; system membership not stated is recorded as not stated; related-work mentions alone do not count as use.
-- Used in: [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../../reviews/mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/)
+- Used in: [Enhancing Lip Reading with Multi-Scale Video and Multi-Encoder](../../reviews/enhancing-lip-reading-with-multi-scale-video-and-multi-encoder/), [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../../reviews/mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/)
 
 ## avsr-separate-recognizer-hypothesis-composition
 
