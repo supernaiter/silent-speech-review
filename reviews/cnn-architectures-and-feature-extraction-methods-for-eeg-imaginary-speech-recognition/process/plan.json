@@ -1,0 +1,42 @@
+{
+ "target": "pmc-9268757-eeg-cnn-imagined",
+ "first_public": "2022-06",
+ "date_basis": "Sensors 22(13):4679, received 4 April 2022, published online 21 June 2022; no earlier version found",
+ "window": "prior before 2021-12; [concurrent] 2021-12 to 2022-12; [later] after 2022-12",
+ "setting": "decoders of imagined speech from electrophysiological recordings (M06); KARA ONE imagined-speech decoders (M12)",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "KARA ONE protocol: prompt shown and heard, 5-s imagery, then overt speech.",
+  "M02": "Class labels, softmax output.",
+  "M03": "One model trained on eight pooled subjects; Adam, learning rate 0.0001.",
+  "M04": "Cued imagined speech of 7 phonemes and 4 words, offline.",
+  "M05": "62 EEG channels of KARA ONE at 1 kHz; 60-Hz notch only; six sessions and noisy trials removed by visual inspection.",
+  "M07": "None (closed set of 11).",
+  "M08": "Class label.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cued prompt identity.",
+  "M13": "Offline; 1.8 ms per decision on a laptop CPU."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-connectivity-feature-decoder",
+   "inclusion_rule": "see audit inclusion_rule_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition",
+   "design_field": "cross-channel estimator as decoder input",
+   "metric": "accuracy, 11 KARA ONE prompts"
+  },
+  {
+   "slot": "M12",
+   "topic": "kara-one-imagined-speech-cross-subject-test",
+   "inclusion_rule": "see audit inclusion_rule_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition",
+   "design_field": "test-trial separation from training",
+   "metric": "accuracy, 11 KARA ONE prompts"
+  }
+ ]
+}
