@@ -1,0 +1,34 @@
+{
+ "target": "arxiv-1803.04840",
+ "changed": [
+  "M06",
+  "M13"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "TCD-TIMIT corpus",
+  "M02": "TCD-TIMIT forced-alignment labels",
+  "M03": "separate pretraining then joint fine-tuning (Chung et al. 2017 lineage)",
+  "M04": "additive-noise AVSR testing",
+  "M05": "MFCC audio and mouth-crop video",
+  "M07": "none",
+  "M08": "phone labels",
+  "M11": "TCD-TIMIT alignments"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "inclusion_rule": "AVSR decoders labelled by how the two streams are combined; the target's class is a trained network weighting the streams' learned features from those features",
+   "metric": "phone accuracy or WER in noise"
+  },
+  {
+   "slot": "M13",
+   "topic": "lipreading-compute-cost-reporting",
+   "inclusion_rule": "lip-reading and AVSR decoders labelled by reported inference cost: FLOPs, parameters or model size, timing on named hardware",
+   "metric": "FLOPs, MB, FPS"
+  }
+ ]
+}

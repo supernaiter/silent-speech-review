@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: its TCD-TIMIT phone scores use reference segment boundaries, unlike the baseline it beats. Its compute-and-memory accounting led lip reading; its attention fusion did not.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Audio-visual phone recognition on the TCD-TIMIT lipspeaker subset, clean audio and additive white noise at 0 dB",
+  "paper": "75.70% clean and 58.55% at 0 dB, scored as the label of the midpoint frame of each force-aligned reference phone segment [@vankeirsbilck2018resource]",
+  "prior_best": "59% and 44% from the TCD-TIMIT HMM audio-visual baseline [@harte2015tcdtimit], as listed by the paper; an HMM system, not stated to be scored on the same segments",
+  "today": null,
+  "basis": "The paper classifies segments whose boundaries come from forced alignment of the reference transcript, while the baseline it beats is an HMM system, so the margin does not rank the system, and no later work reports this segment-classification protocol on the lipspeaker subset."
+ },
+ "position": "The headline has no shared measure: 75.70% phone accuracy with clean audio and 58.55% at 0 dB white noise on the TCD-TIMIT lipspeakers score the midpoint frame of each force-aligned reference phone segment, while the 59% and 44% it beats come from the corpus paper's HMM baseline [@vankeirsbilck2018resource; @harte2015tcdtimit], so the \"over 14 percentage points\" claim does not rank the system, and no later result uses this protocol. The component that leads its field is cost accounting (M13): FLOPs and model size tabulated against accuracy for every candidate network, which none of 132 earlier lip-reading and AVSR decoders reports (Appendix). The attention fusion (M06) is standard: a trained network setting per-frame stream weights from stream confidence was published in 2014 [@abdelaziz2014dynamic], and the layout follows WLAS, as the authors say [@chung2017lrs]. Its 16.5-point gain at 0 dB over plain concatenation<!--calc--> is not matched for training, since only the attention network is described as retrained with noisy audio (§5). What stands is a careful cost-accuracy sweep; the robustness and state-of-the-art claims need a sequence-level test against a baseline scored the same way."
+}
