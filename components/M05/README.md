@@ -103,6 +103,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | 2025 |  |
 | Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces |  |  |
 
+## articulography-synthesis-sensing-comparison
+
+- Table: [`articulography-synthesis-sensing-comparison.csv`](articulography-synthesis-sensing-comparison.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that synthesize speech audio or acoustic synthesis parameters from measured point-tracking articulography (EMA coils, or magnets sensed by magnetometers as in PMA), classified by how the articulatory input is sensed and represented: one tracking device with its native output, two devices compared through one synthesizer, or input representations of one device compared (raw magnetometer field vs localized positions, position vs sensor orientation). Boundary: recognizers, acoustic-to-articulatory inversion, talking heads, model-only articulatory synthesizers, reviews and corpora excluded; versions merged by title; decoders the target cites are added when absent from the collection. Prior = first public before 2018-12 (target first public 2019-06, SLPAT 2019); [concurrent] 2018-12 to 2019-12; [later] after 2019-12.
+- Used in: [Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface](../../reviews/permanent-magnetic-articulograph-pma-vs-electromagnetic-articulograph-ema-in-articulation-to-speech/)
+
 ## attention-weight-eeg-channel-subset
 
 - Table: [`attention-weight-eeg-channel-subset.csv`](attention-weight-eeg-channel-subset.csv) (7329 slot-filled, 34 pattern match, usual design in 6, 2 read in full)
