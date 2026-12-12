@@ -4384,6 +4384,19 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG decoding studies (classification, text or speech decoding) that train a denoising diffusion model as part of the decoder, either jointly with a classifier, as a feature learner, or to generate training samples. Boundary: diffusion used only to synthesize EEG with no decoding result, reviews, and 'diffusion' in a non-generative sense (drift-diffusion, diffusion MRI) are excluded; versions of one study count once.
 - Used in: [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../../reviews/diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/), [Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia](../../reviews/lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia/), [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/)
 
+## discrete-visual-speech-unit-input-recognition
+
+- Table: [`discrete-visual-speech-unit-input-recognition.csv`](discrete-visual-speech-unit-input-recognition.csv) (7345 slot-filled, 1049 pattern match, usual design in 545, 4 read in full)
+- Inclusion rule: Lip-reading, VSR and AVSR studies (keyword matches on the processing description, unique studies, versions merged by title) dated against the target first public 2024-01 (prior before 2023-07-18; [concurrent] 2023-07-18 to 2024-07-18). A study counts as the design when its own recognizer or translator takes discretized visual or audio-visual speech units (clusters of self-supervised features, or a vector-quantised visual stream) as input. Boundary: discrete units used only as pre-training or synthesis targets, viseme vocabulary, quantised audio, related-work accounts and reference entries do not count; the earlier audio-only practice of discretized-input speech recognition is credited through the target Sec. 2.2.
+- Used in: [Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation](../../reviews/efficient-training-for-multilingual-visual-speech-recognition-pre-training-with-discretized-visual-s/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation |  |  |
+| Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing |  |  |
+| Robust LLM-based AVSR with Sparse Modality Alignment and Visual Unit-Guided Refinement | 2026 |  |
+| Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement |  |  |
+
 ## du-in-seeg-word-classifier-architecture
 
 - Table: [`du-in-seeg-word-classifier-architecture.csv`](du-in-seeg-word-classifier-architecture.csv) (7345 slot-filled, 6 pattern match, usual design in 3, 3 read in full)
