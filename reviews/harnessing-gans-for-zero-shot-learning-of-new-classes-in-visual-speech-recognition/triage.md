@@ -1,0 +1,12 @@
+# Triage: harnessing-gans-for-zero-shot-learning-of-new-classes-in-visual-speech-recognition
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted in part | Correct: character-level open-vocabulary lip readers (Chung et al. 2017, in the 145 prior decoders) and text-query keyword spotting (arXiv 1807.08469, 23 Jul 2018) reach unseen words without real examples, so the basis was wrong. The window stays set by month, as the reference labels are computed by month; 1807.08469 stays [concurrent] and the text now says it is six months and six days earlier. | Verdict sentence 2 rewritten; standing.basis and short narrowed to "new closed-set classes through generated training video"; Appendix states the window is set by month and labels the keyword-spotting work; linkedin.txt |
+| 2 | accepted | Checked v1 (29 Jan 2019), v2 (30 Jan 2019), v3 (11 Nov 2019): v1/v2 carry the values with reversed labels, no viseme-concatenation model and no Hindi; the labelled cold-start row with 17.5 first appears in v3 Table 2. | Verdict sentence 1; standing.paper; Appendix date line; extra.json fixed_version and verification_status; notes v9-v11 |
+| 3 | accepted | v1 Set 6 cells are XXX; v1 never mentions Hindi. Inference now leads with v4 Sec. 1 and OuluVS2 content; v1 described as a plan; generator-mismatch remark added. | Verdict sentence 5; claims bullet on Hindi; verification_status |
+| 4 | accepted | v1 Sec. 4 trains A2V1 (Oulu-digits) and A2V2 (digits plus sentences); A2V2 column blank. | claims bullet on v1 |
+| 5 | accepted in part | SLT 2018 abstract (DOI 10.1109/SLT.2018.8639698): pix2pix maps non-frontal OuluVS2 mouth images to frontal ones fed to a frontal-trained front-end, i.e. generated input at test time, not training; [concurrent], outside the collection. Added as a [concurrent] design, not counted as training on generated input. | M03 State of the art; Appendix [concurrent] line; audit dated_population concurrent |
+| 6 | accepted | 43.8% is top-1 error over 150 unseen LRW words with one example. | Verdict sentence 2; standing.basis |
+| 7 | accepted | Bounded to the topic studies and the later lip-reading keyword matches. | Verdict; M03 State of the art; Appendix "Later bound"; standing.basis; audit later_bound |
+| 8 | accepted | Model 1 at 0 seen classes has no training data; 13.3% is near chance. | Verdict sentence 1; claims bullet on "27%"; short |

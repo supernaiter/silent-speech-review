@@ -157,7 +157,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
 - [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream and two-way distillation: standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
 - [DualLip: A System for Joint Lip Reading and Generation](../duallip-a-system-for-joint-lip-reading-and-generation/) (2020). Below the best GRID result when published (2.71% vs 1.3% WER) and today (1.011%); its new idea, joint lip reading and generation on unpaired data, cuts 10%-data WER from 24.8% to 6.25%.
-- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
+- [Harnessing GANs for Zero-Shot Learning of New Classes in Visual Speech Recognition](../harnessing-gans-for-zero-shot-learning-of-new-classes-in-visual-speech-recognition/) (2020). First lip reader given new phrase classes through generated training video: 40% top-1 on 10 real phrases versus 13% untrained. Its 96% on new Hindi phrases rests on test videos of unstated origin.
 
 ---
 
