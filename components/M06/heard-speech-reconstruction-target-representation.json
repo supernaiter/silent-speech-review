@@ -1195,6 +1195,34 @@
    "loc": "Sec. IV-C; Table I",
    "quote": "chance level 1/18 ≈ 5.56%",
    "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "role": "prior",
+   "loc": "Methods, Stimulus reconstruction",
+   "quote": "Filters were obtained using normalized reverse correlation to minimize the mean squared error of the reconstructed spectrograms",
+   "by": "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.1001251",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "In this study a regularized linear regression algorithm was used to minimize the mean-square error between the original and reconstructed stimulus (see Materials and Methods).",
+   "by": "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks"
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "with phoneme error rate (PER) at 28.6%, and human listeners were able to recognize 71.6% of the words in the re-synthesized speech.",
+   "by": "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks"
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "role": "target",
+   "loc": "Sec. 3.1",
+   "quote": "over 272 sentences were 0.69 ± 0.14 for the DNN model, compared with 0.58 ± 0.16 for the linear model (p<0.001)",
+   "by": "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks"
   }
  ],
  "known_item_recall": {
@@ -1247,6 +1275,7 @@
  "used_by": [
   "reconstructing-speech-from-human-auditory-cortex",
   "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings",
+  "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks",
   "towards-reconstructing-intelligible-speech-from-the-human-auditory-cortex"
  ],
  "tally": {
@@ -2139,5 +2168,178 @@
   "sensor": "fMRI",
   "note": "ridge regression from voxel contrast maps to a 128-dimensional VAE latent trained on 182,000 Common Voice clips; Griffin-Lim waveform"
  },
- "deciding_priors_note_reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings": "Read: Akbari 2019 (heard ECoG, listener gender 80%), Park 2023 (fMRI natural sounds, pairwise identification, no speaker test), Mesgarani and Chang 2012 (speaker identity decoded from ECoG responses, not reconstructions), Berezutskaya 2022 (ECoG latent target), Faisal 2015 (MEG spectrogram reconstruction). Later: Mizuno 2026 (EEG speaker probing)."
+ "deciding_priors_note_reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings": "Read: Akbari 2019 (heard ECoG, listener gender 80%), Park 2023 (fMRI natural sounds, pairwise identification, no speaker test), Mesgarani and Chang 2012 (speaker identity decoded from ECoG responses, not reconstructions), Berezutskaya 2022 (ECoG latent target), Faisal 2015 (MEG spectrogram reconstruction). Later: Mizuno 2026 (EEG speaker probing).",
+ "inclusion_rule_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": "Human studies that decode an acoustic representation (spectrogram, envelope, modulation energy or sound spectrogram) from intracranial, MEG or EEG recordings made while the person hears speech or natural sound, classified by the decoder family: linear (reverse correlation, regularized or kernelized linear regression) or nonlinear network. Boundary: production, mimed or imagined speech, classification-only decoders, encoding-only analyses, behavioural studies, reviews, toolboxes and non-human recordings are excluded; versions of one study are merged by title; works the target cites are decided even without source text in the collection.",
+ "population_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "window": "prior = first public before 2015-03; [concurrent] 2015-03 to 2016-03; [later] after 2016-03 (target first public 2015-09, Interspeech 2015)",
+  "search": "keyword matches over main text of collection papers with index year 2016 or earlier or empty (neural-recording term, reconstruct/decode within eight words of spectrogram/envelope/spectrotemporal/acoustic, a listening term, at least two such matches): 56 keys; undated keys checked against their identifiers; plus the target's reference list",
+  "keys_screened": 56,
+  "prior_unique": 3,
+  "concurrent_unique": 1,
+  "later_unique_to_2016": 2,
+  "prior": {
+   "pasley2012": {
+    "pids": [
+     "doi-10.1371-journal.pbio.1001251",
+     "pmc-3269422-pasley",
+     "pmc-3269422-speechrecon"
+    ],
+    "first_public": "2012-01",
+    "sensor": "ECoG",
+    "decoder": "linear"
+   },
+   "mesgarani2012": {
+    "pids": [
+     "doi-10.1038-nature11020"
+    ],
+    "first_public": "2012-04",
+    "sensor": "ECoG",
+    "decoder": "linear"
+   },
+   "osullivan2014": {
+    "pids": [],
+    "first_public": "2014",
+    "sensor": "EEG",
+    "decoder": "linear",
+    "note": "cited by the target as ref. 5; no source text in the collection; envelope reconstruction for attention decoding"
+   }
+  },
+  "concurrent": {
+   "faisal2015": {
+    "pids": [
+     "arxiv-1507.05869"
+    ],
+    "first_public": "2015-07",
+    "sensor": "MEG",
+    "decoder": "linear (kernelized convolution model)",
+    "note": "environmental sounds"
+   }
+  },
+  "later_to_2016": {
+   "leonard2016": {
+    "pids": [
+     "pmc-5187421-restoration"
+    ],
+    "decoder": "linear"
+   },
+   "crosse2016": {
+    "pids": [
+     "doi-10.1523-jneurosci.1396-16.2016",
+     "oa-W2913918387"
+    ],
+    "decoder": "linear",
+    "note": "EEG envelope, audiovisual"
+   }
+  }
+ },
+ "decisions_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "pmc-3269422-pasley": "include: prior, linear decoder",
+  "pmc-3269422-speechrecon": "include: prior, linear decoder",
+  "doi-10.1371-journal.pbio.1001251": "include: prior, linear decoder",
+  "doi-10.1038-nature11020": "include: prior, linear decoder",
+  "arxiv-1507.05869": "include: concurrent, linear decoder",
+  "isca-yang15c_interspeech": "target",
+  "pmc-5187421-restoration": "include: later, linear decoder",
+  "doi-10.1523-jneurosci.1396-16.2016": "include: later, linear decoder",
+  "oa-W2913918387": "include: later, linear decoder",
+  "doi-10.3389-fneng.2014.00014": "exclude: production speech",
+  "pmc-4034498-overtcovert": "exclude: production speech",
+  "pmc-4034498-spectemp": "exclude: production speech",
+  "doi-10.25777-he41-jj63": "exclude: production speech",
+  "pmc-4166154-vowelvsmc": "exclude: production speech",
+  "pmc-4464168-brain2text": "exclude: production speech",
+  "pmc-4464168-brain2text15": "exclude: production speech",
+  "doi-10.3389-fnins.2015.00217": "exclude: production speech",
+  "pmc-3127251-tempo": "exclude: perception model, no neural decoder",
+  "pmc-3839250-landmark": "exclude: entrainment analysis, no acoustic decoder",
+  "pmc-4424044-cogmotor": "exclude: review",
+  "doi-10.3389-fnins.2016.00429": "exclude: review",
+  "pmc-5037201-herffrev": "exclude: review",
+  "arxiv-2009.02110": "exclude: review",
+  "doi-10.1109-access.2020.3026579": "exclude: review",
+  "pmc-5127806-mtrf": "exclude: toolbox",
+  "pmc-5031534-nsr": "exclude: heard speech, phoneme classification, no acoustic output",
+  "pmc-5031534-phoneme": "exclude: heard speech, phoneme classification, no acoustic output",
+  "doi-10.1088-1741-2560-13-5-056004": "exclude: heard speech, phoneme classification, no acoustic output",
+  "doi-10.1016-j.csl.2016.02.002": "exclude: non-neural signal",
+  "arxiv-2112.04748": "exclude: non-neural signal",
+  "arxiv-1811.02480": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2310.04644": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2501.04844": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2501.10402": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2507.07526": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2508.03166": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2512.03458": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2512.04618": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2512.22146": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2602.22597": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2603.12279": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "arxiv-2609-31997-meglm": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1016-j.celrep.2024.114924": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1038-s41586-019-1119-1": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1038-s41586-025-09127-3": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1088-1741-2552-ab0c59": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1101-2023.09.16.558028": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1101-2024.03.16.585337": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1101-2024.12.16.628596": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1101-478644": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "doi-10.1162-imag.a.146": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "isca-angrick20_interspeech": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "isca-cantisani23_interspeech": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "isca-lee24c_interspeech": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "isca-macintyre23_interspeech": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "isca-zhou20_interspeech": "exclude: first public after 2016 (empty index year, date from identifier)",
+  "ref:osullivan2014": "include: prior, linear decoder (cited by the target, ref. 5)",
+  "ref:mesgarani2009": "exclude: non-human (ferret), cited by the target, ref. 2",
+  "ref:stanley1999": "exclude: non-human visual reconstruction, cited by the target, ref. 15",
+  "ref:fairhall2001": "exclude: non-human, cited by the target, ref. 1"
+ },
+ "design_counts_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "cutoff": "prior (first public before 2015-03)",
+  "population": 3,
+  "linear_decoder": {
+   "n": 3,
+   "of": 3
+  },
+  "nonlinear_network_decoder": {
+   "n": 0,
+   "of": 3
+  },
+  "tier": "keyword matches, classified per study",
+  "concurrent": {
+   "linear_decoder": 1,
+   "nonlinear_network_decoder": 0,
+   "of": 1
+  }
+ },
+ "usual_approach_at_target_time_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "design": "linear decoder (normalized reverse correlation or regularized linear regression) to a spectrogram or envelope",
+  "n": 3,
+  "matched": 3,
+  "population": 3,
+  "tier": "pattern match"
+ },
+ "recall_check_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "pattern": "neural network, deep belief net, multilayer perceptron or nonlinear regression within 15 words of spectrogram, envelope, acoustic, formant or spectral features, in main texts with at least three neural-recording terms, index year 2015 or earlier, whole collection",
+  "keys": 4,
+  "result": "4 keys, all inspected: the target; Chakrabarti 2015 thesis (August 2015, [concurrent], overt production, one-hidden-layer network to speech power and pitch from ECoG); an EMG/speech recognition toolkit (DNN acoustic models for audio); an audio-visual recognizer. None is an earlier neural decoder of heard-speech acoustics with a network."
+ },
+ "known_item_recall_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "seeds": [
+   "Pasley 2012",
+   "Mesgarani and Chang 2012",
+   "Leonard 2016"
+  ],
+  "found": 3,
+  "recall": 1.0
+ },
+ "state_of_the_art_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": {
+  "pid": "doi-10.1101-2024.12.16.628596",
+  "year": 2024,
+  "metric": "listener open transcription of speech re-synthesized from ECoG while hearing TIMIT sentences, 9 participants",
+  "value": "71.6% words recognized",
+  "timing": "later",
+  "note": "no later heard-speech intracranial study reports the target's sentence-level spectrogram correlation on a matched protocol; the same laboratory's later network-versus-linear comparison is Akbari et al. 2019 (75% digit recognition, 67% above linear spectrogram regression)"
+ },
+ "deciding_priors_note_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": "Read: Mesgarani and Chang 2012 (ECoG, heard speech, normalized reverse correlation, spectrogram r 0.60 on held-out speakers and phrases) and Pasley et al. 2012 (ECoG, heard speech, regularized linear regression, mean r 0.28). Concurrent: Chakrabarti 2015 thesis (production, one-hidden-layer network) and Faisal et al. 2015 (MEG, linear)."
 }
