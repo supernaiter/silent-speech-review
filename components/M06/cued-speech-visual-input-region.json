@@ -2558,6 +2558,179 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition"
- ]
+  "a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition",
+  "inner-lips-parameter-estimation-based-on-adaptive-ellipse-model"
+ ],
+ "inclusion_rule_inner-lips-parameter-estimation-based-on-adaptive-ellipse-model": "Systems classified by the visual region their streams read, as in this table. Population at the target's date: automatic cued speech recognisers (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2017-02 (the target is first public 2017-08; works within six months are concurrent); the same exclusions as above. Boundary: a lips-only phoneme recogniser run on cued speech recordings counts, so the target is a member (34-phoneme HMM-GMM test, Table 3); lip-parameter estimators without a recogniser (Ming et al. 2010, the target's own CLNF work) are excluded from the count and serve as accuracy comparators; the target's own reference list is checked for recognisers.",
+ "prior_time_tally_inner-lips-parameter-estimation-based-on-adaptive-ellipse-model": {
+  "population_unique_prior": 5,
+  "members": [
+   {
+    "pid": "isca-aboutabit06_interspeech",
+    "first_public": "2006-09",
+    "design": "inner lip contour parameters from lips painted blue (lip region only)"
+   },
+   {
+    "pid": "isca-aboutabit07-cued",
+    "first_public": "2007-08",
+    "design": "lip contour parameters from lips painted blue (lip region only)"
+   },
+   {
+    "pid": "isca-aboutabit08_cuedspeech",
+    "first_public": "2008-09",
+    "design": "lip contour parameters from blue lip make-up"
+   },
+   {
+    "pid": "isca-heracleous09_cuedrecog",
+    "first_public": "2009-09",
+    "design": "lip parameters from lips painted blue, finger colour marks"
+   },
+   {
+    "pid": "ext-heracleous2010-speechcomm",
+    "first_public": "2010-06",
+    "design": "lip parameters from lips painted blue (target Sec. 1)",
+    "source": "no source text in the collection; counted"
+   }
+  ],
+  "design_counts": {
+   "contour_or_marker_parameters_from_painted_lips": 5,
+   "parameters_from_unpainted_lips": 0,
+   "roi_crops": 0,
+   "landmark_coordinates": 0
+  },
+  "cited_by_target_decided": [
+   {
+    "ref": "[1] Heracleous, Beautemps, Aboutabit 2010, Speech Communication",
+    "decision": "include",
+    "reason": "counted without source text; lips painted blue (target Sec. 1)"
+   },
+   {
+    "ref": "[6] Aboutabit 2007, PhD thesis",
+    "decision": "exclude",
+    "reason": "thesis reporting the same experiments as the Aboutabit papers counted above"
+   },
+   {
+    "ref": "[3] Attina et al. 2004",
+    "decision": "exclude",
+    "reason": "cue production rules for synthesis, no recogniser"
+   },
+   {
+    "ref": "[17] Liu, Feng, Beautemps 2016, JEP; [18] 2017, ICASSP",
+    "decision": "exclude",
+    "reason": "same group, inner-lip B estimation without a recogniser (target Sec. 1)"
+   },
+   {
+    "ref": "[4] Lallouache 1990; [5] Reveret and Benoit 1998",
+    "decision": "exclude",
+    "reason": "lip measurement and 3D lip model, not cued speech recognition; [5] used as accuracy comparator"
+   },
+   {
+    "ref": "[7]-[16], [19]-[21]",
+    "decision": "exclude",
+    "reason": "generic lip or face landmark detection, no cued speech recogniser"
+   }
+  ],
+  "concurrent": [
+   "Liu, Feng, Beautemps 2017, ICASSP (target ref. [18]): inner-lip B estimation, no recogniser",
+   "Liu, Feng, Beautemps 2017, EURASIP JIVP 2017:88: inner-lip A and B estimation on the same three speakers, no recogniser"
+  ],
+  "target_decision": {
+   "pid": "isca-liu17_avsp",
+   "decision": "include",
+   "reason": "target; lips-only 34-phoneme HMM-GMM recognition on cued speech recordings from unpainted lips (Table 3)"
+  },
+  "comparators_outside_population": [
+   "isca-ming10b_dctlip",
+   "avsp-reveret98-3dlip",
+   "isca-czap00_icslp"
+  ]
+ },
+ "usual_approach_inner-lips-parameter-estimation-based-on-adaptive-ellipse-model": {
+  "design": "lip contour parameters from blue-painted lips",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 5,
+  "pids": [
+   "isca-aboutabit06_interspeech",
+   "isca-aboutabit07-cued",
+   "isca-aboutabit08_cuedspeech",
+   "isca-heracleous09_cuedrecog",
+   "ext-heracleous2010-speechcomm"
+  ]
+ },
+ "state_of_the_art_inner-lips-parameter-estimation-based-on-adaptive-ellipse-model": {
+  "pid": "ext-liu2017-jivp",
+  "year": 2017,
+  "metric": "inner-lip height B, total RMSE over 4800 frames of the same three speakers' first repetition (same group, CLNF plus hybrid dynamic template, no recogniser); the target reports 0.84 mm error SD",
+  "value": 0.5,
+  "unit": "mm",
+  "timing": "concurrent",
+  "source": "https://doi.org/10.1186/s13640-017-0233-y"
+ },
+ "read_fulltext_inner-lips-parameter-estimation-based-on-adaptive-ellipse-model": [
+  {
+   "pid": "isca-ming10b_dctlip",
+   "role": "prior",
+   "loc": "Sec. 5; Table 1",
+   "quote": "0.1406 cm with fingers vs. 0.1223 cm without"
+  },
+  {
+   "pid": "isca-aboutabit06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The lips were painted in blue"
+  },
+  {
+   "pid": "isca-aboutabit07-cued",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The lips were painted in blue, and blue marks were placed"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "blue make up for the lips"
+  },
+  {
+   "pid": "isca-heracleous09_cuedrecog",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "lips were painted blue, and color marks were placed"
+  },
+  {
+   "pid": "avsp-reveret98-3dlip",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "mean error 3.5 1.0 2.0 1.5 standard deviation 4.5 1.0 1.5 1.0"
+  },
+  {
+   "pid": "isca-czap00_icslp",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2",
+   "quote": "Proposed image ellipse axes are shown to be"
+  },
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "role": "later",
+   "loc": "Sec. 2.1.1",
+   "quote": "Lips and hand ROIs were then converted to grayscale and resized to 64*64 pixel images"
+  },
+  {
+   "pid": "ext-liu2017-jivp",
+   "role": "sota",
+   "loc": "Sec. 1; Sec. 4; Table 2",
+   "quote": "total RMSE of one pixel (0.05 cm on average) is reached"
+  }
+ ],
+ "known_item_recall_inner-lips-parameter-estimation-based-on-adaptive-ellipse-model": {
+  "seeds": [
+   "isca-aboutabit07-cued",
+   "isca-heracleous09_cuedrecog"
+  ],
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ }
 }
