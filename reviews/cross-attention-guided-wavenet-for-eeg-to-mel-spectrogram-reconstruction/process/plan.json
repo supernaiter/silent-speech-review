@@ -1,0 +1,78 @@
+{
+ "target": "isca-li24ga-eeg2mel",
+ "first_public": "2024-04",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "source": "SparrKULee listening paradigm (challenge data)"
+  },
+  "M02": {
+   "class": "unchanged",
+   "what": "auxiliary training-only targets (envelope, 80-band mel, magnitude) in a coarse-to-fine cascade; L1 + negative Pearson + KL loss",
+   "topics": [],
+   "source": "general method cited by the paper"
+  },
+  "M03": {
+   "class": "unchanged",
+   "what": "Mixup across participants; one subject-independent model",
+   "topics": [],
+   "source": "general method cited by the paper"
+  },
+  "M04": {
+   "class": "unchanged",
+   "source": "listening"
+  },
+  "M05": {
+   "class": "unchanged",
+   "source": "64-channel BioSemi scalp EEG"
+  },
+  "M06": {
+   "class": "changed",
+   "what": "WaveNet stages with cross-attention between EEG and the previous stage output",
+   "topics": [
+    {
+     "topic": "eeg-acoustic-feature-regression-backbone",
+     "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech. Boundary: linear backward decoders, TRF and CCA, match/mismatch and attention classification networks without a regressed output, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, datasets, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites and works described by the included studies are screened by the same rule, also when the collection has no source text for them. One population for M06 and M12.",
+     "reuse": "components/M06 topic table, append-only",
+     "metric": "Pearson r, 10-band mel, hidden challenge test"
+    }
+   ]
+  },
+  "M07": {
+   "class": "unchanged",
+   "source": "none"
+  },
+  "M08": {
+   "class": "unchanged",
+   "source": "10-band mel spectrogram (challenge target)"
+  },
+  "M09": {
+   "class": "unchanged",
+   "source": "none"
+  },
+  "M10": {
+   "class": "unchanged",
+   "source": "none"
+  },
+  "M11": {
+   "class": "unchanged",
+   "source": "challenge mel script"
+  },
+  "M12": {
+   "class": "incidental",
+   "what": "validation set used for model selection and for every comparison and ablation; hidden test only for the headline",
+   "topics": [
+    {
+     "topic": "eeg-acoustic-feature-regression-test-condition",
+     "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech. Boundary: linear backward decoders, TRF and CCA, match/mismatch and attention classification networks without a regressed output, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, datasets, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites and works described by the included studies are screened by the same rule, also when the collection has no source text for them. One population for M06 and M12.",
+     "reuse": "components/M12 topic table, append-only",
+     "metric": "subjects absent from training"
+    }
+   ]
+  },
+  "M13": {
+   "class": "unchanged",
+   "source": "offline"
+  }
+ }
+}

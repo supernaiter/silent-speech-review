@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Listening to Flemish stories"
+  ],
+  "field": "Listening to continuous speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Challenge training data only.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "10-band mel plus training-only envelope, 80-band mel and magnitude targets"
+  ],
+  "field": "Stimulus acoustic feature as target; correlation loss",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Taken from the multi-target method the paper cites; adds 0.002 in one run (Sec. 4.2).",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "One model for all listeners; Mixup across participants"
+  ],
+  "field": "One model without identity input",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Mixup as in the method the paper cites; adds 0.0039 in one run (Sec. 4.2).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Listening"
+  ],
+  "field": "Listening",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in the challenge setup.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "64-channel BioSemi scalp EEG"
+  ],
+  "field": "Research-grade scalp EEG",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in the dataset.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "WaveNet stages with cross-attention to the previous stage output"
+  ],
+  "field": "Convolutional network; of 9 prior",
+  "n": 9,
+  "matched": 5,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "standard",
+  "note": "Design used by 0 of 9 prior; added stages give 0.0071 of the 0.0097 lead over DPRNN; cross-attention never ablated alone.",
+  "sota": "ConvConcatNet [@xu2024convconcatnet] 0.0420, same test (concurrent)"
+ },
+ "M07": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Acoustic regression, no language model.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "10-band mel spectrogram (no vocoder)"
+  ],
+  "field": "Envelope; mel output in none of 9 prior",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Output fixed by the challenge.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline decoding.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline decoding.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Stimulus mel from the challenge script"
+  ],
+  "field": "Stimulus audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in the challenge setup.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Hidden test for the headline; comparisons on validation listeners"
+  ],
+  "field": "Unseen-subject result; of 9 prior, 3 unclassified",
+  "n": 9,
+  "matched": 2,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "standard",
+  "note": "Gains of 0.002-0.0071 from one run each against a 0.0153 listener spread; no seeds or paired test.",
+  "sota": "ConvConcatNet [@xu2024convconcatnet] 0.0420, same test (concurrent)"
+ },
+ "M13": {
+  "choice": [
+   "Offline; no runtime"
+  ],
+  "field": "Offline, no runtime",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No runtime or parameter count reported.",
+  "sota": "–"
+ }
+}
