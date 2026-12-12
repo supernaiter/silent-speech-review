@@ -1,0 +1,12 @@
+{
+ "short": "First on its XM2VTS digit split (24.6% error at 0 dB); a 2007 system reached about 5% on the same split and noise. Coupled audio-visual HMMs predate it and are never tested against simpler fusion.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "speaker-independent digit recognition on XM2VTS (200 training, 95 test speakers), clean training audio, white noise added to test audio, 0 dB",
+  "paper": "24.62% WER at 0 dB and 1.14% clean, audio-visual (Table 1); audio-only about 80% at 0 dB (Fig. 2)",
+  "prior_best": null,
+  "today": "about 5.3% WER at 0 dB, maximum weighted stream posteriors with weights set without knowledge of the noise, read from Fig. 2; video-only 14.82% [@seymour2007mwsp]",
+  "basis": "No earlier study reports this split; the later study keeps the speaker split and white noise but tests 15,200 digit tokens against the target 700 sequences, so the comparison is close but not identical, and much of the gap lies in the visual front end (14.82% against about 42% video-only)."
+ },
+ "position": "On speaker-independent XM2VTS digits (200 training, 95 test speakers) with white noise added only to the test audio, the paper's 24.62% WER at 0 dB, against about 80% for its own audio-only system [@liu2002chmm], had no earlier result on that split, and five years later Seymour et al. reached about 5.3% at 0 dB on the same split and noise, roughly a fifth of the error, with video alone at 14.82% [@seymour2007mwsp]<!--calc-->. The one changed component, phoneme-viseme coupled HMMs in a continuous decoder (M06), is standard: 7 of 28 earlier audio-visual recognizers let the streams drift out of step within a unit, the paper's own reference 8 trained phone-synchronous product HMMs jointly [@neti2000jsalt], and Chu and Huang had coupled an audio and a visual chain two years earlier [@chu2000bimodal] (Appendix). Its central claim, that coupling captures asynchrony while preserving audio-visual dependencies (§6), is unsupported: the only comparator is audio alone (§5), so the \"over 55%\" reduction at 0 dB measures adding video, not coupling. Exponents chosen per noise level, with no held-out data named and the test SNR known (§4), in our reading make Table 1 optimistic<!--calc-->."
+}
