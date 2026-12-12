@@ -1599,7 +1599,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`listened-speech-text-generation-test-controls.csv`](listened-speech-text-generation-test-controls.csv) (7345 slot-filled, 95 pattern match, usual design in 2, 7 read in full)
 - Inclusion rule: Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech. Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production, silent or imagined speech, intracranial and fMRI recordings, datasets without a decoder, re-evaluations without a new decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites are screened by the same rule, also without source text; candidates with an empty catalogue year are dated from their first public version. prior = first public before 2023-12; [concurrent] 2023-12 to 2024-12 (target arXiv v1, 3 Jun 2024); [later] after 2024-12.
-- Used in: [MAD: Multi-Alignment MEG-to-Text Decoding](../../reviews/mad-multi-alignment-meg-to-text-decoding/)
+- Used in: [MAD: Multi-Alignment MEG-to-Text Decoding](../../reviews/mad-multi-alignment-meg-to-text-decoding/), [Semantic reconstruction of continuous language from MEG signals](../../reviews/semantic-reconstruction-of-continuous-language-from-meg-signals/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
