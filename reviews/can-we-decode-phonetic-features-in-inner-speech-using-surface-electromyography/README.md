@@ -137,12 +137,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
+- [Comparison of Classifiers for EMG based Speech Recognition](../comparison-of-classifiers-for-emg-based-speech-recognition/) (2020). Below the group's own 2017 audible result (93.25% vs 90.01%) and level silent on apparently the same Thai recordings; the eight-way classifier ranking rests on 2-point leads with no spread.
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer extends a 2016 DTW recipe; the open corpus scored by WER became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
 - [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder is reused by the 2026 state of the art; the phoneme loss follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 - [Decoding covert speech for intuitive control of brain-computer interfaces based on single-trial EEG: a feasibility study](../decoding-covert-speech-for-intuitive-control-of-brain-computer-interfaces-based-on-single-trial-eeg-/) (2019). Covert-word EEG decoder (67% over three words and idle) with no shared benchmark; blocked recording scored by random folds leaves its above-chance result unexplained by speech.
 - [A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient](../a-novel-silent-speech-recognition-approach-based-on-parallel-inception-convolutional-neural-network/) (2022). New best on its own 101-class corpus (90.76% vs the group's 88.44% of 2021), but PICNN and MFSC were already in that paper, the speech is voiced and the pooled split is not cross-subject.
 - [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/) (2022). Duration-regulated seq2seq with toneme loss voices silent Mandarin EMG; gains rest on the auxiliary loss, not the architecture, and prompt grouping in the utterance split is unreported.
-- [AlterEgo: A Personalized Wearable Silent Speech Interface](../alterego-a-personalized-wearable-silent-speech-interface/) (2018). Wearable headset that recognizes silently articulated words from face and jaw neuromuscular signals and answers through bone-conduction audio; abstract reports 92% median word accuracy in user studies.
 
 ---
 
