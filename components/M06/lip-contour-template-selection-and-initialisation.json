@@ -1,0 +1,712 @@
+{
+ "topic": "lip-contour-template-selection-and-initialisation",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "scope": "collection records and the target's reference list",
+ "pattern": "deformable template|multi-state lip|multiple templates|multi-template|open-mouth template|closed-mouth template (main text, whole collection)",
+ "inclusion_rule": "Visual and audio-visual speech decoders (lip or mouth video in, speech units or words out), from the collection records whose title or component text names lip, lipreading, speechreading, visual or audio-visual speech, mouth or bimodal, plus every decoder the target cites; merged by real title; perception, memory, clinical and production studies without a decoder excluded; target excluded. Dates against the target (1996-10, ICSLP 96, Philadelphia, 3-6 October 1996): prior before 1996-04, [concurrent] 1996-04 to 1997-04, [later] after 1997-04; chapters of the 1996 NATO ASI volume Speechreading by Humans and Machines have no month and are date unresolved. Each prior decoder is labelled by how its visual features are obtained: (a) pixels or pixel transforms, (b) lip geometry from thresholding, (c) markers, (d) a deformable lip template fitted to image edges; template decoders are further labelled by the number of templates and the initialisation. Boundary: templates used only to locate the mouth for a pixel front end count as (a); a design counts only when the study uses it.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_unique": 23,
+  "note": "string_match_unique = unique studies whose main text names a deformable or multiple lip template or a multi-state lip model, whole collection, all years, target included",
+  "fulltext_only_folders": 0
+ },
+ "population": {
+  "prior_decoders": 15,
+  "prior_in_collection": 2,
+  "prior_outside_collection": 13,
+  "template_trackers_without_recognition_result": 2,
+  "concurrent": 4,
+  "later_1997": 6,
+  "date_unresolved": "6 NATO ASI 1996 chapters cited by the target",
+  "excluded_records": 37,
+  "prior_cited_by_target": 4,
+  "prior_from_citation_trail_and_topic_table": 9
+ },
+ "design_counts": {
+  "prior": {
+   "pixels_pixel_transforms_or_image_codebook": 7,
+   "measured_or_thresholded_geometry": 3,
+   "optical_flow": 1,
+   "lip_contour_or_template_model_fitted_to_image": 3,
+   "lip_contour_model_pids": [
+    "cited:rao-mersereau-1994",
+    "cited:hennecke-prasad-stork-1995",
+    "cited:bregler-omohundro-1994-nips"
+   ],
+   "markers_or_pixels_conflicting_descriptions": 1,
+   "several_per_shape_templates_chosen_per_frame": 0,
+   "template_trackers_without_recognition_result": 2,
+   "note": "labels for studies outside the collection come from their abstracts, the topic table lip-image-input-reduction-pre-1995, or descriptions in collection theses and surveys; Yuille 1991 (face features, no decoder) used one mouth template for open and closed mouths and proposed parallel starts of one template"
+  },
+  "concurrent": {
+   "statistical_shape_model": 1,
+   "pixels": 2,
+   "same_group_pixel_hmm": 1
+  },
+  "later": {
+   "multi_state_lip_model": 1,
+   "pid": "isca-vogt97_avsp"
+  }
+ },
+ "usual_approach": {
+  "design": "pixels, pixel transforms or an image codebook fed to the recognizer (7 of 15 prior decoders); measured or thresholded geometry 3 of 15; a lip contour or template model fitted to the image 3 of 15; none of the 15 chooses among several per-shape templates per frame",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 15,
+  "pids": [
+   "cited:petajan-1988",
+   "cited:yuhas-1989",
+   "doi-10.1109-icassp.1993.319179",
+   "cited:silsbee-1993-thesis",
+   "doi-10.1109-icassp.1994.389567",
+   "isca-duchnowski94_icslp",
+   "cited:bregler-omohundro-konig-1994"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "isca-vogt97_avsp",
+  "year": 1997,
+  "timing": "later",
+  "metric": "lip-state selection, six model states, neural network on colour profiles, one talker, 40 words x 6 repetitions, jack-knife: about 96% (preferred classifier), best epoch 97.48% with epoch-to-epoch spread up to 5%; the 87.5% visual-only word maximum over feature sets does not use the state output",
+  "value": 97.48,
+  "unit": "% correct state classification",
+  "confirmed_in_text": true,
+  "note": "no later result on the target's consonant data"
+ },
+ "candidates": [
+  {
+   "pid": "isca-watanabe90_icslp",
+   "key": "t:lipreadingofjapanesevowelsusingneuralnetworks",
+   "title": "Lip-reading of Japanese Vowels Using Neural Networks",
+   "year": 1990,
+   "first_public": "1990-11",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(b) width and height from grayscale thresholding and contour coding",
+   "source": "collection",
+   "loc": "Sec. II",
+   "quote": "in order to perform grayscale thresholding and contour coding"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "key": "t:seemehearmeintegratingautomaticspeechrecognitionandlipreading",
+   "title": "See me, hear me: integrating automatic speech recognition and lip-reading",
+   "year": 1994,
+   "first_public": "1994-09",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) 24x16 gray-level pixels, PCA or LDA",
+   "source": "collection",
+   "loc": "Sec. 2",
+   "quote": "are low-pass filtered and downsampled to a size of 24x16 pixels."
+  },
+  {
+   "pid": "doi-10.1109-icassp.1993.319179",
+   "key": "doi-10.1109-icassp.1993.319179",
+   "title": "Improving connected letter recognition by lipreading",
+   "year": 1993,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) gray levels or 2D-FFT magnitudes (topic table lip-image-input-reduction-pre-1995)",
+   "source": "outside the collection"
+  },
+  {
+   "pid": "doi-10.1109-icassp.1994.389567",
+   "key": "doi-10.1109-icassp.1994.389567",
+   "title": "Eigenlips for robust speech recognition",
+   "year": 1994,
+   "first_public": "1994-04",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) PCA of 24x16 gray levels (topic table lip-image-input-reduction-pre-1995)",
+   "source": "outside the collection"
+  },
+  {
+   "pid": "cited:bregler-omohundro-konig-1994",
+   "key": "cited:bregler-omohundro-konig-1994",
+   "title": "A hybrid approach to bimodal speech recognition (Asilomar 1994)",
+   "year": 1994,
+   "first_public": "1994-11",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) neural network on image pixels, as the target describes it (Sec. 3.1)",
+   "source": "target reference [1]"
+  },
+  {
+   "pid": "doi-10.1109-ijcnn.1992.226994",
+   "key": "doi-10.1109-ijcnn.1992.226994",
+   "title": "Neural network lipreading system for improved speech recognition",
+   "year": 1992,
+   "timing": "prior",
+   "decision": "include",
+   "label": "no deformable template; the target lists it with pixel-input neural networks (Sec. 3.1), Bregler et al. 1993 describe lip markers",
+   "source": "target reference [11]"
+  },
+  {
+   "pid": "cited:silsbee-1993-thesis",
+   "key": "cited:silsbee-1993-thesis",
+   "title": "Computer lipreading for improved accuracy in automatic speech recognition (PhD thesis, University of Texas)",
+   "year": 1993,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) direct pixel matching, same group, as the target describes it (Sec. 3.1)",
+   "source": "target reference [9]"
+  },
+  {
+   "pid": "cited:hennecke-prasad-stork-1994",
+   "key": "cited:hennecke-prasad-stork-1994",
+   "title": "Using deformable templates to infer visual speech dynamics (Asilomar 1994)",
+   "year": 1994,
+   "first_public": "1994-11",
+   "timing": "prior",
+   "decision": "exclude",
+   "label": "(d) deformable template tracker",
+   "source": "target reference [5]",
+   "reason": "lip-contour tracker with no recognition result (abstract); listed among template front ends, not in the decoder denominator"
+  },
+  {
+   "pid": "cited:rao-mersereau-1994",
+   "key": "cited:rao-mersereau-1994",
+   "title": "Lip modelling for visual speech recognition (Asilomar 1994)",
+   "year": 1994,
+   "first_public": "1994-11",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(d) one lip model fitted in closed form, similar to deformable templates (abstract); 85% on two words",
+   "source": "target reference [8]"
+  },
+  {
+   "pid": "cited:silsbee-1994-icip",
+   "key": "cited:silsbee-1994-icip",
+   "title": "Motion in deformable templates (ICIP 1994)",
+   "year": 1994,
+   "first_public": "1994-11",
+   "timing": "prior",
+   "decision": "exclude",
+   "label": "(d) deformable template with motion, same group",
+   "source": "target reference [10]",
+   "reason": "image-sequence analysis with no recognition result (abstract); listed among template front ends, not in the decoder denominator"
+  },
+  {
+   "pid": "cited:yuille-cohen-hallinan-1988",
+   "key": "cited:yuille-cohen-hallinan-1988",
+   "title": "Facial feature extraction by deformable templates (Harvard Robotics Laboratory TR 88-2)",
+   "year": 1988,
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "facial feature extraction, no speech decoder",
+   "source": "target reference [13]"
+  },
+  {
+   "pid": "cited:nato-asi-1996-chapters",
+   "key": "cited:nato-asi-1996-chapters",
+   "title": "Bregler et al.; Coianiz et al.; Dalton et al.; Luettin et al.; Movellan and Chadderdon; Vogt (NATO ASI Speechreading by Humans and Machines, 1996)",
+   "year": 1996,
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "reason": "date unresolved (book year only); not counted as prior",
+   "source": "target references [2,3,4,6,7,12]"
+  },
+  {
+   "pid": "isca-luettin96_icslp",
+   "key": "t:speechreadingusingshapeandintensityinformation",
+   "title": "Speechreading using shape and intensity information",
+   "year": 1996,
+   "first_public": "1996-10",
+   "timing": "concurrent",
+   "decision": "include",
+   "label": "active shape model learned from training shapes, one model; plus grey-level profiles",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-matthews96_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmultiscalenonlinearimagedecomposition",
+   "title": "Audiovisual speech recognition using multiscale nonlinear image decomposition",
+   "year": 1996,
+   "first_public": "1996-10",
+   "timing": "concurrent",
+   "decision": "include",
+   "label": "(a) sieve scale histogram of mouth pixels",
+   "source": "collection"
+  },
+  {
+   "pid": "doi-10.1109-icassp.1996.543250",
+   "key": "doi-10.1109-icassp.1996.543250",
+   "title": "Adaptive bimodal sensor fusion for automatic speechreading",
+   "year": 1996,
+   "first_public": "1996-05",
+   "timing": "concurrent",
+   "decision": "include",
+   "label": "(a) LDA of gray levels",
+   "source": "outside the collection"
+  },
+  {
+   "pid": "isca-luettin96b_icslp",
+   "key": "t:speakeridentificationbylipreading",
+   "title": "Speaker identification by lipreading",
+   "year": 1996,
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "speaker identification, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-vogt97_avsp",
+   "key": "t:interpretedmultistatelipmodelsforaudiovisualspeechrecognition",
+   "title": "Interpreted multi-state lip models for audio-visual speech recognition",
+   "year": 1997,
+   "first_public": "1997-09",
+   "timing": "later",
+   "decision": "include",
+   "label": "six-state lip model, state chosen by a neural network on colour profiles; cites the target",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "year": 1997,
+   "timing": "later",
+   "decision": "include",
+   "label": "geometric lip features",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "Preprocessing of visual speech under real world conditions",
+   "year": 1997,
+   "timing": "later",
+   "decision": "include",
+   "label": "(a) gray levels or LDA after lip-corner tracking",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-rogozan97_avsp",
+   "key": "t:adaptivedeterminationofaudioandvisualweightsforautomaticspeechrecognition",
+   "title": "Adaptive determination of audio and visual weights for automatic speech recognition",
+   "year": 1997,
+   "timing": "later",
+   "decision": "include",
+   "label": "fusion study",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-potamianos97_avsp",
+   "key": "t:speakerindependentaudiovisualdatabaseforbimodalasr",
+   "title": "Speaker independent audio-visual database for bimodal ASR",
+   "year": 1997,
+   "timing": "later",
+   "decision": "include",
+   "label": "HMM recognizer on a new database",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-raducanu97_avsp",
+   "key": "p:isca-raducanu97_avsp",
+   "title": null,
+   "year": 1997,
+   "timing": "later",
+   "decision": "include",
+   "label": "geometric lip features",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-magnocaldognetto97_avsp",
+   "key": "t:italianconsonantalvisemes",
+   "title": "Italian consonantal visemes",
+   "year": 1997,
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "articulatory measurement study, no decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "anderson-1997-viscontrol",
+   "key": "p:anderson-1997-viscontrol",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "baynes-1994-hemispheric",
+   "key": "p:baynes-1994-hemispheric",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "campbell-1988-serialrecall",
+   "key": "p:campbell-1988-serialrecall",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "degelder-1992-modmem",
+   "key": "p:degelder-1992-modmem",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "doi-10.14288-1.0094936",
+   "key": "p:doi-10.14288-1.0094936",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "doi-10.15760-etd.1475",
+   "key": "p:doi-10.15760-etd.1475",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "doi-10.3758-bf03334875",
+   "key": "p:doi-10.3758-bf03334875",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "easton-1982-percdom",
+   "key": "p:easton-1982-percdom",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "eguchi-1964-speechsound",
+   "key": "p:eguchi-1964-speechsound",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "green-1985-visrate",
+   "key": "p:green-1985-visrate",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "ihara-1963-combineduse",
+   "key": "p:ihara-1963-combineduse",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "ihara-1963-hearingaidlip",
+   "key": "p:ihara-1963-hearingaidlip",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "ihara-1966-heappraisal",
+   "key": "p:ihara-1966-heappraisal",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "ioa-23430-lipread-f0",
+   "key": "p:ioa-23430-lipread-f0",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-auerjr96_icslp",
+   "key": "p:isca-auerjr96_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-boothroyd92_icslp",
+   "key": "p:isca-boothroyd92_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-campbell96b_icslp",
+   "key": "p:isca-campbell96b_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-hashimoto94_icslp",
+   "key": "p:isca-hashimoto94_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-hirayama94_icslp",
+   "key": "p:isca-hirayama94_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-reed96_icslp",
+   "key": "p:isca-reed96_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-sekiyama96_icslp",
+   "key": "p:isca-sekiyama96_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "isca-vatikiotisbateson94_icslp",
+   "key": "p:isca-vatikiotisbateson94_icslp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "massaro-1993-lttrain",
+   "key": "p:massaro-1993-lttrain",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "massaro-1996-inverted",
+   "key": "p:massaro-1996-inverted",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "mcgurk-1978-visinfl",
+   "key": "p:mcgurk-1978-visinfl",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "munhall-1996-mctemp",
+   "key": "p:munhall-1996-mctemp",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "oa-W2743633178",
+   "key": "p:oa-W2743633178",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "oa-W2884698322",
+   "key": "p:oa-W2884698322",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "sekiyama-1997-mcgurkzh",
+   "key": "p:sekiyama-1997-mcgurkzh",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "walker-1995-familiar",
+   "key": "p:walker-1995-familiar",
+   "decision": "exclude",
+   "reason": "human perception, clinical, memory or production study, no speech decoder",
+   "source": "collection"
+  },
+  {
+   "pid": "cited:hennecke-prasad-stork-1995",
+   "key": "cited:hennecke-prasad-stork-1995",
+   "title": "Automatic speech recognition system using acoustic and visual signals (Asilomar 1995)",
+   "year": 1995,
+   "first_public": "1995-10",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(d) improved template algorithm for lip tracking in a complete speechreading system (abstract)",
+   "source": "citation trail (Hennecke et al. 1994 follow-up)"
+  },
+  {
+   "pid": "cited:bregler-omohundro-1994-nips",
+   "key": "cited:bregler-omohundro-1994-nips",
+   "title": "Surface learning with applications to lipreading (NIPS 6)",
+   "year": 1994,
+   "first_public": "1993-11",
+   "timing": "prior",
+   "decision": "include",
+   "label": "(d) lip contour tracking constrained by a learned surface of lip images, used during recognition (abstract)",
+   "source": "Vogt 1997 reference list"
+  },
+  {
+   "pid": "cited:petajan-1984",
+   "key": "cited:petajan-1984",
+   "title": "Automatic lipreading to enhance speech recognition (PhD thesis)",
+   "year": 1984,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(b) mouth height, width, area and perimeter from thresholded images, as described in arxiv-1409.1411 Sec. 2",
+   "source": "topic table lip-image-input-reduction-pre-1995"
+  },
+  {
+   "pid": "cited:petajan-1988",
+   "key": "cited:petajan-1988",
+   "title": "An improved automatic lipreading system to enhance speech recognition (CHI 1988)",
+   "year": 1988,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) codebook of mouth images matched per frame, as recorded in the topic table lip-image-input-reduction-pre-1995",
+   "source": "citation trail"
+  },
+  {
+   "pid": "cited:yuhas-1989",
+   "key": "cited:yuhas-1989",
+   "title": "Integration of acoustic and visual speech signals using neural networks (1989)",
+   "year": 1989,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(a) mouth image to feed-forward network, as described in oa-W2257285929",
+   "source": "topic table lip-image-input-reduction-pre-1995"
+  },
+  {
+   "pid": "cited:goldschen-1993-thesis",
+   "key": "cited:goldschen-1993-thesis",
+   "title": "Continuous automatic speech recognition by lipreading (PhD thesis, 1993)",
+   "year": 1993,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(b) geometric oral-cavity features, as recorded in the topic table lip-image-input-reduction-pre-1995",
+   "source": "topic table lip-image-input-reduction-pre-1995"
+  },
+  {
+   "pid": "cited:mase-pentland-1991",
+   "key": "cited:mase-pentland-1991",
+   "title": "Automatic lipreading by optical-flow analysis (1991)",
+   "year": 1991,
+   "timing": "prior",
+   "decision": "include",
+   "label": "(e) optical flow, from its title",
+   "source": "topic table lip-image-input-reduction-pre-1995"
+  },
+  {
+   "pid": "cited:silsbee-bovik-1996",
+   "key": "cited:silsbee-bovik-1996",
+   "title": "Computer lipreading for improved accuracy in automatic speech recognition (IEEE TSAP 4(5), 1996)",
+   "year": 1996,
+   "first_public": "1996-09",
+   "timing": "concurrent",
+   "decision": "include",
+   "label": "same group; speaker-dependent HMM lipreader, two small phoneme discrimination tasks (abstract); whether the consonant set matches the target is not stated in the abstract",
+   "source": "citation trail"
+  },
+  {
+   "pid": "cited:yuille-1991",
+   "key": "cited:yuille-1991",
+   "title": "Deformable templates for face recognition (J. Cognitive Neuroscience 3(1), 1991)",
+   "year": 1991,
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "face feature extraction, no speech decoder; closest prior idea: one mouth template for open and closed mouths, several starts in parallel kept by lowest energy",
+   "source": "citation trail (Yuille et al. 1988 is the target's [13])"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "isca-chandramohan96_icslp",
+   "role": "target",
+   "loc": "Abstract; Sec. 4; Table 1",
+   "quote": "recognition of consonants improved from 16% to 33%, based only on visual information, when multiple templates were used."
+  },
+  {
+   "pid": "isca-watanabe90_icslp",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "in order to perform grayscale thresholding and contour coding"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "are low-pass filtered and downsampled to a size of 24x16 pixels."
+  },
+  {
+   "pid": "isca-luettin96_icslp",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Patterns of characteristic shape variability are learned from a training set, using principal component analysis (PCA).",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "isca-vogt97_avsp",
+   "role": "sota",
+   "loc": "Sec. 3.3",
+   "quote": "The best result of 97.48% correct classifications on the test set",
+   "timing": "later"
+  }
+ ],
+ "known_item_recall": {
+  "recall": null,
+  "cited_decoders": 4,
+  "in_collection": 0,
+  "note": "none of the four decoders the target cites with dates before 1996-04 (its refs. [1], [8], [9], [11]) has a record in the collection"
+ },
+ "used_by": [
+  "a-multiple-deformable-template-approach-for-visual-speech-recognition"
+ ],
+ "read_outside_collection": [
+  {
+   "pid": "cited:yuille-1991",
+   "role": "prior",
+   "loc": "Fig. 6; initialisation discussion",
+   "quote": "we would need to start several deformable templates off in parallel and see which gives the best results",
+   "source": "author PDF, https://www.cs.jhu.edu/~ayuille1/PubsJournal/J27Yuille91.pdf"
+  }
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 23,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "pixels, pixel transforms or an image codebook fed to the recognizer (7 of 15 prior decoders); measured or thresholded geometry 3 of 15; a lip contour or template model fitted to the image 3 of 15; none of the 15 chooses among several per-shape templates per frame",
+   "n": 7,
+   "tier": "confirmed",
+   "population_unique": 15
+  },
+  "state_of_the_art": {
+   "pid": "isca-vogt97_avsp",
+   "year": 1997,
+   "timing": "later",
+   "metric": "lip-state selection, six model states, neural network on colour profiles, one talker, 40 words x 6 repetitions, jack-knife: about 96% (preferred classifier), best epoch 97.48% with epoch-to-epoch spread up to 5%; the 87.5% visual-only word maximum over feature sets does not use the state output",
+   "value": 97.48,
+   "unit": "% correct state classification",
+   "confirmed_in_text": true,
+   "note": "no later result on the target's consonant data"
+  },
+  "read": 5,
+  "read_prior": [
+   "isca-duchnowski94_icslp",
+   "isca-luettin96_icslp",
+   "isca-watanabe90_icslp"
+  ],
+  "unread": 0,
+  "confirmed_unique": 25,
+  "known_item_recall": null
+ }
+}

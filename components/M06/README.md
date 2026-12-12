@@ -7336,6 +7336,40 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.
 - Used in: [Designing Practical Models for Isolated Word Visual Speech Recognition](../../reviews/designing-practical-models-for-isolated-word-visual-speech-recognition/), [Lightweight Operations for Visual Speech Recognition](../../reviews/lightweight-operations-for-visual-speech-recognition/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## lip-contour-template-selection-and-initialisation
+
+- Table: [`lip-contour-template-selection-and-initialisation.csv`](lip-contour-template-selection-and-initialisation.csv) (7345 slot-filled, 23 pattern match, usual design in 7, 5 read in full)
+- Inclusion rule: Visual and audio-visual speech decoders (lip or mouth video in, speech units or words out), from the collection records whose title or component text names lip, lipreading, speechreading, visual or audio-visual speech, mouth or bimodal, plus every decoder the target cites; merged by real title; perception, memory, clinical and production studies without a decoder excluded; target excluded. Dates against the target (1996-10, ICSLP 96, Philadelphia, 3-6 October 1996): prior before 1996-04, [concurrent] 1996-04 to 1997-04, [later] after 1997-04; chapters of the 1996 NATO ASI volume Speechreading by Humans and Machines have no month and are date unresolved. Each prior decoder is labelled by how its visual features are obtained: (a) pixels or pixel transforms, (b) lip geometry from thresholding, (c) markers, (d) a deformable lip template fitted to image edges; template decoders are further labelled by the number of templates and the initialisation. Boundary: templates used only to locate the mouth for a pixel front end count as (a); a design counts only when the study uses it.
+- Used in: [A Multiple Deformable Template Approach for Visual Speech Recognition](../../reviews/a-multiple-deformable-template-approach-for-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip-reading of Japanese Vowels Using Neural Networks | 1990 | Sec. II |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 | Sec. 2 |
+| Improving connected letter recognition by lipreading | 1993 |  |
+| Eigenlips for robust speech recognition | 1994 |  |
+| A hybrid approach to bimodal speech recognition (Asilomar 1994) | 1994 |  |
+| Neural network lipreading system for improved speech recognition | 1992 |  |
+| Computer lipreading for improved accuracy in automatic speech recognition (PhD thesis, University of Texas) | 1993 |  |
+| Lip modelling for visual speech recognition (Asilomar 1994) | 1994 |  |
+| Speechreading using shape and intensity information | 1996 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition | 1996 |  |
+| Adaptive bimodal sensor fusion for automatic speechreading | 1996 |  |
+| Interpreted multi-state lip models for audio-visual speech recognition | 1997 |  |
+| Audio visual speech recognition and segmental master slave HMM | 1997 |  |
+| Preprocessing of visual speech under real world conditions | 1997 |  |
+| Adaptive determination of audio and visual weights for automatic speech recognition | 1997 |  |
+| Speaker independent audio-visual database for bimodal ASR | 1997 |  |
+| isca-raducanu97_avsp | 1997 |  |
+| Automatic speech recognition system using acoustic and visual signals (Asilomar 1995) | 1995 |  |
+| Surface learning with applications to lipreading (NIPS 6) | 1994 |  |
+| Automatic lipreading to enhance speech recognition (PhD thesis) | 1984 |  |
+| An improved automatic lipreading system to enhance speech recognition (CHI 1988) | 1988 |  |
+| Integration of acoustic and visual speech signals using neural networks (1989) | 1989 |  |
+| Continuous automatic speech recognition by lipreading (PhD thesis, 1993) | 1993 |  |
+| Automatic lipreading by optical-flow analysis (1991) | 1991 |  |
+| Computer lipreading for improved accuracy in automatic speech recognition (IEEE TSAP 4(5), 1996) | 1996 |  |
+
 ## lip-image-input-reduction-pre-1995
 
 - Table: [`lip-image-input-reduction-pre-1995.csv`](lip-image-input-reduction-pre-1995.csv) (0 confirmed, 0 candidates read, 0 unread)
