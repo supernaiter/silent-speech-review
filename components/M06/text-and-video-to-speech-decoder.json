@@ -830,6 +830,13 @@
    "loc": "Sec. 3.2",
    "quote": "the audio-video representation hav is used as the query, while the text embedding htext serves as the key and value in a multi-head cross-attention mechanism",
    "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+  },
+  {
+   "pid": "arxiv-2110.08243",
+   "role": "prior",
+   "loc": "Sec. 3.2.1 (arXiv 2110.08243v1, https://arxiv.org/pdf/2110.08243v1, fetched 2026-12-11T12:39Z, sha256 844f7380d076795024f6936e051ab6fe485119c7a9b3efac1980a379906923ff)",
+   "quote": "Hvid is used as the query, and Hpho is used as both the key and the value.",
+   "by": "towards-accurate-lip-to-speech-synthesis-in-the-wild"
   }
  ],
  "known_item_recall": {
@@ -876,6 +883,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "towards-accurate-lip-to-speech-synthesis-in-the-wild",
   "vspeechlm-a-visual-speech-language-model-for-visual-text-to-speech-task",
   "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
  ],
@@ -968,5 +976,36 @@
   "unit": "%",
   "timing": "prior"
  },
- "deciding_priors_note_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": "Deciding priors for the fusion and decoder: AlignDiT 2025-04 (read: audio-video queries over text, conditional flow matching, classifier-free guidance) and Hegde et al. 2023 (read: visual embeddings query text embeddings). The target's own ablation (Table 3) puts most of the fusion gain in that video-query-to-text direction."
+ "deciding_priors_note_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": "Deciding priors for the fusion and decoder: AlignDiT 2025-04 (read: audio-video queries over text, conditional flow matching, classifier-free guidance) and Hegde et al. 2023 (read: visual embeddings query text embeddings). The target's own ablation (Table 3) puts most of the fusion gain in that video-query-to-text direction.",
+ "dated_population_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "cutoffs": "relative to the target (2023-10), as for M07",
+  "population": "the 7 included studies of this topic table plus AlignDiT: 0 prior with source text in the collection, 1 [concurrent] (LipVoicer 2023-06), 6 later; dubbing systems named by the topic keywords and the target's references: Neural Dubber (2021-10, cited by the target as [18], read from arXiv v1), More than Words (2022, cited as [16]), HPMDubbing and VisualTTS, counted as prior with no source text in the collection"
+ },
+ "usual_approach_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "design": "video-frame queries attend over phoneme encodings, attention output upsampled by the fixed video-to-mel ratio, no duration predictor (Neural Dubber)",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 1,
+  "note": "1 of 1 prior text-and-video-to-speech system read (Neural Dubber); 3 further prior dubbing systems known by name only"
+ },
+ "state_of_the_art_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "pid": "isca-ghosh26b_interspeech",
+  "year": 2026,
+  "metric": "LRS3 WER (Whisper-Large): LipAdapter 21.2% against the target 23.1% in the same table; monotonic alignment search into a frozen TTS",
+  "value": 21.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "known_item_recall_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "seeds": [
+   "arxiv-2306.03258",
+   "isca-ghosh26b-lipadapt",
+   "arxiv-2403.01087",
+   "arxiv-2610.01012-wys"
+  ],
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "rule": "topic table candidate list, rerun for this review"
+ }
 }
