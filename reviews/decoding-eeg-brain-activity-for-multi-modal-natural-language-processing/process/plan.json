@@ -1,0 +1,36 @@
+{
+ "target": "pmc8314009_eegnlp",
+ "first_public": "2021-02",
+ "date_basis": "arXiv:2102.08655v1, 2021-02-17; journal version Frontiers in Human Neuroscience 15:659410, published 2021-07-13",
+ "window": "prior before 2020-08; [concurrent] 2020-08 to 2021-08; [later] after 2021-08",
+ "setting": "sentence-level semantic classifiers (sentiment, relation, other NLP labels) that use EEG recorded while people read the sentences, with or without the sentence text as a second input",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "ZuCo normal reading: self-paced reading of single sentences, occasional comprehension questions.",
+  "M02": "Sentence labels from the Stanford Sentiment Treebank and the Wikipedia relation corpus.",
+  "M03": "Supervised training from scratch per task; BERT fine-tuned, GloVe frozen; hyper-parameters tuned per model.",
+  "M04": "Silent natural reading of English sentences; test sentences also read with EEG.",
+  "M05": "128-channel EEG (105 kept), fixation-locked, averaged over 12 or 18 readers.",
+  "M07": "Sentence text with random, GloVe or BERT embeddings available at use time.",
+  "M08": "Sentence label: binary or ternary sentiment, or a set of 11 relation types.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Corpus labels.",
+  "M13": "Offline; lab EEG and eye tracker."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "reading-eeg-text-fusion-sentence-classification",
+   "inclusion_rule": "Systems that predict a sentence-level semantic label (sentiment, relation, or another NLP label) using EEG recorded while people read the sentence, with or without the text as a second input, first public before 2020-08 (target first public 2021-02). Design compared: how EEG joins the text model (concatenation with word embeddings at the input, EEG as a training-only signal such as attention supervision, separate EEG and text networks fused at a hidden layer, or EEG alone). Boundary: word-level category or word-identity decoding, eye-tracking-only systems, encoding studies (text predicts EEG), reviews and EEG-to-text generation excluded; versions once; distinct papers of one group counted separately.",
+   "pattern": "ZuCo, sentiment or relation classification, or natural/sentence reading with EEG in the study records; full-text keyword: EEG within a sentence of sentiment or relation classification",
+   "design_field": "model_family",
+   "metric": "macro F1, ZuCo binary sentiment"
+  }
+ ]
+}

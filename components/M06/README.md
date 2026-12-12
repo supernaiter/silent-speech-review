@@ -10017,6 +10017,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
 | We Can Hear You with Wi-Fi! | 2016 |  |
 
+## reading-eeg-text-fusion-sentence-classification
+
+- Table: [`reading-eeg-text-fusion-sentence-classification.csv`](reading-eeg-text-fusion-sentence-classification.csv) (7345 slot-filled, 28 pattern match, usual design in 1, 4 read in full)
+- Inclusion rule: Systems that predict a sentence-level semantic label (sentiment, relation, or another NLP label) using EEG recorded while people read the sentence, with or without the text as a second input, first public before 2020-08 (target first public 2021-02). Design compared: how EEG joins the text model (concatenation with word embeddings at the input, EEG as a training-only signal such as attention supervision, separate EEG and text networks fused at a hidden layer, or EEG alone). Boundary: word-level category or word-identity decoding, eye-tracking-only systems, encoding studies (text predicts EEG), reviews and EEG-to-text generation excluded; versions once; distinct papers of one group counted separately. Novelty of the fusion design is judged across any signal recorded during reading (eye tracking included), following the cross-signal rule for precedents; the eye-tracking systems enter as design precedents, not in the EEG population count.
+- Used in: [Decoding EEG Brain Activity for Multi-Modal Natural Language Processing](../../reviews/decoding-eeg-brain-activity-for-multi-modal-natural-language-processing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Advancing NLP with Cognitive Language Processing Signals (Hollenstein et al.) | 2019 |  |
+| Human brain activity for machine attention (Muttenthaler, Hollenstein, Barrett) | 2020 |  |
+| Learning Cognitive Features from Gaze Data for Sentiment and Sarcasm Classification using Convolutional Neural Network (Mishra, Dey, Bhattacharyya) | 2017 |  |
+
 ## reasoning-trace-before-transcript
 
 - Table: [`reasoning-trace-before-transcript.csv`](reasoning-trace-before-transcript.csv) (0 confirmed, 0 candidates read, 0 unread)

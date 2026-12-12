@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: 0.723 F1 on ternary ZuCo sentiment vs 60.3% for the group's 2019 EEG system on other folds. Not the first EEG-for-NLP study; gains not significance-tested against noise.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "ZuCo movie-review sentences, ternary sentiment, sentence text plus EEG averaged over readers, macro F1",
+  "paper": "0.723 F1, BERT text with the convolutional EEG network and broadband EEG, five seeds (arXiv v1 Table 8; journal Table 8) [@hollenstein2021decoding]",
+  "prior_best": "60.3% F1 with EEG (57.2% text only), BiLSTM with attention and 300-dimensional pretrained vectors, 10-fold cross-validation [@hollenstein2019advancing]",
+  "today": "0.816 F1 with word-level EEG and BERT features, one 80/10/10 split with class oversampling, not matched to the target protocol [@han2022brain]",
+  "basis": "Same sentences and labels but different folds and text encoders; the target's own BERT text-only baseline (0.710) already exceeds the 2019 EEG system, so the difference is not attributable to EEG."
+ },
+ "position": "On ternary ZuCo sentiment with text plus reader-averaged EEG, the paper's best model reached 0.723 macro F1 (BERT with the convolutional EEG network, arXiv v1 Table 8) [@hollenstein2021decoding] against 60.3% for the group's 2019 text-plus-EEG system [@hollenstein2019advancing], but folds and text encoders differ and its own BERT text-only baseline scores 0.710 (Table 8), so there is no shared measure; Han et al. later report 0.816 under an unmatched split with oversampling [@han2022brain] [later]. The one changed component, an EEG network fused with the text network at a hidden layer, is standard: no earlier EEG system fused this way (0 of 2, Appendix), but Mishra et al. had merged separate text and gaze networks before the classifier for sentence sentiment [@mishra2017learning]. The claim to study EEG augmentation of NLP \"for the first time\" (Sec. 1.2) is contradicted by the 2019 paper on the same tasks. The +7% relation gain with BERT (Sec. 4.3) comes from a re-run between versions: baseline down from 0.731 to 0.623, EEG up. The Sec. 4.3 claim of EEG gains with BERT \"across all settings\" fails in the paper's own Tables 5 and 9."
+}
