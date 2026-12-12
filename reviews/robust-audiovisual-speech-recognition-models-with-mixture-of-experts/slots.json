@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech in instructional and egocentric video"
+  ],
+  "field": "Voiced speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "How2 training; VisSpeech and Ego4D test.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "User-uploaded How2 transcripts"
+  ],
+  "field": "Transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No extra supervision.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "OWSM v3.1 (180k h) fully fine-tuned on 300 h How2"
+  ],
+  "field": "Full fine-tuning of a pretrained recogniser",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Backbone carries the VisSpeech gain over the 5% AVFormer.",
+  "sota": "BPO-AVASR (2024): 56.5% Ego4D; AVATAR 9.11% How2 [@gabeur2022avatar] and prompted Whisper 7.60% VisSpeech [@peng2023prompting] remain lower [@wu2025bpo]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Offline recordings.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Microphone; 4 full-frame CLIP-Large frames per clip"
+  ],
+  "field": "Lip crops or full frames",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Visual tokens as in AVFormer.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "8 routed FFN experts (top-4) over concatenated visual and speech tokens in the encoder"
+  ],
+  "field": "Dense recogniser, no expert layers",
+  "n": 194,
+  "matched": 194,
+  "matched_tier": "pattern match",
+  "verdict": "ahead",
+  "note": "No earlier expert-layer recogniser; gain 0.3-2.7 points, not capacity-matched.",
+  "sota": "BPO-AVASR (2024): 56.5% WER on Ego4D without Ego4D training [@wu2025bpo]"
+ },
+ "M07": {
+  "choice": [
+   "Not stated"
+  ],
+  "field": "Beam search, optional LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "Beam, CTC weight and LM not given.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "English text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "WER.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Confirmation",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Correction",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "How2, VisSpeech and Ego4D references"
+  ],
+  "field": "Benchmark transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Ego4D clip segmentation unstated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One run per system"
+  ],
+  "field": "One run per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No run spread; Table 1 protocol mixing discussed in the text.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "4 V100 or 4 A100 GPUs for training"
+  ],
+  "field": "Offline model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Code promised, not released at publication.",
+  "sota": "–"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "target": "arxiv-2409.12370",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "voiced instructional video (How2) as in AVFormer",
+  "M02": "How2 transcripts",
+  "M04": "voiced speech",
+  "M05": "4 CLIP-Large full frames, following AVFormer",
+  "M07": "joint CTC/attention decoder of OWSM, settings unstated",
+  "M08": "English text",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "How2, VisSpeech, Ego4D protocol of AVFormer",
+  "M13": "offline training on 4 GPUs"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-mixture-of-experts-capacity",
+   "reuse": "components/M06/avsr-mixture-of-experts-capacity.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Audio-visual speech recognisers in the table population plus AVFormer (cited by the target), dated against 2024-09, labelled by whether the recogniser contains routed expert layers; mentions do not count; versions merged by title.",
+   "pattern": "table pattern (audio-visual speech recognition, AVSR)",
+   "design_field": "routed expert layers (mixture of experts, sparsely gated experts, modality-specific experts) in the main text",
+   "metric": "How2 WER, VisSpeech and Ego4D WER without target-set training"
+  }
+ ],
+ "standing_plan": "new best on Ego4D zero-shot (57.2 vs 64.75 AVFormer); below the best on How2 (9.11 AVATAR) and VisSpeech (11.28 AVATAR, 7.60 prompted Whisper); concurrent BPO-AVASR now best on all three"
+}
