@@ -149,12 +149,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
+- [Automatic Detection of the Temporal Segmentation of Hand Movements in British English Cued Speech](../automatic-detection-of-the-temporal-segmentation-of-hand-movements-in-british-english-cued-speech/) (2019). First British English cued speech hand-position result (65.38%, four positions, one cuer); the diphthong timing adds about 2 points, with constants apparently fitted on the full dataset.
 - [Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory](../automatic-lip-reading-system-based-on-deep-convolutional-neural-network-and-attention-based-long-sho/) (2019). No shared measure: 88.2% on a private six-speaker digit set split at random by clip. Attention over frames had a 2016 precedent, and its 3.3-point lead rests on one run.
 - [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new; Kinetics pre-training is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
 - [Lip Reading Using Convolutional Neural Networks with and without Pre-Trained Models](../lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation/) (2019). 54.62% on AVLetters letters, about ten points below the best earlier same-split result without audio (65.13%); its model ranking is a test-set pick, its augmentation gain unsized.
 - [Lip Reading with Hahn Convolutional Neural Networks](../lip-reading-with-hahn-convolutional-neural-networks/) (2019). Below the best on its main benchmark: 58% on LRW against 88% before it; its AVLetters and OuluVS2 wins rest on model orders picked on the test set and margins of one clip or under one point.
 - [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input and LPC/LSP regression are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation lacks STOI/ESTOI, ASR WER and transcription.
-- [LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models](../lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models/) (2019). Best GRID lip-reading result of mid-2019 (1.3% and 8.6% word error), earned by using whole words as CTC labels, which only works for GRID's closed 51-word vocabulary.
 
 ---
 
