@@ -6378,6 +6378,7 @@
   "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l",
   "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition",
   "modality-attention-for-end-to-end-audio-visual-speech-recognition",
+  "resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug",
   "robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions",
   "robust-audio-visual-speech-recognition-using-noise-resilient-attention-and-dynamic-feature-fusion",
   "robust-llm-based-audio-visual-speech-recognition-with-sparse-modality-alignment-and-visual-unit-guid",
@@ -33205,6 +33206,128 @@
    "doi-10.1109-tcyb.2013.2250954",
    "arxiv-2605.01673",
    "arxiv-2605.01673"
+  ]
+ },
+ "inclusion_rule_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": "AVSR decoders of the shared lip-reading population (subset whose title or record names audio-visual, audiovisual, AVSR, bimodal or multimodal speech), dated against 2018-03, labelled by how the two streams are combined: feature concatenation; one decoder attention per modality; stream weights fixed or tuned; stream weights set per frame from estimated reliability or confidence, by a rule or a trained network; and a trained network that weights the two streams' learned features from those features themselves inside the recogniser. Boundary: related-work mentions do not count; weights tuned per noise condition on held-out data are fixed weights; the target's own scheme belongs to the last class.",
+ "dated_population_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "cutoffs": "first public relative to the target (2018-03, arXiv:1803.04840v1, 13 Mar 2018): prior before 2017-09, [concurrent] 2017-09 to 2018-09, [later] after 2018-09; month from the arXiv id or the venue (ISCA papers dated September of their year), else year; arxiv-1710.01169 (ICASSP 2016 paper posted to arXiv in 2017-10) counted as prior",
+  "population": 308,
+  "status": {
+   "later": 216,
+   "prior": 81,
+   "concurrent": 10,
+   "unresolved": 1
+  }
+ },
+ "decisions_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "isca-abdelaziz14-streamw": {
+   "timing": "prior",
+   "label": "per-frame weights from a trained network over reliability measures",
+   "note": "MLP maps model- and signal-based reliability measures to frame-dependent stream weights of a coupled HMM; trained on oracle weights; GRID"
+  },
+  "arxiv-1611.05358": {
+   "timing": "prior",
+   "label": "one decoder attention per modality",
+   "note": "WLAS dual attention over video and audio encodings; no explicit stream weight"
+  },
+  "isca-potamianos00c_icslp": {
+   "timing": "prior",
+   "label": "per-frame weights from estimated reliability (rule)",
+   "note": "read for the topic table"
+  },
+  "isca-heckmann02_icslp": {
+   "timing": "prior",
+   "label": "per-frame weights from estimated reliability (rule)",
+   "note": "read for the topic table"
+  },
+  "isca-miyajima00_icslp": {
+   "timing": "prior",
+   "label": "trained fixed weights",
+   "note": "read for the topic table"
+  },
+  "arxiv-1802.06424": {
+   "timing": "concurrent",
+   "label": "feature concatenation into a BLSTM"
+  },
+  "arxiv-1804.11127": {
+   "timing": "concurrent",
+   "label": "end-to-end LSTM fusion without explicit weights"
+  },
+  "arxiv-1811.05250": {
+   "timing": "later",
+   "label": "trained network weighting the two streams' features (modality attention)"
+  }
+ },
+ "usual_approach_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "design": "feature concatenation or stream weights in a multi-stream HMM; per-frame scalar stream weights from hand-designed reliability measures, by fitted exponents or a trained MLP, in the reliability line; no prior decoder read weights the streams' learned features inside the recogniser",
+  "n": null,
+  "tier": "pattern match",
+  "population_unique": 81,
+  "pids": [
+   "isca-abdelaziz14-streamw",
+   "arxiv-1611.05358",
+   "isca-potamianos00c_icslp"
+  ],
+  "note": "keyword matches only; no design count stated"
+ },
+ "state_of_the_art_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "pid": "arxiv-2406.10082",
+  "year": 2024,
+  "timing": "later",
+  "metric": "LRS3 WER under NoiseX babble at 0 dB, as tabulated by Whisper-Flamingo Table 3: best entry LP Conformer (100k h) 1.9 with no audio-only value; best with an audio-only pair ViT 3D (90k h) 2.9 against 6.1; not the target's task",
+  "value": 1.9,
+  "unit": "% WER",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": [
+  {
+   "pid": "isca-abdelaziz14-streamw",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3",
+   "quote": "We investigate the multilayer perceptron (MLP) for mapping reliability"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "here we add a dual attention mechanism"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "VIT 3D [17] NoiseX - 90k 1.6 6.1 1.6 2.9"
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "as a means of estimating adaptive, local weights"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "LP Conformer [28] NoiseX - 100k - - 0.9 1.9"
+  }
+ ],
+ "known_item_recall_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "seeds": [
+   "arxiv-1611.05358"
+  ],
+  "seed_basis": "AVSR decoders the target cites that are in the collection",
+  "found": 1,
+  "recall": 1.0,
+  "missed": []
+ },
+ "tally_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "population_prior": 81,
+  "concurrent": 10,
+  "read": [
+   "isca-abdelaziz14-streamw",
+   "arxiv-1611.05358",
+   "arxiv-2406.10082",
+   "isca-potamianos00c_icslp"
   ]
  }
 }
