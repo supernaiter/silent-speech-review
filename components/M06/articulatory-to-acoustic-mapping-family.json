@@ -2527,7 +2527,8 @@
  "used_by": [
   "articulatory-synthesis-of-french-connected-speech-from-ema-data",
   "conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach",
-  "robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications"
+  "robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications",
+  "speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca"
  ],
  "inclusion_rule_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": "Decoders that synthesize speech audio or acoustic synthesis parameters (spectrum or F0) from measured articulatory signals (EMA, PMA, ultrasound with or without lip video, surface EMG); excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted or acoustic input (NAM, voice conversion), synthesizers driven by targets rather than measurements, corpora and reviews; versions merged by title; prior = first public before 2014-03. Every decoder the target cites is decided: Toth et al. 2009 (ref. 3), Nakamura et al. 2011 (ref. 5, F0 from EMG) and Janke et al. 2012 (ref. 8) included; Toda et al. 2001 and Wu et al. 2013 (voice conversion, acoustic input), Toda and Shikano 2005 (NAM, body-conducted acoustic input), Hunt and Black 1996 (text-to-speech), and the EMG recognisers and classifiers of refs. 2, 9, 10, 11, 16, 17 and 18 excluded. Classified by mapping family; within lookup or unit selection, whether the search is restricted to a known or recognised phone identity.",
  "decisions_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
@@ -2941,6 +2942,268 @@
   "recall": 1.0,
   "pids": [
    "isca-toutios12_interspeech"
+  ]
+ },
+ "inclusion_rule_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": "Same rule as the table: decoders that synthesize speech audio or acoustic synthesis parameters (spectral parameters or formants) from measured articulatory signals (EMA, PMA, ultrasound with or without lip video, surface EMG); excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted acoustic input (NAM), articulatory synthesizers driven by targets rather than measurements, corpora and reviews; versions merged by title. Window for this target (first public 2011-08, Interspeech 2011, 27-31 August): prior before 2011-02; [concurrent] 2011-02 to 2012-02; [later] after 2012-02. Two designs classified per prior study: the mapping family (lookup or unit selection, GMM or HMM regression, network, linear, model-based synthesizer) and the output (audible speech rendered from the decoded parameters, or parameters only). Intracortical input is outside this setting; Guenther et al. 2009 is recorded as a cross-signal precedent for formant synthesis, not counted.",
+ "tally_at_target_time_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": {
+  "prior_population_unique": 16,
+  "in_collection_with_text": 9,
+  "family_from_citing_studies": 7,
+  "prior_pids": [
+   "isca-kaburagi98_icslp (1998)",
+   "Yehia, Rubin and Vatikiotis-Bateson 1998, doi:10.1016/S0167-6393(98)00048-X",
+   "Kello and Plaut 2004, doi:10.1121/1.1715112",
+   "Toda, Black and Tokuda 2004, SSW5",
+   "Denby and Stone 2004, ICASSP",
+   "doi-10.1155-s1110865702206046 (Jiang et al. 2002-11)",
+   "isca-engwall05_interspeech (2005-09)",
+   "Denby et al. 2006",
+   "Nakamura, Toda, Nankaku and Tokuda 2006, ICASSP",
+   "icphs2007-hueber-ouisper (2007-08)",
+   "isca-hueber08_segvocoder (2008-09; also isca-hueber08_interspeech)",
+   "Toda, Black and Tokuda 2008, doi:10.1016/j.specom.2007.09.001",
+   "isca-steiner09_interspeech (2009-09)",
+   "isca-bawab09_interspeech (2009-09)",
+   "isca-toth09_interspeech (2009-09)",
+   "isca-felps10_interspeech (2010-09)"
+  ],
+  "concurrent": [
+   "isca-hueber11-usmapping (2011-08; also isca-hueber11_interspeech, doi-10.21437-interspeech.2011-239), GMM, ultrasound and lip video"
+  ],
+  "later_in_table": [
+   "isca-hueber12-trajhmm (2012-09)",
+   "isca-toutios12_interspeech (2012-09)",
+   "Felps, Geng and Gutierrez-Osuna 2012, IEEE TASLP",
+   "Aryal and Gutierrez-Osuna 2013",
+   "isca-toutios13_interspeech",
+   "and every later entry of the table"
+  ],
+  "mapping_family": {
+   "lookup_or_unit_selection": {
+    "n": 4,
+    "of": 16,
+    "pids": [
+     "isca-kaburagi98_icslp",
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder",
+     "isca-felps10_interspeech"
+    ]
+   },
+   "gmm_or_hmm_regression": {
+    "n": 4,
+    "of": 16,
+    "pids": [
+     "Toda 2004",
+     "Nakamura 2006",
+     "Toda 2008",
+     "isca-toth09_interspeech"
+    ]
+   },
+   "network": {
+    "n": 4,
+    "of": 16,
+    "pids": [
+     "Kello and Plaut 2004",
+     "Denby and Stone 2004",
+     "isca-engwall05_interspeech",
+     "Denby et al. 2006"
+    ]
+   },
+   "model_based_synthesizer": {
+    "n": 2,
+    "of": 16,
+    "pids": [
+     "isca-steiner09_interspeech",
+     "isca-bawab09_interspeech"
+    ]
+   },
+   "linear_as_main_mapping": {
+    "n": 2,
+    "of": 16,
+    "pids": [
+     "Yehia et al. 1998",
+     "doi-10.1155-s1110865702206046"
+    ],
+    "note": "association analyses predicting line spectrum pairs from measured articulation by multilinear regression, with correlations; no synthesis"
+   },
+   "linear_as_comparison_condition": {
+    "n": 1,
+    "of": 16,
+    "pids": [
+     "isca-engwall05_interspeech"
+    ],
+    "note": "linear estimation against a one-hidden-layer network on the same data; linear judged perceptually insufficient (Sec. 5.1)"
+   },
+   "non_linear_data_driven": {
+    "n": 12,
+    "of": 16
+   }
+  },
+  "output": {
+   "audible_speech_rendered": {
+    "n": 6,
+    "of": 9,
+    "base": "9 prior studies with text",
+    "pids": [
+     "isca-kaburagi98_icslp",
+     "isca-engwall05_interspeech",
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder",
+     "isca-bawab09_interspeech",
+     "isca-toth09_interspeech"
+    ]
+   },
+   "unresolved": {
+    "n": 1,
+    "of": 9,
+    "pids": [
+     "isca-steiner09_interspeech"
+    ],
+    "note": "resynthesised articulatory trajectories; acoustic output not stated"
+   },
+   "unclassified": {
+    "n": 7,
+    "of": 16,
+    "note": "the seven studies with no text in the collection"
+   },
+   "route": {
+    "direct_frame_wise": 14,
+    "recognised_phones_constrain_unit_selection": 2,
+    "of": 16,
+    "pids_recognition": [
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder"
+    ]
+   },
+   "parameter_error_only": {
+    "n": 2,
+    "of": 9,
+    "pids": [
+     "isca-felps10_interspeech",
+     "doi-10.1155-s1110865702206046"
+    ],
+    "note": "Felps 2010 reports spectral error and defers the perceptual test; Jiang 2002 is an association analysis"
+   }
+  },
+  "tier": "confirmed: the 8 with text checked at the method passage; the family of the 6 others taken from the studies that cite them (table decisions)",
+  "same_group": {
+   "prior_outside_setting": [
+    "doi-10.1016-j.medengphy.2007.05.003 (Fagan et al. 2008, recogniser)",
+    "Gilbert et al. 2010, Med. Eng. Phys. (recogniser)",
+    "isca-hofe10_interspeech (recogniser, 2010-09)"
+   ],
+   "later_in_setting": [
+    "doi-10.1016-j.csl.2016.02.002",
+    "doi-10.5220-0005754100960105",
+    "doi-10.1109-taslp-2017-2757263"
+   ]
+  },
+  "target_reference_list": "13 references; none is an articulatory-to-acoustic mapping decoder (refs. 1 and 4 are the group's recognisers; ref. 6 is an altered-feedback study, duplicated as ref. 7)",
+  "cross_signal_precedent": {
+   "pid": "doi-10.1371-journal.pone.0008218",
+   "note": "Guenther et al. 2009, intracortical, Kalman-filter decoder to F1 and F2 of a formant synthesiser with feedback within 50 ms; outside the articulatory setting, not counted"
+  }
+ },
+ "decisions_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": {
+  "note": "Every candidate keeps the table's include or exclude decision; this target's window re-dates the included ones (prior before 2011-02, [concurrent] to 2012-02). Rows below are candidates found by this review's own keyword search over papers first public up to 2012 that the table lacks.",
+  "doi-10.21437-interspeech.2009-230": "exclude: NAM-to-speech, body-conducted acoustic input (Tran et al. 2009)",
+  "isca-toda05_interspeech": "exclude: NAM-to-speech, body-conducted acoustic input",
+  "doi-10.5772-16622": "exclude: book chapter on NAM and cued-speech recognition",
+  "isca-potard07_interspeech": "exclude: articulatory-model codebook for inversion, no measured input",
+  "isca-brady10_interspeech": "exclude: robotic vocal tract, prosodic timing",
+  "isca-birkholz10_interspeech": "exclude: model-driven articulatory synthesizer",
+  "isca-hofe11-mvoca": "target (also isca-hofe11_interspeech)",
+  "pmc-3637898-guenther": "exclude: intracortical input, outside the setting (same system as doi-10.1371-journal.pone.0008218)",
+  "doi-10.1016-j.specom.2009.11.004": "include, prior: journal version of the Hueber ultrasound and lip-video unit-selection system, counted once with isca-hueber08_segvocoder",
+  "doi-10.1155-s1110865702206046": "include, prior (2002-11): multilinear regression from tongue EMA and face markers to line spectrum pairs with correlations; linear; parameter error only",
+  "Yehia, Rubin and Vatikiotis-Bateson 1998, doi:10.1016/S0167-6393(98)00048-X": "include, prior (1998-10): linear regression from vocal-tract and facial data to line spectrum pairs, r 0.76-0.78 as reported by Engwall 2005; no text in the collection; linear"
+ },
+ "usual_approach_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": {
+  "design": "non-linear data-driven mapping from parallel recordings (lookup, GMM or HMM regression, or network), rendered as audible speech",
+  "n": 12,
+  "of": 16,
+  "tier": "confirmed",
+  "population_unique": 16,
+  "pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "isca-toth09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hueber08_segvocoder"
+  ]
+ },
+ "state_of_the_art_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": {
+  "pid": "doi-10.1109-taslp-2017-2757263",
+  "year": 2017,
+  "timing": "later",
+  "metric": "listener words correct, PMA direct synthesis, 6 healthy speakers, speaker-dependent, overt Arctic sentences, 21 listeners; fixed-lag RNN with whispered excitation 74.81%, DNN-MLEGV with predicted excitation 69.48% (Table II); no formant measure; best speaker M4 92.00% (Table III)",
+  "value": 74.81,
+  "unit": "% words correct",
+  "mapping_value": 69.48,
+  "best_speaker_value": 92.0
+ },
+ "read_fulltext_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": [
+  {
+   "pid": "isca-engwall05_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4, 5.1, 5.2",
+   "quote": "Perceptually, linear estimation was clearly not enough to achieve acceptable speech synthesis."
+  },
+  {
+   "pid": "doi-10.1155-s1110865702206046",
+   "role": "prior",
+   "loc": "Sec. 1; Table 3; Sec. 7",
+   "quote": "A popular linear mapping technique for examining the linear relationship"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2-3",
+   "quote": "use the GMM mapping technique"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0008218",
+   "role": "prior",
+   "loc": "Abstract; Introduction",
+   "quote": "a 2-dimensional space characterized by F1 and F2",
+   "note": "cross-signal precedent, not counted"
+  },
+  {
+   "pid": "isca-hueber11-usmapping",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "asked to transcribe the synthetic speech signals",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2757263",
+   "role": "sota",
+   "loc": "Sec. III; Table II",
+   "quote": "A total of 21 listeners participated in this listening test."
+  }
+ ],
+ "deciding_priors_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": {
+  "pids": [
+   "isca-engwall05_interspeech",
+   "isca-toth09_interspeech",
+   "doi-10.1155-s1110865702206046"
+  ],
+  "note": "Engwall 2005 is the best comparable work for both the mapping (linear against network on the same data) and the output (resynthesised speech judged by ear); Toth 2009 is a frame-wise GMM rendered as audio."
+ },
+ "known_item_recall_speech-synthesis-parameter-generation-for-the-assistive-silent-speech-interface-mvoca": {
+  "seeds": "in-setting studies first public up to 2011 found by this review's own keyword search over paper texts (articulatory-to-acoustic, articulatory synthesis, speech synthesis from, EMG-to-speech, vocal tract spectrum from)",
+  "seeds_found": 8,
+  "in_table": 8,
+  "recall": 1.0,
+  "pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "icphs2007-hueber-ouisper",
+   "isca-hueber08_segvocoder",
+   "isca-bawab09_interspeech",
+   "isca-toth09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hueber11-usmapping"
   ]
  }
 }
