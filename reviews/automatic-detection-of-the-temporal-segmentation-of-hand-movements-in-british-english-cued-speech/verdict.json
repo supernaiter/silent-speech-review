@@ -1,0 +1,12 @@
+{
+ "short": "First British English cued speech hand-position result (65.38% on four positions, one cuer); the new diphthong timing adds about 2 points, with timing constants fitted on test sentences too.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "British English cued speech hand-position recognition (four positions), one hearing cuer, 97 sentences, 80/20 random sentence splits averaged over 100 runs, automatic hand centroid",
+  "paper": "60.68% (multi-Gaussian) and 65.38% (LSTM) with the hybrid segmentation",
+  "prior_best": "no earlier British English figure; closest prior 61.91% LSTM hand-position accuracy on five French positions with the monophthong lag model [@liu2018thesis]",
+  "today": "no later hand-position result on this corpus; later systems on the same 97 sentences report 33.0% phoneme error rate [@liu2024ecocued]",
+  "basis": "The French result uses another language, cuer and number of positions, so it is the closest reference rather than a matched prior; later work on the British corpus measures phoneme recognition, not hand positions."
+ },
+ "position": "For one hearing British English cuer, the paper [@liu2019britishcs] reaches 60.68% (multi-Gaussian) and 65.38% (LSTM) accuracy on four hand positions, with no earlier figure for this language; the closest prior, the same group's French model, gave 61.91% on five positions [@liu2018thesis], and later work on this corpus reports 33.0% phoneme error rate instead of hand-position accuracy [@liu2024ecocued]. The one changed component, a second hand-lead model for the second half of each diphthong slide, is ahead by design: none of the eight earlier hand-cue systems, all French, times diphthongs separately (Appendix), because French cueing has no diphthongs [@liu2018thesis]. Its own gain over the monophthong model is about 2 points (58.74% to 60.68%; 63.14% to 65.38%); most of the 13-point headline gain over audio timing comes from that earlier model. The strongest overreach is the significance of that 2-point margin: every lag constant is fitted on all 97 sentences, test sentences included (Sec. 3), and the stated spread of about 0.2% is far below the sampling spread of a 20% test split. Unsupported: any benefit for a full recogniser, since test segments come from forced alignment of the known transcript (Algorithm 1) and the group's continuous recogniser found no significant gain from lag-based segmentation [@liu2018tandem]."
+}
