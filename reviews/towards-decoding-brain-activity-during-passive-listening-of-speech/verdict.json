@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure with earlier work: film-listening iEEG decoded to mel spectrograms, scored only by a validation error that also stopped training; the output was incomprehensible.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Reconstructing the mel spectrogram of heard speech from intracranial recordings made while patients watch a film",
+  "paper": "Best validation MSE 0.652 on standardized 80-bin mel (FC-DNN, subject 60); speech not comprehensible by informal listening; no correlation or untouched test score [@fodor2024towards]",
+  "prior_best": "Closest earlier film study, different film, 9 subjects pooled: log-mel r = 0.64 ± 0.07 on test fragments, direct decoder output unintelligible [@berezutskaya2022towards]",
+  "today": "No later film-listening reconstruction; on clean heard TIMIT sentences, mel-spectrogram R² 0.824 and Whisper WER 18.9% through a pretrained speech-synthesis pathway, 9 participants, about 20 min each [@li2026high]",
+  "basis": "The target reports only validation MSE, a measure no earlier heard-speech reconstruction uses, on a different film and per-subject models, so it cannot be ranked; intelligibility, the one judgement both film studies make, was absent in both."
+ },
+ "position": "At first public (February 2024) the paper reports only a validation mean squared error (best 0.652, standardized mel) for speech its authors found incomprehensible [@fodor2024towards], a measure no earlier reconstruction uses, so its standing cannot be ranked; the closest film study, on another film with 9 pooled subjects, reached log-mel r = 0.64 ± 0.07 with an equally unintelligible direct decoder [@berezutskaya2022towards], and today clean TIMIT sentences reach mel R² 0.824 and an 18.9% Whisper word error rate via a pretrained synthesis pathway [@li2026high]. Film listening is standard, since that prior used it first; the neural input is behind, one 1–120 Hz envelope where all 8 earlier intracranial reconstructions use a separate high-gamma envelope (Appendix). The evaluation is behind: every number is the lowest validation error over epochs on a split that also stops training (public code), which undoes the claim of performance on unseen data (Sec. 4.1). The electrode-placement conclusion (Sec. 5.2) is unsupported: one occipital control, no spread over the 10 runs, and the control only 0.013 behind subject 46 under the FC-DNN (Tables 1–2). Listened speech is called \"relatively unexplored\" (Sec. 2), against 12 earlier heard-sound reconstructions (Appendix)."
+}
