@@ -1854,6 +1854,7 @@
  "used_by": [
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
   "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
+  "ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation",
   "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces",
   "stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr"
  ],
@@ -2087,5 +2088,143 @@
   "value": 25.2,
   "unit": "%"
  },
- "verdict_basis_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": "Behind, best comparable work: four read earlier imagined-speech EEG decoders average over repeated partitions, which the target does not: Gasparini et al. 2022 (same recordings, per-subject folds, nested for networks; best comparable, read), Lopez-Bernal et al. 2024 (same recordings, 5-fold, read), EEG-Transformer 2021 (5-fold, read) and the deep metric learning decoder 2021 (5-fold, read)."
+ "verdict_basis_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": "Behind, best comparable work: four read earlier imagined-speech EEG decoders average over repeated partitions, which the target does not: Gasparini et al. 2022 (same recordings, per-subject folds, nested for networks; best comparable, read), Lopez-Bernal et al. 2024 (same recordings, 5-fold, read), EEG-Transformer 2021 (5-fold, read) and the deep metric learning decoder 2021 (5-fold, read).",
+ "screen_ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation": {
+  "window": "prior = first public before 2024-06-09; [concurrent] 2024-06-09 to 2025-06-09; [later] after 2025-06-09 (target first public 2024-12-09, arXiv v1, the only arXiv version; journal version IEEE Access 2026)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. Every decoder the target cites on these recordings is decided; decoders with no record in the collection keep the labels recorded for them in this table.",
+  "design_compared": "(a) stated unit of the train/test partition: trials within each participant, held-out participants, hold-out split with unit not stated, or no partition stated; (b) feature selection or hyperparameters stated to be fitted inside the training folds (nested).",
+  "included_prior": {
+   "(no record) van den Berg et al. 2021-09, doi:10.1109/ICHMS53169.2021.9582457": "EEGNet, 29.67% (target Table 2, ref. [57]); learned network; partition unclassified; cited by the target",
+   "arxiv-2210.06472": "Gasparini et al. 2022-10, LSTM and BiLSTM on raw signals (SVM and XGBoost also run); learned network as main model; per-subject four-fold folds over trials, deep models with nested cross-validation; not cited by the target",
+   "doi-10.21203-rs.3.rs-2287259-v1": "Wei et al. 2022-11, SVM on intrinsic mode functions; hand-crafted features with a shallow classifier; no partition unit stated; not cited by the target",
+   "(no record) Merola et al. 2023-06, doi:10.1109/AIIoT58121.2023.10174580": "random forest, SVM and kNN on time-frequency and statistical features; hand-crafted features with a shallow classifier; hold-out split, unit not stated; classifier combination and pooled-feature selection undetermined; not cited by the target",
+   "(no record) Ng and Guan 2023-09, doi:10.1007/978-3-031-44237-7_13": "Siamese VAE; learned network; leave-one-subject-out; not cited by the target",
+   "(no record) Tyrrell and Kapourchali 2023-10, doi:10.1109/BSN58485.2023.10331182": "shift-invariant sparse coding with a CNN; learned network; hold-out split, unit not stated; not cited by the target",
+   "doi-10.54254-2755-2721-42-20230786": "Sun 2024, hybrid small-world network; learned network; no partition unit stated; not cited by the target",
+   "(no record) Ng and Guan 2024-04, doi:10.1016/j.neunet.2024.106108": "meta-learning network; learned network; leave-one-subject-out; not cited by the target",
+   "doi-10.1088-1741-2552-ad3f50": "Lopez-Bernal et al. 2024-04, Morlet-wavelet inter-trial coherence with SVM and kNN; hand-crafted features with a shallow classifier; 5-fold per subject and session, phase templates per word and session; not cited by the target"
+  },
+  "included_concurrent": {
+   "doi-10.3389-fnhum.2025.1484470": "Radwan et al. 2025-01, tree ensembles on CSP and conformer features, 46.6% per subject, 32% held-out subjects"
+  },
+  "included_later": [
+   "doi-10.3390-s25216541 (STCCA, 2025-11)",
+   "doi-10.12688-openresafrica-16257.3 (dual-branch model; these recordings in version 3, 2026-10)",
+   "arxiv-2601.21148 (BrainStack, 2026-01)",
+   "doi-10.31796-ogummf.1871961 (Karakas, 2026-04)",
+   "doi-10.21203-rs.3.rs-8963357-v1 (2026-04)",
+   "cogneuro-00725-degraph (2026-04)",
+   "doi-10.21203-rs.3.rs-9694892-v1 (Van Dyck and Van Hulle, 2026-05)",
+   "zenodo-imgspeech-baselines (2026-09)",
+   "essex-43322-tates-thesis (2026 thesis)",
+   "sut-warren26_thesis (2026 thesis)"
+  ],
+  "excluded": {
+   "doi:10.1109/ACCESS.2024.3474854": "Abdulghani et al. 2024-10; recordings not identified in its abstract; excluded from the count",
+   "pmc-12287026-innspeech, doi-10.1007-s00521-024-10456-z": "reviews by the target's group (2025); no decoder; excluded",
+   "other candidates": "All other candidates of this topic table keep their recorded exclude decisions (descriptors, reviews, other recordings or tasks)."
+  },
+  "target_reference_list_check": "The target cites one decoder on these recordings, van den Berg et al. 2021 [57] (no record; added), and the dataset descriptor [23]. Its other references are vowel, phoneme and word decoders on other recordings ([14]-[22]), neuroscience sources, artifact-removal and feature-selection method sources, and stacking studies outside speech ([52]-[54]); all excluded. It does not cite Gasparini et al. 2022, Wei et al. 2022 or Lopez-Bernal et al. 2024.",
+  "same_group_priors": 0
+ },
+ "prior_time_tally_ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation": {
+  "window": "prior = first public before 2024-06-09; [concurrent] 2024-06-09 to 2025-06-09; [later] after 2025-06-09 (target first public 2024-12-09, arXiv v1, the only arXiv version; journal version IEEE Access 2026)",
+  "population_prior_unique": 9,
+  "classified": 8,
+  "design_counts": [
+   {
+    "design": "trial-level folds within each participant stated",
+    "n": 2,
+    "of": 9
+   },
+   {
+    "design": "held-out participants",
+    "n": 2,
+    "of": 9
+   },
+   {
+    "design": "hold-out split, unit not stated",
+    "n": 2,
+    "of": 9
+   },
+   {
+    "design": "no partition unit stated",
+    "n": 2,
+    "of": 9
+   },
+   {
+    "design": "unclassified (no record)",
+    "n": 1,
+    "of": 9
+   },
+   {
+    "design": "selection or hyperparameters stated to be fitted inside training folds",
+    "n": 1,
+    "of": 4,
+    "note": "of the 4 priors with source text; Gasparini et al. 2022"
+   }
+  ],
+  "target": "per-subject 10-fold cross-validation over trials; MRMR selection not stated to be inside the folds (ordered before them in Sec. 2.7 and Fig. 7); K = 590 chosen on the cross-validated results"
+ },
+ "read_fulltext_ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation": [
+  {
+   "pid": "arxiv-2412.17824",
+   "role": "target",
+   "loc": "Sec. 2.6.1; Sec. 2.7; Sec. 3.1",
+   "quote": "MRMR is applied to the data of each subject separately"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2287259-v1",
+   "role": "prior",
+   "loc": "Table 6",
+   "quote": "Average 99.24 99.24 99.67 99.66"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Sec. 4.2; Table 2",
+   "quote": "each subject individually, using nested cross-validation."
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "role": "prior",
+   "loc": "Discussion; Sec. 2.3.2",
+   "quote": "ing accuracies of 59.55% (SVM) and 56.08% (kNN)."
+  },
+  {
+   "pid": "doi-10.31796-ogummf.1871961",
+   "role": "sota",
+   "loc": "Abstract; Sec. 2.3",
+   "quote": "yielding a group-level mean accuracy of 54.13%"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "Nieto 2022 25.0 25.0 25.1 23.7 23.3 24.1 25.6 23.0 22.0 24.4 28.1 23.5 26.9 25.2 29.2"
+  },
+  {
+   "pid": "doi-10.12688-openresafrica-16257.3",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "the mean S-d accuracy was 90.23 ± 10.61%"
+  }
+ ],
+ "state_of_the_art_ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word balanced accuracy, subject-specific nested 5x5 cross-validation, seven decoders, chance 25%",
+  "value": 25.2,
+  "unit": "%",
+  "note": "With selection fitted inside each training fold, a later pooled-feature pipeline reaches 54.13% (Karakas 2026); without stated fold-internal fitting the highest later per-participant figure is 90.23% (dual-branch model, version 3)."
+ },
+ "known_item_recall_ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation": {
+  "items": [
+   "van den Berg et al. 2021, doi:10.1109/ICHMS53169.2021.9582457"
+  ],
+  "found": 0,
+  "of": 1,
+  "note": "the one decoder on these recordings the target cites has no record in the collection and is added to the population"
+ }
 }
