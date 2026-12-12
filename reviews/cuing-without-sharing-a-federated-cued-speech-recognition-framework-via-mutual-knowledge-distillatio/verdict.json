@@ -1,0 +1,12 @@
+{
+ "short": "Lowest error on the Mandarin four-cuer cued speech set when published (14.8% vs 24.5%), and the first federated cued speech recogniser; plain federated averaging already reached 17.8%.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Mandarin Chinese cued speech recognition, four cuers (1,000 sentences each), phoneme-level CER, no lexicon or language model, 80/20 split per cuer with no sentence overlap",
+  "paper": "14.8% CER (federated training)",
+  "prior_best": "24.5% CER, centralized, 4:1 sentence split with overlap of a sentence's four recordings not stated [@liu2023cmml]",
+  "today": "14.8% remains the lowest on a sentence-disjoint multi-cuer split; concurrent centralized 22.2% [@liu2024ecocued]; 3.50% with folds over videos that share sentences [@papadimitriou2025multistream]",
+  "basis": "Same corpus and split ratio, different split rule and schedule; the paper's own federated averaging of the same model reaches 17.8%, so most of the lead over 24.5% is not due to the proposed distillation."
+ },
+ "position": "On the Mandarin four-cuer cued speech set, the paper's 14.8% phoneme-level character error rate (CER) (Zhang 2023) was the lowest reported when it appeared, against 24.5% for the only earlier system on that set (Liu 2023), and no later system reports lower on a sentence-disjoint split (Appendix); yet its own federated-averaging baseline with the same model already reaches 17.8% (Table 2), so 6.7 of the 9.7 points do not come from the proposed method. The change is in training (M03): one client per cuer and two-way distillation with a server-side text model, ahead by design, since all 9 earlier cued speech recognisers train on pooled data (Appendix). Its gain over the strongest federated baseline is small, 0.6 to 2.4 points in Table 2 and 2.0 points on held-out cuers (Table 5), from one run each. The claim to beat centralized training by 9.7 points does not hold (M12, Table 1): the centralized rows equal another paper's published values, obtained under its split and schedule. Privacy is asserted rather than measured: the server keeps every training transcript and collects every client's test videos (Sec. 5.1)."
+}

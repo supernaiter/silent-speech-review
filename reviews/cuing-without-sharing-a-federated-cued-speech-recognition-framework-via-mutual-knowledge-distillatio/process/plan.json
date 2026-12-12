@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2308.03432",
+ "first_public": "2023-08",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "recorded cuers",
+  "M02": "sentence-level labels",
+  "M04": "Mandarin four-cuer corpus of the earlier same-group recogniser",
+  "M05": "RGB video",
+  "M06": "visual model of the earlier same-group recogniser",
+  "M07": "none",
+  "M08": "phoneme sequence",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "corpus transcriptions",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "cued-speech-federated-training",
+   "inclusion_rule": "Recognisers classified by where training happens: one model trained on data pooled at one site; or federated training, one client per data owner with only model parameters or gradients exchanged. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables, characters or words) first public before 2023-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2023-08 is concurrent, later ones are later. Across the whole collection, every work whose main text matches federated or decentralised is also decided: included only if it trains a speech, lip or neural decoder across clients without pooling the data.",
+   "pattern": "(cued[- ]speech|\\bcuers?\\b|cued-speech)",
+   "fulltext_pattern": "(cued[- ]speech|\\bcuers?\\b|federated|decentrali[sz]ed)",
+   "design_field": "M03 training regime",
+   "metric": "phoneme-level CER on the Mandarin four-cuer set"
+  },
+  {
+   "slot": "M12",
+   "topic": "cued-speech-mandarin-split-protocol",
+   "reuse": "components/M12/cued-speech-mandarin-split-protocol.json (append only, slug-suffixed keys)",
+   "inclusion_rule": "Earlier systems evaluated on the Mandarin four-cuer corpus (1,000 sentences, 4,000 videos), classified by whether the split keeps sentences disjoint between training and test and whether a held-out-cuer test is reported. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2025-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2025-08 is concurrent.",
+   "metric": "phoneme-level CER or PER on the Mandarin four-cuer set"
+  }
+ ]
+}
