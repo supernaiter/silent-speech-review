@@ -150,12 +150,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
+- [Brain-Machine Interfaces for Real-time Speech Synthesis](../brain-machine-interfaces-for-real-time-speech-synthesis/) (2011). First speech synthesizer steered in real time by scalp EEG: 71% vowel-target accuracy for one user in one session; the vowels are relabelled limb imagery and no chance level is given.
 - [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
 - [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
 - [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR, cross-modal tests and a 2102-word list are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
 - [Reconstructing Speech from Human Auditory Cortex](../reconstructing-speech-from-human-auditory-cortex/) (2012). Decoding ahead for 2012: earliest heard-speech spectrogram reconstruction from human ECoG, above zero in all 15 patients; modulation result is a group effect; word readout uses one patient.
 - [Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces](../whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces/) (2012). No shared measure in 2012: 1.93 of 25 words missed in unsegmented articulograph streams, but 8.08 false alarms per 25 words are left out of the accuracy claim; speaking mode unstated.
-- [Decoding spoken words using local field potentials recorded from the cortical surface](../decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/) (2010). Micro-ECoG closed-set word decoding departs from 2009 intracortical formant decoding and clinical grids but stays standard: one patient, one split, selection on test data.
 
 ---
 
