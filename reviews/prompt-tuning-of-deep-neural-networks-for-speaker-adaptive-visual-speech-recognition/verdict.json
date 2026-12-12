@@ -1,0 +1,12 @@
+{
+ "short": "Best labelled speaker adaptation for lip reading when posted (GRID 3.80% WER, LRW-ID 89.99%), since passed; its edge over fine-tuning holds only with little data and rests on test-chosen settings.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Labelled speaker adaptation of a lip reader to unseen speakers with 5 minutes per speaker: GRID speakers 1, 2, 20, 22 (WER) and LRW-ID 20 speakers (word accuracy)",
+  "paper": "3.80% WER (GRID), 89.99% (LRW-ID)",
+  "prior_best": "5.67% WER (GRID) and 88.48% (LRW-ID, with speaker-invariant training) by the same group's user-dependent padding [@kim2022udp], arXiv 2022-08-09",
+  "today": "2.73% WER and 91.17% by He et al. [@he2024speaker] (full fine-tuning of their model 2.51% and 91.13%); LSHUC [@luo2023separable] 3.59% and 90.45%",
+  "basis": "Same speakers, splits and adaptation minutes in all compared papers; the LRW-ID lead over the earlier padding is mostly a stronger unadapted model, the GRID lead is carried by the adaptation."
+ },
+ "position": "At first posting the paper [@kim2023prompt] set the best labelled-adaptation result on GRID's four unseen speakers, 3.80% WER with 5 minutes per speaker against 5.67% for the same group's earlier user-dependent padding [@kim2022udp], and 89.99% on LRW-ID against 88.48% for that padding with speaker-invariant training; today [later] He et al. [@he2024speaker] report 2.73% and 91.17% under the same protocol. Speaker adaptation (M03) is ahead: on GRID it beats the earlier padding by 1.87 points on the same speakers and minutes <!--calc-->, a gain carried by the adaptation, and none of the 331 other earlier lip-reading decoders learns an input prompt (Appendix); the closest priors use visual i-vectors [@kandala2019speaker], fMLLR [@almajai2016improved] or adversarial retraining [@wand2017improving]. The padding form is the group's own earlier method, and on LRW-ID most of the lead comes from a stronger unadapted model. The claim that prompts \"even outperform the finetuning methods\" on LRW-ID with under 5 minutes (Sec. 5.2) holds in direction at 1 and 3 minutes, but the 5-minute lead is 0.08 points for a combination picked on the test speakers, with no spread, and full fine-tuning wins on GRID (Table 8). Evaluation (M12) is standard and weaker than the group's own earlier protocol, which averaged 5 folds of adaptation samples [@kim2022udp]."
+}

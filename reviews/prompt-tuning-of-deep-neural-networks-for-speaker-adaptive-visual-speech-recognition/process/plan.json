@@ -1,0 +1,80 @@
+{
+ "target": [
+  "arxiv-2302.08102"
+ ],
+ "first_public": "2023-02",
+ "window": "prior before 2022-08; [concurrent] 2022-08 to 2023-08; [later] after 2023-08",
+ "population": "one filtered lip-reading decoder population for both topics: 331 prior, 42 [concurrent], 322 [later], 49 date unresolved",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "lineage": "GRID read sentences and LRW broadcast words"
+  },
+  "M02": {
+   "class": "unchanged",
+   "lineage": "text labels only"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "visual-speech-speaker-adaptation",
+     "reuse": "components/M03/visual-speech-speaker-adaptation.json",
+     "inclusion_rule": "The one filtered lip-reading decoder population dated against 2023-02, classified by the speaker-adaptation design its text names, including learned padding or input prompts and adapters or low-rank adaptation; mention counts, versions once, target excluded.",
+     "pattern": "full-text design regexes over the population",
+     "design_field": "full-text pattern counts",
+     "metric": "GRID WER and LRW-ID word accuracy at 1, 3, 5 minutes of adaptation"
+    }
+   ]
+  },
+  "M04": {
+   "class": "unchanged",
+   "lineage": "offline clips"
+  },
+  "M05": {
+   "class": "unchanged",
+   "lineage": "grayscale mouth crops"
+  },
+  "M06": {
+   "class": "unchanged",
+   "lineage": "LipNet-style CNN and ResNet-18 front ends with Transformer back ends"
+  },
+  "M07": {
+   "class": "unchanged",
+   "lineage": "GRID decoding not stated"
+  },
+  "M08": {
+   "class": "unchanged",
+   "lineage": "words and word sequences"
+  },
+  "M09": {
+   "class": "unchanged",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "unchanged",
+   "lineage": "LRW-ID labels from user-dependent padding (same group)"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "lipreading-speaker-dependence-protocol",
+     "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+     "inclusion_rule": "The same population classified by the evaluation protocol its text names (speaker-independent, adaptation and test sets, development speakers, spread or significance).",
+     "pattern": "full-text design regexes over the population",
+     "design_field": "full-text pattern counts",
+     "metric": "protocol"
+    }
+   ]
+  },
+  "M13": {
+   "class": "unchanged",
+   "lineage": "parameter count per speaker"
+  }
+ }
+}
