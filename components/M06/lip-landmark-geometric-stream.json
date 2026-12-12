@@ -16118,6 +16118,7 @@
   "landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource",
   "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion",
   "lip-localization-and-viseme-classification-for-visual-speech-recognition-alife",
+  "lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks",
   "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks",
   "lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers",
   "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
@@ -25226,5 +25227,133 @@
    "quote": "The average recognition accuracy across all participants was 91.2%",
    "by": "development-of-novel-lip-reading-recognition-algorithm"
   }
- ]
+ ],
+ "inclusion_rule_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": "Lip-reading, VSR or AVSR decoders in the collection (lip-reading terms at least three times in the main text) whose main text names patch-based appearance (patch-based features, patch features or patch AAMs, mouth or ROI patches, patches around or centred on landmarks, local patches, block-based features), first public before 2019-01, plus the patch-feature decoder that two read priors tabulate from outside the collection (Lucey and Sridharan 2006); each labelled by how patch appearance enters the recognizer: whole-mouth features fused with patch features; grid patches alone; patches around landmarks; patches only as the support of a whole-ROI transform or filter bank; or no patch decoder (related-work mention or concept only). Boundary: forgery detection, synthesis and mouth-crop preprocessing are excluded; versions merged by title. Dated against the target first public month 2019-07: prior before 2019-01, [concurrent] 2019-01 to 2020-01, [later] after 2020-01.",
+ "decisions_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": [
+  {
+   "pids": "isca-lucey05_avsp",
+   "first_public": "2005-07",
+   "bin": "prior",
+   "decision": "include",
+   "design": "whole-ROI features; patch (free-parts) representation proposed as a concept, no patch decoder"
+  },
+  {
+   "pids": "outside the collection (tabulated by arxiv-1701.05847 Table 1 and arxiv-1904.01954 Table 1)",
+   "title": "Lucey and Sridharan 2006, patch-based features + HMM",
+   "first_public": "2006",
+   "bin": "prior",
+   "decision": "include",
+   "design": "grid patches alone"
+  },
+  {
+   "pids": "isca-lucey08_avsp",
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "whole-mouth features fused with grid-patch features (two-stream HMM, decision fusion)"
+  },
+  {
+   "pids": "oa-W650851844",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "design": "patches only as the support of a whole-ROI transform (8 x 8 block DCT)"
+  },
+  {
+   "pids": "isca-sterpu17_avsp; arxiv-1805.11688",
+   "first_public": "2017-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "patches around landmarks (patch AAMs), compared with holistic models, not fused"
+  },
+  {
+   "pids": "isca-zimmermann17_avsp; arxiv-1710.07168",
+   "first_public": "2017-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "patches only as the support of a whole-ROI filter bank (PCA network)"
+  },
+  {
+   "pids": "arxiv-1701.05847",
+   "first_public": "2017-01",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "related-work table mention only"
+  },
+  {
+   "pids": "doi-10.1109-access.2019.2927166",
+   "first_public": "2019-07",
+   "bin": "target",
+   "decision": "include",
+   "design": "whole-mouth tiled-frame image and tiled patches around 16 lip landmarks, separately trained CNNs averaged (committee)"
+  },
+  {
+   "pids": "arxiv-1904.01954",
+   "first_public": "2019-04",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": "related-work table mention only"
+  },
+  {
+   "pids": "arxiv-2403.16071",
+   "first_public": "2024-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "patches around lip landmarks fused by attention"
+  }
+ ],
+ "design_counts_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": {
+  "prior": {
+   "included": 6,
+   "in_collection": 5,
+   "outside_collection": 1,
+   "whole-mouth features fused with patch features": 1,
+   "grid patches alone": 1,
+   "patches around landmarks": 1,
+   "patches only as transform or filter support": 2,
+   "no patch decoder": 1,
+   "whole-mouth and landmark-patch streams combined": 0
+  },
+  "note": "the target is an earlier landmark-centred patch decoder than the later 2024 entry counted under the landmark-guided review keys (prior 0); it is dated 2019-07"
+ },
+ "usual_approach_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": {
+  "design": "whole-mouth appearance; patch appearance in 3 of 6 prior patch-naming decoders (fused with whole-mouth features in 1)",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "isca-lucey08_avsp",
+   "isca-sterpu17_avsp"
+  ],
+  "note": "closest prior: Lucey et al. 2008 fuse holistic and grid-patch features by a two-stream HMM, 26.76% against 27.66% WER for holistic alone (frontal, IBM smart-room digits)"
+ },
+ "state_of_the_art_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": {
+  "pid": "isca-lucey08_avsp",
+  "year": 2008,
+  "timing": "prior",
+  "metric": "connected-digit WER, IBM smart-room frontal view, holistic plus best patch fused (holistic alone 27.66)",
+  "value": 26.76,
+  "unit": "% WER",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": [
+  {
+   "pid": "isca-lucey08_avsp",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3; Sec. 4",
+   "quote": "fusion of holistic and the best patch based features further improves visual speech recognition performance, compared to either feature set alone."
+  },
+  {
+   "pid": "isca-sterpu17_avsp",
+   "role": "prior",
+   "loc": "Fig. 1 caption; Sec. 4.2",
+   "quote": "other three models perform similarly, yet reaching an accuracy of ≈25% on the entire set"
+  }
+ ],
+ "fulltext_check_lip-reading-using-committee-networks-with-two-different-types-of-concatenated-frame-blocks": {
+  "scope": "collection records naming lip reading, VSR or AVSR at least three times, main text before the reference list",
+  "keyword_matched_records": 28,
+  "prior_keyword_matched_unique": 6,
+  "note": "6 prior unique studies in the collection, 1 of them a related-work table mention only"
+ }
 }
