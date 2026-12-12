@@ -9611,6 +9611,29 @@
    "loc": "Sec. 4",
    "quote": "ternal LM was used.",
    "by": "e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "re-scored by applying the bigram LM with the scaling factor over the range 5-15",
+   "by": "building-large-vocabulary-speaker-independent-lipreading-systems"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "role": "sota",
+   "loc": "Table VI",
+   "quote": "LipSound2 + LM 1.5 6.4 39.77 43.53",
+   "by": "building-large-vocabulary-speaker-independent-lipreading-systems",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-koumparoulis20-resource",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "48.07 53.89 61.34 44.86",
+   "by": "building-large-vocabulary-speaker-independent-lipreading-systems",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -9673,6 +9696,7 @@
  },
  "used_by": [
   "audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture",
+  "building-large-vocabulary-speaker-independent-lipreading-systems",
   "comparing-phonemes-and-visemes-with-dnn-based-lipreading",
   "deep-lip-reading-a-comparison-of-models-and-an-online-application",
   "e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp",
@@ -10918,5 +10942,1204 @@
    "arxiv-2401.09802"
   ]
  },
- "used_by_e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp": true
+ "used_by_e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp": true,
+ "inclusion_rule_building-large-vocabulary-speaker-independent-lipreading-systems": "Visual-only or audio-visual recognisers trained and tested on TCD-TIMIT video: every collection study whose source text names TCD-TIMIT (139 collection entries), merged by real title, plus the corpus paper cited by the target without source text; each candidate gets an include or exclude decision (enhancement, separation, video-to-speech synthesis, animation, surveys, theses, dataset papers, perception studies and studies naming TCD-TIMIT only as another corpus are excluded); target excluded; every work the target cites gets a decision. Dated against the target's first public month 2018-09 (Interspeech 2018): prior before 2018-03, [concurrent] 2018-03 to 2019-03, [later] after 2019-03. Each included study carries design labels assigned per study from its own text (front end, speaker-adapted features, recogniser, output units, language model, control for sentences repeated across speakers); counts are design counts over these labels. Topic boundary for M07: the use-time language model (order, text source, scale), an LM ablation, and any control for TIMIT sentences repeated across speakers (SA sentences read by all speakers, sx sentences read by several).",
+ "usual_approach_building-large-vocabulary-speaker-independent-lipreading-systems": {
+  "design": "word bigram trained on TCD-TIMIT text in both prior word-level TCD-TIMIT recognisers; LM order varied in 0 of 6 prior recognisers; repeated-sentence control in 0 of 6",
+  "n": 2,
+  "tier": "confirmed (design labels per study, unique studies)",
+  "population_unique": 6,
+  "pids": [
+   "isca-thangthai17-dnnsdt",
+   "arxiv-1805.02924"
+  ],
+  "note": "[Concurrent] 4: repeated SA sentences removed in 1 (Sterpu et al. 2018); LM order varied in 1 (the author thesis). [Later] 7: repeated sx and unique si sentences scored apart in 1 (Sterpu et al. 2020); word bigram from the training set in 2 (Koumparoulis et al. 2019, 2020); 6-gram KenLM after lip-to-speech in 1 (LipSound2)."
+ },
+ "state_of_the_art_building-large-vocabulary-speaker-independent-lipreading-systems": {
+  "pid": "isca-koumparoulis20-resource",
+  "year": 2020,
+  "metric": "TCD-TIMIT official speaker-independent split, visual-only word recognition from TCD-TIMIT data only, training-set word bigram (LipSound2 reaches 43.53% with external pretraining and an out-of-domain 6-gram LM)",
+  "value": 44.86,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "design_counts_building-large-vocabulary-speaker-independent-lipreading-systems": {
+  "prior": {
+   "learned_front_end": 0,
+   "fmllr": 4,
+   "word_level": 2,
+   "lm_order_varied": 0,
+   "repeated_sentence_control": 0,
+   "population": 6,
+   "hand_crafted_front_end": 6,
+   "dnn_hmm": 4,
+   "hand_crafted_fmllr_dnn_hmm": 4
+  },
+  "concurrent": {
+   "learned_front_end": 3,
+   "fmllr": 1,
+   "word_level": 1,
+   "lm_order_varied": 1,
+   "repeated_sentence_control": 1,
+   "population": 4
+  },
+  "later": {
+   "learned_front_end": 7,
+   "fmllr": 0,
+   "word_level": 4,
+   "lm_order_varied": 0,
+   "repeated_sentence_control": 1,
+   "population": 7
+  }
+ },
+ "studies_building-large-vocabulary-speaker-independent-lipreading-systems": [
+  {
+   "study": "harte2015tcdtimit",
+   "first_public": "2015-05",
+   "period": "prior",
+   "task": "viseme recognition, SD and SI",
+   "front_end": "DCT (hand-crafted)",
+   "fmllr": false,
+   "recogniser": "HMM",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "learned_front_end": false
+  },
+  {
+   "study": "abdelaziz2017ntcd",
+   "first_public": "2017-08",
+   "period": "prior",
+   "task": "phone recognition, SI, video-only and AV",
+   "front_end": "DCT+PCA (hand-crafted)",
+   "fmllr": true,
+   "recogniser": "DNN-HMM (Kaldi)",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "learned_front_end": false
+  },
+  {
+   "study": "abdelaziz2017turbo",
+   "first_public": "2017-08",
+   "period": "prior",
+   "task": "phone recognition, SI, audio-visual",
+   "front_end": "DCT+PCA (hand-crafted)",
+   "fmllr": true,
+   "recogniser": "DNN-HMM (Kaldi)",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "learned_front_end": false
+  },
+  {
+   "study": "thangthai2017improving",
+   "first_public": "2017-08",
+   "period": "prior",
+   "task": "word recognition, SD and SI",
+   "front_end": "Eigenlips (PCA, hand-crafted)",
+   "fmllr": true,
+   "recogniser": "DNN-HMM with sMBR (Kaldi WFST)",
+   "word_level": true,
+   "lm": "word bigram from TCD-TIMIT text, scale 5-15",
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "si_word_accuracy": 51.29,
+   "learned_front_end": false
+  },
+  {
+   "study": "thangthai2017comparing",
+   "first_public": "2017-09",
+   "period": "prior",
+   "task": "word, phoneme and viseme recognition, SD and SI",
+   "front_end": "DCT and Eigenlips (hand-crafted)",
+   "fmllr": true,
+   "recogniser": "CD-DNN-HMM (Kaldi WFST)",
+   "word_level": true,
+   "lm": "word bigram",
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "learned_front_end": false
+  },
+  {
+   "study": "sterpu2017towards",
+   "first_public": "2017-08",
+   "period": "prior",
+   "task": "viseme recognition, SD",
+   "front_end": "AAM and DCT (hand-crafted)",
+   "fmllr": false,
+   "recogniser": "HMM (HTK)",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "learned_front_end": false
+  },
+  {
+   "study": "sterpu2018can",
+   "first_public": "2018-05",
+   "period": "concurrent",
+   "task": "viseme recognition, SD",
+   "front_end": "DCT; CNN variants did not converge",
+   "learned_front_end": false,
+   "fmllr": false,
+   "recogniser": "sequence-to-sequence LSTM",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": true
+  },
+  {
+   "study": "vanhecke2018resource",
+   "first_public": "2018-03",
+   "period": "concurrent",
+   "task": "phoneme recognition, lipspeakers, audio-visual",
+   "front_end": "CNN (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "CNN-LSTM",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false
+  },
+  {
+   "study": "burton2018playoff",
+   "first_public": "2018-10",
+   "period": "concurrent",
+   "task": "frame-level phoneme classification, SI",
+   "front_end": "CNN features best (learned); DCT, AAM compared",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "SVM and HMM",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false
+  },
+  {
+   "study": "thangthai2018thesis",
+   "first_public": "2018-11",
+   "period": "concurrent",
+   "task": "word recognition, SD and SI, three folds",
+   "front_end": "deep autoencoder (learned)",
+   "learned_front_end": true,
+   "fmllr": true,
+   "recogniser": "DNN-HMM with sMBR (Kaldi WFST)",
+   "word_level": true,
+   "lm": "word bigram; order sweep repeated",
+   "lm_order_varied": true,
+   "repeated_sentence_control": false,
+   "si_word_accuracy": 59.42,
+   "note": "59.42% after removing the sentence-end silence phone located by acoustic forced alignment; same group; not in the collection, added from the UEA repository record"
+  },
+  {
+   "study": "koumparoulis2019mobilipnet",
+   "first_public": "2019-09",
+   "period": "later",
+   "task": "word recognition, official SI split",
+   "front_end": "CNN (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "CNN-TDNN, WFST",
+   "word_level": true,
+   "lm": "training-set word bigram",
+   "lm_order_varied": false,
+   "repeated_sentence_control": false
+  },
+  {
+   "study": "koumparoulis2020resource",
+   "first_public": "2020-10",
+   "period": "later",
+   "task": "word recognition, official SI split",
+   "front_end": "CNN (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "CNN-TDNN ensemble, WFST",
+   "word_level": true,
+   "lm": "training-set word bigram",
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "si_wer": 44.86
+  },
+  {
+   "study": "sterpu2020teach",
+   "first_public": "2020-03",
+   "period": "later",
+   "task": "character AVSR, own SI partition",
+   "front_end": "CNN (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "attention sequence-to-sequence",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": true
+  },
+  {
+   "study": "chen2020duallip",
+   "first_public": "2020-09",
+   "period": "later",
+   "task": "phoneme recognition, SD",
+   "front_end": "CNN (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "sequence-to-sequence",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false
+  },
+  {
+   "study": "lin2021simullr",
+   "first_public": "2021-08",
+   "period": "later",
+   "task": "phoneme recognition, recommended split",
+   "front_end": "CNN (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "transducer",
+   "word_level": false,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false
+  },
+  {
+   "study": "qu2022lipsound2",
+   "first_public": "2021-12",
+   "period": "later",
+   "task": "word recognition via lip-to-speech, SD and SI",
+   "front_end": "CNN (learned), VoxCeleb2 pretraining",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "lip-to-speech then LibriSpeech-pretrained ASR",
+   "word_level": true,
+   "lm": "6-gram KenLM",
+   "lm_order_varied": false,
+   "repeated_sentence_control": false,
+   "si_wer": 43.53
+  },
+  {
+   "study": "jain2026avsrbench",
+   "first_public": "2026-09",
+   "period": "later",
+   "task": "zero-shot word recognition of pretrained AVSR models",
+   "front_end": "pretrained CNN/Transformer (learned)",
+   "learned_front_end": true,
+   "fmllr": false,
+   "recogniser": "pretrained AVSR models without TCD-TIMIT training",
+   "word_level": true,
+   "lm_order_varied": false,
+   "repeated_sentence_control": false
+  }
+ ],
+ "decisions_building-large-vocabulary-speaker-independent-lipreading-systems": [
+  {
+   "pid": "aaai-38133-linprovsr",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "arxiv-1708.01204",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-1709.04343",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "arxiv-1710.01351",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "arxiv-1711.08789",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-1803.04840",
+   "study": "vanhecke2018resource",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-1805.02924",
+   "study": "thangthai2017comparing",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1805.09313",
+   "study": null,
+   "decision": "exclude",
+   "reason": "face animation or reconstruction; not a recogniser"
+  },
+  {
+   "pid": "arxiv-1805.11685",
+   "study": "sterpu2018can",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1805.11688",
+   "study": "sterpu2017towards",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1810.10597",
+   "study": "burton2018playoff",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1811.02480",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-1904.08248",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-1906.06337",
+   "study": null,
+   "decision": "exclude",
+   "reason": "face animation or reconstruction; not a recogniser"
+  },
+  {
+   "pid": "arxiv-1908.02590",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-1911.03930",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-1912.10647",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2004.08250",
+   "study": "sterpu2020teach",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2007.10629",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2008.07191",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2009.05784",
+   "study": "chen2020duallip",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2009.09561",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2011.04359",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2011.14334",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2101.03149",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2101.05975",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2101.06268",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2102.04144",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2105.08970",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2108.13630",
+   "study": "lin2021simullr",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "study": "qu2022lipsound2",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2112.09060",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2203.17263",
+   "study": null,
+   "decision": "exclude",
+   "reason": "audio-visual speech coding; not a recogniser"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "arxiv-2206.14964",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2207.03800",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2207.11094",
+   "study": null,
+   "decision": "exclude",
+   "reason": "face animation or reconstruction; not a recogniser"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2211.00988",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2302.08841",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2303.00502",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2306.00160",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2306.03258",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2307.01233",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2311.12457",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "arxiv-2402.13152",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2407.07825",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2410.05301",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2501.05213",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "arxiv-2502.12002",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2505.22024",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2505.22024-resound",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2507.07270",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2509.22425",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2602.11477-sldl2s",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-2606.23712",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "arxiv-2609-24391-navir",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "arxiv-2609.10366-avsrbench",
+   "study": "jain2026avsrbench",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2609.24391",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "arxiv-2609.24391-navir",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "cvf-niu23-slts",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "cvf-niu23-slts-avsync",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "cvf-prajwal20-lip2wav",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "cvf23-cheng_mixspeech",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3062752",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "doi-10.1109-cvprw59228.2023.00609",
+   "study": null,
+   "decision": "exclude",
+   "reason": "face animation or reconstruction; not a recogniser"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "doi-10.1109-tnnls.2022.3191677",
+   "study": "qu2022lipsound2",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-173380-v1",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "doi-10.3390-acoustics5010020",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "doi-10.3390-math11122665",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "doi-10.3390-s21237890",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "doi-10.3390-s26134175",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "doi-10.54105-ijdm.a1632.04010524",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "doi-10.7494-csci.2018.19.1.2398",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "eurasip-2024-25-vitaal",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "ib22-lleer",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "study": null,
+   "decision": "exclude",
+   "reason": "survey, review or thesis; TCD-TIMIT mentioned, no new TCD-TIMIT recogniser"
+  },
+  {
+   "pid": "isca-abdelaziz17-turboav",
+   "study": "abdelaziz2017turbo",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-abdelaziz17_interspeech",
+   "study": "abdelaziz2017turbo",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-abdelaziz17_turboavsr",
+   "study": "abdelaziz2017turbo",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-abdelaziz17b-ntcdtimit",
+   "study": "abdelaziz2017ntcd",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-abdelaziz17b_interspeech",
+   "study": "abdelaziz2017ntcd",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-abdelaziz17b_ntcd",
+   "study": "abdelaziz2017ntcd",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-chen22o-misp",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "isca-chen22o_interspeech",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "isca-chen24g-rtveoce",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-chen25k-avcorpus",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "isca-chen25k_interspeech",
+   "study": null,
+   "decision": "exclude",
+   "reason": "dataset or corpus paper; TCD-TIMIT cited as another corpus"
+  },
+  {
+   "pid": "isca-gabbay18-visualenhance",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-gabbay18_interspeech",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-gabbay18_vispeech",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "study": "koumparoulis2019mobilipnet",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-koumparoulis19_interspeech",
+   "study": "koumparoulis2019mobilipnet",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-koumparoulis20-resource",
+   "study": "koumparoulis2020resource",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-koumparoulis20_interspeech",
+   "study": "koumparoulis2020resource",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-martel23-iterav",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-pan25-onlineav",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-pham25_interspeech",
+   "study": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis; no text recogniser on TCD-TIMIT"
+  },
+  {
+   "pid": "isca-sterpu17_avsp",
+   "study": "sterpu2017towards",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "study": "thangthai2017improving",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "study": "thangthai2017improving",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-thangthai17_lipdnn",
+   "study": "thangthai2017improving",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-thangthai17_lipread",
+   "study": "thangthai2017improving",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-thangthai18-largevocab",
+   "study": "target",
+   "decision": "target (excluded)"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "study": "target",
+   "decision": "target (excluded)"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "study": "target",
+   "decision": "target (excluded)"
+  },
+  {
+   "pid": "isca-xu22g-affinity",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-yu25b-avcrossnet",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "isca-zimmermann17_avsp",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "lrec22-liprtve",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "pmc-13363825-fav-denoisenet",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "pmc-13363825-favdenoise",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "pmc-7308176-cocktail",
+   "study": null,
+   "decision": "exclude",
+   "reason": "neuroscience or perception study; TCD-TIMIT used as stimuli or cited"
+  },
+  {
+   "pid": "pmc-8648261-linmodel",
+   "study": null,
+   "decision": "exclude",
+   "reason": "neuroscience or perception study; TCD-TIMIT used as stimuli or cited"
+  },
+  {
+   "pid": "pmc-8659639-vis2word",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "pmc-8659639-viseme2word",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "pmc-8659639-visemeword",
+   "study": null,
+   "decision": "exclude",
+   "reason": "TCD-TIMIT named only in related work or as another corpus; recogniser trained and tested on other data"
+  },
+  {
+   "pid": "pmc-8816571-mouthlyrics",
+   "study": null,
+   "decision": "exclude",
+   "reason": "singing mouth-shape study on other data; TCD-TIMIT cited"
+  },
+  {
+   "pid": "pmc7308176",
+   "study": null,
+   "decision": "exclude",
+   "reason": "speech enhancement or separation; no recogniser trained on TCD-TIMIT video"
+  },
+  {
+   "pid": "uea-69215-thangthai-thesis",
+   "study": "thangthai2018thesis",
+   "decision": "include",
+   "reason": "same-group PhD thesis (UEA, 2018-11) reporting a new TCD-TIMIT recogniser; not in the collection; read from the UEA repository PDF"
+  },
+  {
+   "pid": "doi-10.1109-tmm.2015.2407694",
+   "study": "harte2015tcdtimit",
+   "decision": "include",
+   "reason": "cited by the target [16]; not in the collection; design taken from the target (Sec. 3.1)"
+  }
+ ],
+ "target_citations_building-large-vocabulary-speaker-independent-lipreading-systems": [
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "cited_as": "Chung et al. 2017, LRS",
+   "decision": "exclude",
+   "reason": "LRS sentences, not TCD-TIMIT"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "cited_as": "Petridis et al. 2017, OuluVS2",
+   "decision": "exclude",
+   "reason": "OuluVS2 phrases, not TCD-TIMIT"
+  },
+  {
+   "pid": "cited:chung2017profile",
+   "cited_as": "Chung and Zisserman 2017, lip reading in profile",
+   "decision": "exclude",
+   "reason": "MV-LRS, not TCD-TIMIT; not in the collection"
+  },
+  {
+   "pid": "cited:almajai2016improved",
+   "cited_as": "Almajai et al. 2016",
+   "decision": "exclude",
+   "reason": "RM/LiLiR 12-speaker corpus, not TCD-TIMIT; not in the collection; same-group speaker-adaptive DNN-HMM prior"
+  },
+  {
+   "pid": "cited:rahmani2017lip",
+   "cited_as": "Rahmani and Almasganj 2017",
+   "decision": "exclude",
+   "reason": "not TCD-TIMIT; not in the collection"
+  },
+  {
+   "pid": "cited:deng2010binary",
+   "cited_as": "Deng et al. 2010",
+   "decision": "exclude",
+   "reason": "audio spectrogram autoencoder, not a lip reader"
+  },
+  {
+   "pid": "w2076462394-ngiamavsr",
+   "cited_as": "Ngiam et al. 2011",
+   "decision": "exclude",
+   "reason": "AVLetters and CUAVE, not TCD-TIMIT; read as the deciding autoencoder prior"
+  },
+  {
+   "pid": "cited:palecek2014extraction",
+   "cited_as": "Palecek 2014",
+   "decision": "exclude",
+   "reason": "autoencoder lip features on other data; not in the collection"
+  },
+  {
+   "pid": "cited:potamianos2003recent",
+   "cited_as": "Potamianos et al. 2003",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "cited:method-references",
+   "cited_as": "Hinton et al. 2012; Povey et al. 2011; Kingma and Ba 2014; Gales 1998; van der Maaten and Hinton 2008; Anastasakos et al. 1997; Vesely et al. 2013",
+   "decision": "exclude",
+   "reason": "acoustic-model, toolkit or method references; not lip readers"
+  },
+  {
+   "pid": "cited:corpus-references",
+   "cited_as": "Cooke et al. 2006 (GRID); Anina et al. 2015 (OuluVS2)",
+   "decision": "exclude",
+   "reason": "corpus papers"
+  },
+  {
+   "pid": "cited:perception-references",
+   "cited_as": "Nicholls and McGill 1982; Ortiz 2008; Bauman 2011; Southwick and Vacala 2008",
+   "decision": "exclude",
+   "reason": "human speechreading and perception sources"
+  }
+ ],
+ "known_item_recall_building-large-vocabulary-speaker-independent-lipreading-systems": {
+  "seeds": [
+   "isca-thangthai17-dnnsdt",
+   "arxiv-1805.02924",
+   "isca-abdelaziz17b-ntcdtimit",
+   "isca-koumparoulis20-resource",
+   "isca-koumparoulis19-mobilipnet",
+   "arxiv-1805.11685",
+   "arxiv-2112.04748"
+  ],
+  "found": 7,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: TCD-TIMIT recognisers cited by the target or by the TCD-TIMIT reports read for this review"
+ },
+ "population_unique_building-large-vocabulary-speaker-independent-lipreading-systems": {
+  "candidate_entries": 139,
+  "included_studies": 17,
+  "prior": 6,
+  "concurrent": 4,
+  "later": 7
+ }
 }
