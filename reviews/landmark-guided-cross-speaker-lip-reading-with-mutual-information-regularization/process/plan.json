@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2403.16071",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "GRID corpus, read speech",
+  "M02": "transcripts; speaker labels for the training-only identity branch",
+  "M04": "voiced speech read visually",
+  "M05": "frontal video; 68-point face-alignment landmarks",
+  "M07": "no language model, beam width 10",
+  "M08": "characters",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "GRID transcripts",
+  "M13": "offline; no cost figures"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lip-landmark-geometric-stream",
+   "new": false,
+   "inclusion_rule": "Sentence-level lip-reading text decoders on GRID or CMLR (the per-study list of this table built for LipFormer, plus LipFormer and every GRID decoder the target cites), labelled by front end: mouth-crop pixels, landmark coordinates fused with the crop, geometric only, or pixels only from landmark-centred patches; crop/alignment-only landmarks do not count; dated against 2024-03.",
+   "pattern": "published topic pattern",
+   "design_field": "per-study labels",
+   "metric": "GRID unseen-speaker WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "adversarial-speaker-removal-from-signal-encoder",
+   "new": false,
+   "inclusion_rule": "Non-acoustic speech decoders whose encoder is trained against a speaker, subject or session classifier (gradient reversal, confusion loss, mutual-information penalty, identity/content split); dated against 2024-03.",
+   "pattern": "published topic pattern",
+   "design_field": "per-study labels",
+   "metric": "GRID unseen-speaker WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "grid-sentence-lipreading-protocol",
+   "new": false,
+   "inclusion_rule": "GRID visual-only text decoders on the held-out-speaker split (1, 2, 20, 22), no transcribed test-speaker data, values from the reporting paper's own text; dated against 2024-03.",
+   "pattern": "published topic pattern",
+   "design_field": "split named",
+   "metric": "GRID unseen-speaker WER"
+  }
+ ]
+}
