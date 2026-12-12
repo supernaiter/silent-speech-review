@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-1909.07147",
+ "first_public": "2019-09",
+ "window": "prior before 2019-03, [concurrent] 2019-03 to 2020-03, [later] after 2020-03",
+ "changed": [
+  "M03",
+  "M08"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "RM sentences, 12 RMAV speakers, speaker-dependent.",
+  "M02": "Phoneme transcripts from the BEEP dictionary, flat start.",
+  "M04": "Offline video only.",
+  "M05": "Lip AAM features of the group's lineage.",
+  "M06": "HTK HMMs, three states, five mixtures.",
+  "M07": "Bigram word, phoneme or viseme networks.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Corpus transcripts.",
+  "M12": "Ten folds with replacement, HTK correctness.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "viseme-initialised-phoneme-model-training",
+   "new": true,
+   "inclusion_rule": "See inclusion_rule in the topic audit: own experiment trains coarse visual-unit models and copies them into finer phoneme models that are retrained; monophone-to-context-dependent cloning recorded as related.",
+   "designs": [
+    "viseme_initialisation",
+    "hierarchical_or_two_pass",
+    "model_cloning",
+    "context_dependent_units"
+   ],
+   "metric": "mean word correctness, RMAV speaker-dependent"
+  },
+  {
+   "slot": "M08",
+   "topic": "viseme-map-recognition-units",
+   "reuse": "components/M08/viseme-map-recognition-units.json",
+   "inclusion_rule": "See inclusion_rule_alternative-visual-units-for-an-optimized-phoneme-based-lipreading-system in the topic table: data-driven unit inventory between visemes and phonemes swept over its size as recognition units.",
+   "designs": [
+    "viseme_units",
+    "phoneme_units",
+    "data_driven_viseme",
+    "unit_inventory_size"
+   ],
+   "metric": "word correctness or accuracy across unit-set sizes"
+  }
+ ]
+}
