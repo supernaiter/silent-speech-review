@@ -674,7 +674,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`eeg-heard-speech-decoder-cross-trial-contrastive-objective.csv`](eeg-heard-speech-decoder-cross-trial-contrastive-objective.csv) (31 slot-filled, 121 pattern match, usual design in 6, 6 read in full)
 - Inclusion rule: Neural-network decoders that regress a continuous acoustic feature of heard speech (envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded during listening; classified by the training-only representation objective added to the regression loss: none, cross-modal EEG-speech contrastive or KL term, nuisance (subject or session) invariance, or contrastive positives formed from repeated EEG responses to the same stimulus. Boundary: linear decoders, match-mismatch and attention classifiers without a regressed output, intracranial, MEG and fMRI, imagery and production tasks, text output, datasets and reviews are excluded; versions of one study are merged by title; works the target cites are screened by the same rule.
-- Used in: [Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding](../../reviews/contrastive-learning-with-variational-regularization-for-multi-session-eeg-to-speech-decoding/)
+- Used in: [Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding](../../reviews/contrastive-learning-with-variational-regularization-for-multi-session-eeg-to-speech-decoding/), [Contrastive representation learning with transformers for robust auditory EEG decoding](../../reviews/contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
