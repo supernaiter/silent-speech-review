@@ -1745,6 +1745,78 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data | 2025 |  |
 | Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer | 2025 |  |
 
+## magnetic-articulator-recognizer-speaker-count
+
+- Table: [`magnetic-articulator-recognizer-speaker-count.csv`](magnetic-articulator-recognizer-speaker-count.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech recognizers (text output: phones, phonetic segments or words) whose test-time input is articulator movement sensed magnetically, by EMA coils or by permanent magnets and magnetometers (PMA), classified by the number of speakers tested. Same candidate set and include decisions as the magnetometer speech-sensing topic table (magnetic decoders); synthesis decoders, recognizers with acoustic input at test (including articulatory features added to MFCCs or articulatory knowledge held in a memory), articulatory analysis and phonetic-feature prediction without a recognizer are excluded from the count; versions merged by title; the group's own earlier recognizers counted as separate prior designs. Prior = first public before 2013-02 (target 2013-08, Interspeech 2013, Lyon); [concurrent] 2013-02 to 2014-02; [later] after 2014-02.
+- Used in: [Performance of the MVOCA Silent Speech Interface Across Multiple Speakers](../../reviews/performance-of-the-mvoca-silent-speech-interface-across-multiple-speakers/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Multi-view Temporal Alignment for Non-parallel Articulatory-to-Acoustic Speech Synthesis | 2020 |  |
+| EMA2S: An End-to-End Multimodal Articulatory-to-Speech System |  |  |
+| Deep Speech Synthesis from Articulatory Representations |  |  |
+| Style Modeling for Multi-Speaker Articulation-to-Speech |  |  |
+| Fast, High-Quality and Parameter-Efficient Articulatory Synthesis using Differentiable DSP |  |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| Towards an Intraoral-based Silent Speech Restoration System for Post-Laryngectomy Voice Replacement | 2017 |  |
+| Data driven articulatory synthesis with deep neural networks | 2016 |  |
+| A silent speech system based on permanent magnet articulography and direct synthesis |  |  |
+| A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy | 2018 |  |
+| An Optimal Set of Flesh Points on Tongue and Lips for Speech-Movement Classification | 2016 |  |
+| MagTrack: A Wearable Tongue Motion Tracking System for Silent Speech Interfaces |  |  |
+| Silent Speech Recognition with Wearable Magnetometers | 2025 |  |
+| doi-10.1109-taslp-2017-2757263 | 2017 |  |
+| Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network | 2017 |  |
+| Restoring speech following total removal of the larynx by a learned transformation from sensor data to acoustics | 2017 |  |
+| Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces | 2016 |  |
+| Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition |  |  |
+| Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface |  |  |
+| Silent Speech: Restoring the Power of Speech to People whose Larynx has been Removed | 2018 |  |
+| Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study | 2024 |  |
+| Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications | 2014 |  |
+| Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph |  |  |
+| doi-10.3390-app12031167 | 2022 |  |
+| doi-10.3390-s22166056 | 2022 |  |
+| Direct Speech Generation for a Silent Speech Interface based on Permanent Magnet Articulography | 2016 |  |
+| Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+| Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study | 2024 |  |
+| Articulatory-based conversion of foreign accents with deep neural networks | 2015 |  |
+| Robust articulatory speech synthesis using deep neural networks for BCI applications | 2014 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study | 2015 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study |  |  |
+| isca-cao21_interspeech |  |  |
+| Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees |  |  |
+| An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces | 2000 |  |
+| Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography | 2014 |  |
+| Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Corpus | 2017 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| isca-hofe10 |  |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing | 2010 |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing | 2010 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA | 2011 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA |  |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers | 2013 |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers |  |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Articulatory-to-Acoustic Conversion with Cascaded Prediction of Spectral and Excitation Features Using Neural Networks |  |  |
+| isca-taguchi18_interspeech |  |  |
+| Articulatory VCV Synthesis from EMA Data | 2012 |  |
+| Articulatory Synthesis of French Connected Speech from EMA Data | 2013 |  |
+| Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces | 2012 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces |  |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition | 2014 |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition |  |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training | 2015 |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training |  |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+
 ## mandarin-lipreading-speaker-split-and-variability
 
 - Table: [`mandarin-lipreading-speaker-split-and-variability.csv`](mandarin-lipreading-speaker-split-and-variability.csv) (6960 slot-filled, 62 pattern match, usual design in 2, 5 read in full)

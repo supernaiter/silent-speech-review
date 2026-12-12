@@ -132,11 +132,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Other sensors
 
 - [Structured neuronal encoding and decoding of human speech features](../structured-neuronal-encoding-and-decoding-of-human-speech-features/) (2012). Single units from STG and rAC/MOF and a sparse linear decoder are standard; the 93% vowel accuracy pools 606 units over 11 patients, behind per-patient decoding.
+- [Performance of the MVOCA Silent Speech Interface Across Multiple Speakers](../performance-of-the-mvoca-silent-speech-interface-across-multiple-speakers/) (2013). Three speakers reached 82.7-91.0% on a new 71-word minimal-pair set, matching no earlier test; ten-speaker magnetic recognition existed, and the voicing claim rests on read-aloud speech.
 - [Multimodal Deep Learning](../multimodal-deep-learning/) (2011). Best visual-only AVLetters result when published (64.4% vs 58.85%), now well behind (81.85%); the lead comes from audio used only in training, with extra unlabeled data.
 - [BioKIT - Real-time Decoder for Biosignal Processing](../biokit-real-time-decoder-for-biosignal-processing/) (2014). EMG word error rate of 20.88% came within a point of the group's earlier 19.96% on other sessions; the new decoder runs an old recipe, and real time is never measured on EMG.
 - [Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach](../conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach/) (2014). Level with the group's earlier Gaussian mapping on two shared sessions (5.75/5.19 vs 5.92/5.6 dB), on 20 and 13 utterances that also set the unit settings; claimed naturalness gain unmeasured.
 - [Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing](../preliminary-evaluation-of-a-silent-speech-interface-based-on-intra-oral-magnetic-sensing/) (2016). Below the best at publication (75.7% vs 95.90% word accuracy for the group's earlier magnet system on digits), but the first speech recognizer fed by a sealed in-mouth sensor unit; one speaker.
-- [A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy](../a-real-time-silent-speech-system-for-voice-restoration-after-total-laryngectomy/) (2018). Adds no new result: its 75% and 92% intelligibility repeat the group's 2017 test, from whispered output its methods never mention; the phone app's real-time claim has no timings or scored output.
 
 ---
 
