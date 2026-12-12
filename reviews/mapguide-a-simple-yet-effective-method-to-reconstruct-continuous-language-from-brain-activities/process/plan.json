@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2403.17516",
+ "first_public": "2024-03",
+ "window": "prior before 2023-09; [concurrent] 2023-09 to 2024-09; [later] after 2024-09 (arXiv v1 2024-03-26)",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "passive story listening, LeBel et al. public recordings, three subjects",
+  "M02": "contextual GPT embeddings of the heard words (Tang et al. features, four delays) as regression targets",
+  "M04": "passive listening",
+  "M05": "3T fMRI, 10,000 cortical voxels as in Tang et al.",
+  "M07": "Tang et al.'s fine-tuned GPT proposes continuations",
+  "M08": "word sequence timed by Tang et al.'s word-rate model",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "time-stamped stimulus transcripts, punctuation removed",
+  "M13": "offline, eight GTX 1080 Ti GPUs"
+ },
+ "setting": "fMRI decoders of language stimuli with multi-word output (population of the published topic table on pretrained language models in fMRI decoders), versions merged, decoders the target cites added; whole-collection keyword search for language-model search guided by brain-predicted embeddings in any signal",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fmri-language-decoder-with-pretrained-language-model",
+   "reuse": "components/M06/fmri-language-decoder-with-pretrained-language-model.json",
+   "design_compared": "language-model candidates searched by beam and scored by similarity to a brain-predicted text embedding, vs scoring by encoding-model likelihood, retrieval of fixed sentences, or a language model conditioned on brain features",
+   "metric": "story z-score (BLEU-1, METEOR, BERTScore, WER) against language-model null sequences, one LeBel et al. test story, three subjects",
+   "better": "higher",
+   "inclusion_rule": "fMRI decoders of language stimuli (heard, read or imagined) with multi-word output; image- and video-evoked captioning, EEG, MEG and intracranial decoders, encoding-only studies, reviews and datasets excluded; versions merged; decoders the target cites screened by the same rule; applied at 2024-03"
+  },
+  {
+   "slot": "M03",
+   "topic": "fmri-language-decoder-training-objective",
+   "reuse": "components/M06/fmri-language-decoder-training-objective.json",
+   "design_compared": "self-supervised contrastive term between fMRI and randomly masked fMRI added to embedding regression, vs none",
+   "metric": "story z-score BLEU-1 and METEOR in the paper's subject-S1 ablation",
+   "better": "higher",
+   "inclusion_rule": "decoders of speech or language content from fMRI, alone or with EEG; visual-stimulus decoders, vocal-tract MRI, analyses without a content decoder, reviews and commentaries excluded; versions merged; decoders the target cites added; same-group fMRI image decoders checked for the design lineage"
+  }
+ ]
+}

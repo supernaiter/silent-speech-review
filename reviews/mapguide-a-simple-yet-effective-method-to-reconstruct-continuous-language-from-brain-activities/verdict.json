@@ -1,0 +1,12 @@
+{
+ "short": "New best on the shared heard-story fMRI benchmark in 2024 by scoring language-model guesses against a brain-predicted embedding; the reproduced baseline is weak and only z-scores are given.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "decoding heard stories from fMRI, LeBel et al. recordings, one test story, subjects S1-S3, story z-score against language-model null sequences",
+  "paper": "BLEU-1 z 11.14 / 10.31 / 11.27; BERTScore z 13.81 / 12.36 / 16.57",
+  "prior_best": "BLEU-1 z 4.77 / 6.87 / 7.61; BERTScore z 9.53 / 7.79 / 15.21 for the Tang et al. decoder as run in the paper [@tang2023semantic]",
+  "today": "BERTScore z 21.4 / 21.4 / 26.1 with Llama-2 encoding models and 50-run ensembles, about 20 h of training data per subject [@antonello2024bytes]",
+  "basis": "Above the one prior decoder of these recordings on BLEU-1 and BERTScore in all three subjects under the same voxels, language model and beam settings; the concurrent Tang-group decoder is higher on the same scale with more training data, and its Tang et al. decoder without ensembles (14.6 / 14.6 / 18.7) is also above MapGuide."
+ },
+ "position": "When it appeared (arXiv, 2024-03), MapGuide [@zhao2024mapguide] was the new best at decoding heard stories from fMRI: BLEU-1 story z-scores of 11.14, 10.31 and 11.27 for subjects S1 to S3 against 4.77, 6.87 and 7.61 for the Tang et al. decoder run in Table 1 [@tang2023semantic]; today the best on this scale is the [concurrent] decoder of Antonello et al., BERTScore z-scores of 21.4, 21.4 and 26.1 against MapGuide's 13.81, 12.36 and 16.57, with Llama-2 ensembles and about 20 h of training data per subject [@antonello2024bytes]. The changed decoding route is ahead: none of 7 earlier fMRI decoders with multi-word output scored beam candidates against a brain-predicted text embedding (Appendix), and it gains in all three subjects. The contrastive term between fMRI and masked fMRI is standard: the same group used it for image decoding [@sun2023contrast], and its benefit rests on a setting chosen on the test story (Table 4). The strongest confound is the comparator: the same [concurrent] paper gives Tang et al.'s own decoder 14.6, 14.6 and 18.7 BERTScore z-scores, above the reproduced baseline and MapGuide in every subject, though with more training data [@antonello2024bytes]."
+}
