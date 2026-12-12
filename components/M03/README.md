@@ -4385,7 +4385,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`single-shared-model-multilingual-lip-reading.csv`](single-shared-model-multilingual-lip-reading.csv) (1526 slot-filled, 79 pattern match, usual design in 9, 5 read in full)
 - Inclusion rule: Lip-reading, VSR and AVSR decoders with text output whose own experiments train or test on two or more languages, merged by real title (the population of the published multilingual topic table romanized-and-automatic-label-supervision-multilingual-avsr plus MixSpeech), dated against 2024-01 (prior before 2023-07-18; [concurrent] 2023-07-18 to 2024-07-18). Each study is labelled by how its languages are served: one shared visual-only model (word, phrase or command level), one shared audio-visual model, a separate model per language, or English output only. Boundary: speech-to-speech translation, perception studies, surveys, datasets without a decoder and single-language decoders are excluded; related-work mentions do not count.
-- Used in: [Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation](../../reviews/efficient-training-for-multilingual-visual-speech-recognition-pre-training-with-discretized-visual-s/)
+- Used in: [Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation](../../reviews/efficient-training-for-multilingual-visual-speech-recognition-pre-training-with-discretized-visual-s/), [Synchronous Bidirectional Learning for Multilingual Lip Reading](../../reviews/synchronous-bidirectional-learning-for-multilingual-lip-reading/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
