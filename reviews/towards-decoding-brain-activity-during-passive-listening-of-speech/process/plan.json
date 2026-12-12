@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2402.16996",
+ "first_public": "2024-02",
+ "window": "prior before 2023-08; concurrent 2023-08 to 2024-08; later after 2024-08",
+ "changed": [
+  "M04",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Passive viewing of a 6.5-minute dubbed film; six 30-second speech blocks used",
+  "M02": "80-bin mel spectrogram of the stimulus soundtrack",
+  "M03": "Per-subject models, contiguous 80/10/10 split, early stopping, 10 runs",
+  "M05": "Clinical ECoG and sEEG, 512 Hz; 6 of the consenting patients, chosen by envelope correlation and coverage",
+  "M07": "None",
+  "M08": "80-bin mel spectrogram; audio by Griffin-Lim",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Stimulus mel spectrogram shifted by a 150 ms lag",
+  "M13": "Offline; RTX 3070 GPU; code public"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "heard-speech-reconstruction-target-representation",
+   "inclusion_rule": "Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality (ECoG, sEEG, intracortical, MEG, EEG, fMRI). Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, classification without an acoustic reconstruction, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions of one study are merged by title; every work the target cites is decided. Designs compared per study: stimulus (audiovisual film versus audio-only presentation), neural input of intracranial decoders (a separate high-gamma or high-frequency envelope versus a single broadband envelope), decoder family (linear versus network), and the reconstruction measure (similarity, identification or intelligibility of the reconstruction versus loss only). Window: prior = first public before 2023-08; [concurrent] 2023-08 to 2024-08; [later] after 2024-08 (target first public as arXiv 2402.16996 v1, 2024-02-26).",
+   "pattern": "topic table population (keyword matches of two heard-speech reconstruction tables, fMRI and speaker-identity searches) plus the target reference list",
+   "metric": "stimulus, neural input, decoder family, reconstruction measure; correlation (higher)"
+  }
+ ],
+ "incidental_note": {
+  "M12": "Reported values are minimum validation MSE over epochs on a split used for stopping (2D-CNN: the held-out split); the electrode-placement conclusion rests on them."
+ }
+}
