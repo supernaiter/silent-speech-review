@@ -1,0 +1,12 @@
+{
+ "short": "Below the best earlier envelope decoder: r 0.168 beats HappyQuokka only after its subject conditioner is removed (0.159; 0.185 as designed); the anticausal mask helps but the code does not enforce it.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "speech-envelope regression from 64-channel listening EEG, SparrKULee held-out segments of training subjects (80/10/10 split, a within-subject test), mean of per-subject Pearson r; unseen DTU listeners as a second test",
+  "paper": "0.168 Pearson r on SparrKULee, 0.167 on DTU [@liu2024adt]",
+  "prior_best": "HappyQuokka as designed, with its subject conditioner [@piao2023]: 0.1895 on the official within-subject challenge test, 0.185 on an 80/10/10 split [@fan2025ssm2mel] ([concurrent]); 0.159 when retrained by the authors without the conditioner",
+  "today": "0.211 Pearson r on an 80/10/10 split with subject identity [@huang2026hffnid]; 0.170 without subject input [@thakkar2026decaf]",
+  "basis": "The test uses segments of training subjects, where HappyQuokka's authors credit their within-subject gain to the subject conditioner that ADT removed; with it HappyQuokka scores 0.185-0.1895, above ADT's 0.168. ADT is level only with decoders that take no subject input."
+ },
+ "position": "At publication (October 2024) ADT's mean Pearson r of 0.168 on held-out segments of SparrKULee training subjects, a within-subject test, was below the best earlier system as its authors designed it: HappyQuokka, which credits its within-subject score of 0.1895 on the official challenge test to a subject conditioner [@piao2023], is reported at 0.185 on an 80/10/10 split of the same corpus [@fan2025ssm2mel] ([concurrent]), and ADT beats it only with that conditioner removed (0.168 vs 0.159) [@liu2024adt]. Today the best value on such a split is 0.211 with subject identity [@huang2026hffnid] and 0.170 without [@thakkar2026decaf] (both [later]). The changed component, the decoder (M06), is standard: restricting reconstruction to EEG at and after each stimulus sample is the convention of linear backward decoders, which ADT moves into transformer attention; the gain it measures is real against its own unmasked and causal variants (0.168 vs 0.161 and 0.146), but the released model does not enforce the restriction it describes. The band conclusions rest on zeroing kernels without retraining."
+}
