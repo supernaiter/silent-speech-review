@@ -1401,7 +1401,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-modality-contribution-analysis.csv`](avsr-modality-contribution-analysis.csv) (7345 slot-filled, 51 pattern match, usual design in 4, 4 read in full)
 - Inclusion rule: Studies that measure how much a trained audio-visual speech recognizer (talker face or lip video plus audio, text output) relies on each modality, by input attribution (gradients, saliency, Shapley values), inference-time removal, masking or occlusion of one modality in the trained joint model, sweeps of modality weights at inference, attention inspection, or hidden-layer probing. Boundary: comparisons of separately trained audio-only, video-only and audio-visual systems, fusion or training designs whose own gates are not analysed post hoc, visual-only recognizers, enhancement, separation and synthesis, and human perception studies are excluded; versions of one study count once.
-- Used in: [Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition](../../reviews/dr-shap-av-decoding-relative-modality-contributions-via-shapley-attribution-in-audio-visual-speech-r/)
+- Used in: [Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition](../../reviews/dr-shap-av-decoding-relative-modality-contributions-via-shapley-attribution-in-audio-visual-speech-r/), [Investigations on End-to-End Audiovisual Fusion](../../reviews/investigations-on-end-to-end-audiovisual-fusion/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
