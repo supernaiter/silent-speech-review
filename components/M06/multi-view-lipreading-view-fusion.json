@@ -1,0 +1,1369 @@
+{
+ "topic": "multi-view-lipreading-view-fusion",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "scope": "whole collection, records with source text",
+ "pattern": "main text (reference list cut) matching a multi-view or OuluVS2 term and a lip-reading, visual speech recognition or speech reconstruction term",
+ "fulltext_pattern": "multi-?view (lip|speech|visual|video|input|feed|system|model|automatic|lipreading|setting|audio)|multiple (camera )?views|camera views|frontal and profile|multi-?angle lip|multi-?pose lip|ouluvs2",
+ "inclusion_rule": "Decoders (lip reading to text or speech reconstruction from silent video) that combine two or more simultaneously recorded camera views of the mouth into one output, merged by real title, each labelled by how the views are combined: concatenation of per-view features or streams (with or without a recurrent fusion layer), input-level stacking, view-combination selection by a pose classifier, decision fusion with fixed weights, learned input-dependent attention weights over views, or not specified. Boundary: single-view systems, pose normalisation or view-specific models used one view at a time, corpora without a decoder, surveys, audio-visual enhancement, and non-camera uses of \"multi-view\" are excluded; decoders cited by the target or described by a read prior with no source text are counted with their stated design. Dated against the target first public month 2020-06: prior before 2019-12, [concurrent] 2019-12 to 2020-12, [later] after.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 127,
+  "string_match_unique": 106,
+  "fulltext_only_folders": 0
+ },
+ "population": {
+  "prior_decoders": 10,
+  "prior_with_source_text": 7,
+  "prior_without_source_text": 3,
+  "concurrent": 0,
+  "later": 2
+ },
+ "design_counts": {
+  "prior": {
+   "population": 10,
+   "concatenation of per-view features or streams (with or without a recurrent fusion layer)": 4,
+   "input-level stacking of views into one network": 1,
+   "view-combination selection by a pose classifier": 2,
+   "decision fusion with fixed view weights": 1,
+   "fusion operation not specified": 2,
+   "learned, input-dependent attention weights over views": 0
+  }
+ },
+ "usual_approach": {
+  "design": "concatenation of per-view features or streams (with or without a recurrent fusion layer)",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 10,
+  "pids": [
+   "arxiv-1710.07161",
+   "arxiv-1709.00443",
+   "arxiv-1901.10139"
+  ],
+  "note": "labels assigned per study from the method passages; no earlier multi-view decoder weights views with learned, input-dependent attention; the same decoder-side attention over per-stream context vectors exists for audio and video streams (arxiv-1811.05250) and, by its abstract, for microphone-array streams in a joint CTC/attention decoder (Wang et al., arXiv:1811.04903, not in the collection)"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2105.02802",
+  "year": 2021,
+  "metric": "OuluVS2 ten-phrase accuracy, three views 0-45-90 degrees, speaker independent (12 test subjects); the same table lists the target architecture at 87.0%",
+  "value": 96.8,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-2105.02802",
+   "year": 2021,
+   "metric": "OuluVS2 ten-phrase accuracy, three views",
+   "value": 96.8,
+   "unit": "%",
+   "tier": "confirmed"
+  },
+  {
+   "pid": "arxiv-1709.00443",
+   "year": 2017,
+   "metric": "OuluVS2 ten-phrase accuracy, five views, mean of ten runs (three views 95.6 mean, 96.9 max)",
+   "value": 95.1,
+   "unit": "%",
+   "tier": "confirmed"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2006.08599",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "The multi-view attention is then used to fuse the context vectors from multiple views into a single fused context vector"
+  },
+  {
+   "pid": "arxiv-1709.00443",
+   "role": "prior",
+   "loc": "Sec. 3; Table A6",
+   "quote": "The BLSTM outputs of each stream are concatenated and fed to another BLSTM in order to fuse the information from all streams"
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "role": "prior",
+   "loc": "Sec. 4 (Multiple-View Experiments)",
+   "quote": "the feature vectors obtained from the LSTM are concatenated"
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 3",
+   "quote": "Feature level and decision level fusion is compared."
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "the second BiLSTM layer is used to fuse the information from different views"
+  },
+  {
+   "pid": "isca-uttam19-hushhush",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "choosing the right encoder for the input video sequence"
+  },
+  {
+   "pid": "arxiv-1907.01367",
+   "role": "prior",
+   "loc": "Sec. Lipper: Design and Development",
+   "quote": "Which view combinations to utilize."
+  },
+  {
+   "pid": "arxiv-1807.00619",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "It takes feeds from multiple cameras and then produces the audio corresponding to the images obtained."
+  },
+  {
+   "pid": "arxiv-1811.05250",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "the weighted sum of context vector ca and cv is generated to replace the concatenated context vector",
+   "note": "audio-visual modality attention: the same decoder-side, per-step weighting over per-stream context vectors, applied to audio and video streams; cited by the target [49]"
+  },
+  {
+   "pid": "arxiv-2105.02802",
+   "role": "sota",
+   "loc": "Table 3; Sec. 4",
+   "quote": "4-Layer CNN + MP-LSTM (Ours) 94.6% 95.6% 95.0% 96.8%",
+   "timing": "later"
+  }
+ ],
+ "recall_sample_review": {
+  "read": 127,
+  "rule": "every record matching the keyword pattern, read at the matching passage",
+  "same_design_prior": 0,
+  "note": "multi-view hits besides the included decoders are single-view systems, pose normalisation, related-work mentions, corpora, surveys, enhancement, or non-camera multi-view learning"
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: the multi-view decoders the target cites that exist in the collection (arxiv-1709.00443, arxiv-1807.00619, arxiv-1901.10139, isca-uttam19-hushhush); Lee et al. 2016 and MyLipper have no source text"
+ },
+ "cited_without_source_text": [
+  {
+   "id": "cited:lee2016multiview",
+   "title": "Multi-view automatic lip-reading using neural network (Lee, Lee and Kim, ACCV 2016 workshops)",
+   "first_public": "2016-11",
+   "timing": "prior",
+   "decision": "include",
+   "label": "input-level stacking of views into one network",
+   "basis": "cited by the target [24]; design stated in Petridis et al. 2017, Sec. 2"
+  },
+  {
+   "id": "cited:kumar2018mylipper",
+   "title": "MyLipper: A personalized system for speech reconstruction using multi-view visual feeds (Kumar et al., IEEE ISM 2018)",
+   "first_public": "2018-12",
+   "timing": "prior",
+   "decision": "include",
+   "label": "fusion operation not specified",
+   "basis": "cited by the target [21]; no fusion description in the citing texts"
+  },
+  {
+   "id": "cited:lucey2006frontalprofile",
+   "title": "Lipreading using profile versus frontal views (Lucey and Potamianos, IEEE MMSP 2006)",
+   "first_public": "2006-10",
+   "timing": "prior",
+   "decision": "include",
+   "label": "feature concatenation into one HMM",
+   "basis": "design stated in Petridis et al. 2017, Sec. 2"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "isca-dupont98_icslp",
+   "key": "t:usingthemultistreamapproachforcontinuousaudiovisualspeechrecognitionexperimentso",
+   "title": "Using the multi-stream approach for continuous audio-visual speech recognition: experiment",
+   "first_public": "1998",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-lucey07-multipose",
+   "key": "t:aunifiedapproachtomultiposeaudiovisualasr",
+   "title": "A Unified Approach to Multi-Pose Audio-Visual ASR",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-hueber08b-usphone",
+   "key": "t:phonerecognitionfromultrasoundandopticalvideosequencesforasilentspeechinterface",
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interfac",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-lucey08-poseinv",
+   "key": "t:continuousposeinvariantlipreading",
+   "title": "Continuous Pose-Invariant Lipreading",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-5239993-migrainectx",
+   "key": "t:corticocorticalconnectionsofprimarysensoryareasandassociatedsymptomsinmigraine",
+   "title": "Cortico-Cortical Connections of Primary Sensory Areas and Associated Symptoms in Migraine",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-narwekar17-prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-5798486-facevoiceroots",
+   "key": "t:differingrolesofthefaceandvoiceinearlyhumancommunicationrootsoflanguageinmultimo",
+   "title": "Differing Roles of the Face and Voice in Early Human Communication: Roots of Language in M",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": "2018-02",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "key": "t:lrs3tedalargescaledatasetforvisualspeechrecognition",
+   "title": "LRS3-TED: a large-scale dataset for visual speech recognition",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": "2018-10",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "ecva-stafylakis18-zerokws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-afouras18-conversation",
+   "key": "t:theconversationdeepaudiovisualspeechenhancement",
+   "title": "The Conversation: Deep Audio-Visual Speech Enhancement",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-afouras18b-deeplip",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-thangthai18-largevocab",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building large-vocabulary speaker-independent lipreading systems",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-5902519-phonemeslexical",
+   "key": "t:phonemeslexicalaccessandbeyond",
+   "title": "Phonemes: Lexical access and beyond",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "key": "t:lipreadingviadeepneuralnetworksusinghybridvisualfeatures",
+   "title": "Lip-Reading via Deep Neural Networks Using Hybrid Visual Features",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "key": "t:mobilipnetresourceefcientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-efﬁcient deep learning based lipreading",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-shillingford19-largescale",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-shrivastava19-mobivsr",
+   "key": "t:mobivsrefcientandlightweightneuralnetworkforvisualspeechrecognitiononmobiledevic",
+   "title": "MobiVSR: Efﬁcient and Light-weight Neural Network for Visual Speech Recognition on Mobile ",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-uttam19-hushhush",
+   "key": "t:hushhushspeakspeechreconstructionusingsilentvideos",
+   "title": "Hush-Hush Speak: Speech Reconstruction Using Silent Videos",
+   "first_public": "2019-09",
+   "timing": "prior",
+   "decision": "include",
+   "design": "decision network selects the view combination; views stacked as input to one encoder",
+   "label": "view-combination selection by a pose classifier"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation",
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "isca-michelsanti20-vid2voc",
+   "key": "t:vocoderbasedspeechsynthesisfromsilentvideos",
+   "title": "Vocoder-Based Speech Synthesis from Silent Videos",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "hal-3326002-frontal",
+   "key": "t:robustfacefrontalizationforvisualspeechrecognition",
+   "title": "Robust Face Frontalization For Visual Speech Recognition",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "title": "Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-chen21k-hpc",
+   "key": "t:automaticlipreadingwithhierarchicalpyramidalconvolutionandselfattentionforimages",
+   "title": "Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "mdpi-fi13070182",
+   "key": "t:multianglelipreadingwithangleclassificationbasedfeatureextractionanditsapplicati",
+   "title": "Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Applicat",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "key": "t:usinglipreadingrecognitiontopredictdailymandarinconversation",
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-chen22o-misp",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-9099765-mvlip",
+   "key": "t:endtoendsentencelevelmultiviewlipreadingarchitecturewithspatialattention",
+   "title": "End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "include",
+   "design": "per-view CNNs with spatial attention, fused before a self-attention CTC back end"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "isca-kashiwagi23-silentvsr",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on M",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-liu23k-piave",
+   "key": "t:piaveaposeinvariantaudiovisualspeakerextractionnetwork",
+   "title": "PIAVE: A Pose-Invariant Audio-Visual Speaker Extraction Network",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-wang23o-mavd",
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "title": "MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "acisc-6479124-inlip",
+   "key": "t:indonesianlipreadingdetectionandrecognitionbasedonlipshapeusingfacemeshandlongte",
+   "title": "Indonesian Lip-Reading Detection and Recognition Based on Lip Shape Using Face Mesh and Lo",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "first_public": "2022-05",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-chochlakis24-missingmod",
+   "key": "t:tacklingmissingmodalitiesinaudiovisualrepresentationlearningusingmaskedautoencod",
+   "title": "Tackling Missing Modalities in Audio-Visual Representation Learning Using Masked Autoencod",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-11750490-lipbengal",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip ge",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "w4400733400-turkish24",
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage",
+   "title": "Lip reading using deep learning in Turkish language",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-2509-16031-glip",
+   "key": "t:glipagloballocalintegratedprogressiveframeworkforrobustvisualspeechrecognition",
+   "title": "GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition",
+   "first_public": "2025-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2510-22716-lrwpersian",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "first_public": "2025-10",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "cmes-63186-rehab",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "entropy-27-01121-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series ",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-chen25k-avcorpus",
+   "key": "t:astudyofrealworldaudiovisualcorpusdesignandproductionaperspectivefrommispchallen",
+   "title": "A Study of Real-world Audio-Visual Corpus Design and Production: A Perspective from MISP C",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-makishima25b-unifiedav",
+   "key": "t:unifiedaudiovisualmodelingforrecognizingwhichfacespokewhenandwhatinmultitalkerov",
+   "title": "Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talk",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "mjpas-306-squeezenet",
+   "key": "t:lipreadingtodistinguishphrasesusingsqueezenet",
+   "title": "Lip Reading to Distinguish Phrases Using Squeezenet",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-12473497-av-loc-aircraft",
+   "key": "t:robustaudiovisualspeakerlocalizationinnoisyaircraftcabinsforinflightmedicalassis",
+   "title": "Robust Audio-Visual Speaker Localization in Noisy Aircraft Cabins for Inflight Medical Ass",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-12675527-kazakh",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-12675527-kazakh-lip",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-12675527-kazakhlip",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2606-00751-hpvsr",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2609-28988-korlip",
+   "key": "t:personalizedkoreanlipreadingasvsrtransfercensusandadaptationonolkavs",
+   "title": "Personalized Korean Lipreading as VSR: Transfer, Census and Adaptation on OLKAVS",
+   "first_public": "2026-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2609-28988-korlip2",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptati",
+   "first_public": "2026-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2609-28988-krlip",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptati",
+   "first_public": "2026-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2609.28988",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptati",
+   "first_public": "2026-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "key": "t:nestlipgnnahierarchicalgraphneuralnetworkframeworkwithnestedmultigranularitylear",
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Le",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "pmc-13527132-urdu",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "pmc-13527132-urdulip",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "w7164654225-urdu",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "key": "t:lipnetendtoendsentencelevellipreading2016",
+   "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+   "first_public": "2016-11",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "key": "t:endtoendvisualspeechrecognitionwithlstmsicassp2017",
+   "title": "End-To-End Visual Speech Recognition With LSTMs (ICASSP 2017)",
+   "first_public": "2017-01",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Fe",
+   "first_public": "2017-04",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-1709.00443",
+   "key": "t:endtoendmultiviewlipreadingpetridispanticbmvc2017",
+   "title": "End-to-End Multi-View Lipreading (Petridis & Pantic BMVC 2017)",
+   "first_public": "2017-09",
+   "timing": "prior",
+   "decision": "include",
+   "design": "per-view encoder and BLSTM streams, outputs concatenated and fused by a further BLSTM",
+   "label": "concatenation with a recurrent fusion layer"
+  },
+  {
+   "pid": "arxiv-1709.04343",
+   "key": "p:arxiv-1709.04343",
+   "title": "arxiv-1709.04343",
+   "first_public": "2017-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "key": "t:visualspeechrecognitionusingpcanetworksandlstmsinatandemgmmhmmsystem",
+   "title": "Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System",
+   "first_public": "2017-10",
+   "timing": "prior",
+   "decision": "include",
+   "design": "PCANet + LSTM features per view concatenated and fed to a tandem GMM-HMM (multiple-view experiments)",
+   "label": "feature concatenation into one HMM"
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition",
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "first_public": "2017-10",
+   "timing": "prior",
+   "decision": "include",
+   "design": "feature concatenation compared with decision fusion of per-view log-likelihoods with fixed weights summing to one",
+   "label": "decision fusion with fixed view weights (feature concatenation compared)"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "first_public": "2018-02",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1804.04121",
+   "key": "p:arxiv-1804.04121",
+   "title": "arxiv-1804.04121",
+   "first_public": "2018-04",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1805.11688",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "first_public": "2018-05",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": "2018-06",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1807.00619",
+   "key": "t:harnessingaiforspeechreconstructionusingmultiviewsilentvideofeed",
+   "title": "Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed",
+   "first_public": "2018-07",
+   "timing": "prior",
+   "decision": "include",
+   "design": "multi-camera feed into one CNN-LSTM speech reconstructor; fusion operation not specified",
+   "label": "fusion operation not specified"
+  },
+  {
+   "pid": "arxiv-1809.08001",
+   "key": "t:perfectmatchimprovedcrossmodalembeddingsforaudiovisualsynchronisation",
+   "title": "Perfect match: Improved cross-modal embeddings for audio-visual synchronisation",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+   "first_public": "2018-10",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "first_public": "2018-11",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "key": "t:harnessinggansforzeroshotlearningofnewclassesinvisualspeechrecognition",
+   "title": "Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition",
+   "first_public": "2019-01",
+   "timing": "prior",
+   "decision": "include",
+   "design": "per-view BiLSTM, second BiLSTM fuses the views (concatenation); one model per view combination",
+   "label": "concatenation with a recurrent fusion layer"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets",
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "key": "t:mobivsravisualspeechrecognitionsolutionformobiledevices",
+   "title": "MobiVSR: A Visual Speech Recognition Solution for Mobile Devices",
+   "first_public": "2019-05",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-1907.01367",
+   "key": "t:lippersynthesizingthyspeechusingmultiviewlipreading",
+   "title": "Lipper: Synthesizing Thy Speech using Multi-View Lipreading",
+   "first_public": "2019-07",
+   "timing": "prior",
+   "decision": "include",
+   "design": "view classifier and decision logic select the view combination; one model per combination",
+   "label": "view-combination selection by a pose classifier"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-invariant Lip-Reading",
+   "first_public": "2019-11",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "key": "t:lipreadingusingtemporalconvolutionalnetworks",
+   "title": "Lipreading using Temporal Convolutional Networks",
+   "first_public": "2020-01",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecognition",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recogn",
+   "first_public": "2020-03",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2004.14326",
+   "key": "t:seeingvoicesandhearingvoiceslearningdiscriminativeembeddingsusingcrossmodalselfs",
+   "title": "Seeing voices and hearing voices: learning discriminative embeddings using cross-modal sel",
+   "first_public": "2020-04",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "key": "t:noticmyspeechblendingspeechpatternswithmultimedia",
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "first_public": "2020-06",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "the target itself",
+   "design": "target: per-view temporal attention, then decoder-side view attention at every output step"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "key": "p:arxiv-2008.09586",
+   "title": "arxiv-2008.09586",
+   "first_public": "2020-08",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "first_public": "2020-09",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "key": "t:contrastivelearningofgloballocalvideorepresentations",
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "first_public": "2021-04",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "key": "t:endtoendvideotospeechsynthesisusinggenerativeadversarialnetworks",
+   "title": "End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks",
+   "first_public": "2021-04",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2105.02802",
+   "key": "t:multiperspectivelstmforjointvisualrepresentationlearning",
+   "title": "Multi-Perspective LSTM for Joint Visual Representation Learning",
+   "first_public": "2021-05",
+   "timing": "later",
+   "decision": "include",
+   "design": "multi-perspective LSTM cell with joint gates across views"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "key": "t:lrwrlargescalebenchmarkforlipreadinginrussianlanguage",
+   "title": "LRWR: Large-Scale Benchmark for Lip Reading in Russian language",
+   "first_public": "2021-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "key": "t:advancesandchallengesindeeplipreading",
+   "title": "Advances and Challenges in Deep Lip Reading",
+   "first_public": "2021-10",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "first_public": "2021-12",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2204.02810",
+   "key": "t:expressionpreservingfacefrontalizationimprovesvisuallyassistedspeechprocessing",
+   "title": "Expression-preserving face frontalization improves visually assisted speech processing",
+   "first_public": "2022-04",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "first_public": "2022-05",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "key": "t:reviseselfsupervisedspeechresynthesiswithvisualinputforuniversalandgeneralizedsp",
+   "title": "ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized",
+   "first_public": "2022-12",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2301.06375",
+   "key": "t:olkavsanopenlargescalekoreanaudiovisualspeechdataset",
+   "title": "OLKAVS: An Open Large-Scale Korean Audio-Visual Speech Dataset",
+   "first_public": "2023-01",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "key": "t:wordlevelpersianlipreadingdataset",
+   "title": "Word-level Persian Lipreading Dataset",
+   "first_public": "2023-04",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-2304.05574",
+   "key": "t:speechreconstructionfromsilenttongueandliparticulationbypseudotargetgenerationan",
+   "title": "Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation ",
+   "first_public": "2023-04",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2305.14203",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on M",
+   "first_public": "2023-05",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey",
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "first_public": "2023-06",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "arxiv-2404.11979",
+   "key": "t:mtgamultiviewtemporalgranularityalignedaggregationforeventbasedlipreading",
+   "title": "MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading",
+   "first_public": "2024-04",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2509.16031",
+   "key": "t:glipagloballocalintegratedprogressiveframeworkforrobustvisualspeechrecognition",
+   "title": "GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition",
+   "first_public": "2025-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2510.22716",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "first_public": "2025-10",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "doi-10.3390-s22020649",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "first_public": "2022-01",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "doi-10.63317-2b659u3p6oeh",
+   "key": "t:ssr7000asynchronizedcorpusofultrasoundtongueimagingforendtoendsilentspeechrecogn",
+   "title": "SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech R",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-afouras18b_interspeech",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-chen21k_interspeech",
+   "key": "t:automaticlipreadingwithhierarchicalpyramidalconvolutionandselfattentionforimages",
+   "title": "Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image",
+   "first_public": "2021-08",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-chen22o_interspeech",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "first_public": "2022-09",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-dean08_interspeech",
+   "key": "p:isca-dean08_interspeech",
+   "title": "isca-dean08_interspeech",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-kashiwagi23_interspeech",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on M",
+   "first_public": "2023-08",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-koumparoulis19_interspeech",
+   "key": "t:mobilipnetresourceefficientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-Efficient Deep Learning Based Lipreading",
+   "first_public": "2019-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-lucey07_avsp",
+   "key": "p:isca-lucey07_avsp",
+   "title": "isca-lucey07_avsp",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-lucey08_interspeech",
+   "key": "p:isca-lucey08_interspeech",
+   "title": "isca-lucey08_interspeech",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-michelsanti20_interspeech",
+   "key": "t:vocoderbasedspeechsynthesisfromsilentvideos",
+   "title": "Vocoder-Based Speech Synthesis from Silent Videos",
+   "first_public": "2020-10",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-saitoh10_avsp",
+   "key": "p:isca-saitoh10_avsp",
+   "title": "isca-saitoh10_avsp",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-saitoh19_avsp",
+   "key": "p:isca-saitoh19_avsp",
+   "title": "isca-saitoh19_avsp",
+   "first_public": "2019-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2 named without simultaneous multi-view input"
+  },
+  {
+   "pid": "isca-shillingford19_interspeech",
+   "key": "p:isca-shillingford19_interspeech",
+   "title": "isca-shillingford19_interspeech",
+   "first_public": "2019-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-shrivastava19_interspeech",
+   "key": "t:mobivsrefficientandlightweightneuralnetworkforvisualspeechrecognitiononmobiledev",
+   "title": "MobiVSR: Efficient and Light-weight Neural Network for Visual Speech Recognition on Mobile",
+   "first_public": "2019-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-Vocabulary Speaker-Independent Lipreading Systems",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "no decoder fusing two or more simultaneous camera views (single view at test, pose normalisation or view-specific models, mentions in related work, corpus, survey, enhancement, or non-camera \"multi-view\")"
+  },
+  {
+   "pid": "isca-uttam19_interspeech",
+   "key": "t:hushhushspeakspeechreconstructionusingsilentvideos",
+   "title": "Hush-Hush Speak: Speech Reconstruction Using Silent Videos",
+   "first_public": "2019-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "version of isca-uttam19-hushhush, counted once"
+  }
+ ],
+ "used_by": [
+  "notic-my-speech-blending-speech-patterns-with-multimedia"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 106,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "concatenation of per-view features or streams (with or without a recurrent fusion layer)",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 10
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2105.02802",
+   "year": 2021,
+   "metric": "OuluVS2 ten-phrase accuracy, three views 0-45-90 degrees, speaker independent (12 test subjects); the same table lists the target architecture at 87.0%",
+   "value": 96.8,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 10,
+  "read_prior": [
+   "arxiv-1709.00443",
+   "arxiv-1710.07161",
+   "arxiv-1710.07168",
+   "arxiv-1807.00619",
+   "arxiv-1811.05250",
+   "arxiv-1901.10139",
+   "arxiv-1907.01367",
+   "isca-uttam19-hushhush"
+  ],
+  "unread": 0,
+  "confirmed_unique": 9,
+  "known_item_recall": 1.0
+ }
+}

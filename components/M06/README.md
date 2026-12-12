@@ -7332,6 +7332,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants |  |  |
 | The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge |  |  |
 
+## multi-view-lipreading-view-fusion
+
+- Table: [`multi-view-lipreading-view-fusion.csv`](multi-view-lipreading-view-fusion.csv) (7345 slot-filled, 106 pattern match, usual design in 4, 10 read in full)
+- Inclusion rule: Decoders (lip reading to text or speech reconstruction from silent video) that combine two or more simultaneously recorded camera views of the mouth into one output, merged by real title, each labelled by how the views are combined: concatenation of per-view features or streams (with or without a recurrent fusion layer), input-level stacking, view-combination selection by a pose classifier, decision fusion with fixed weights, learned input-dependent attention weights over views, or not specified. Boundary: single-view systems, pose normalisation or view-specific models used one view at a time, corpora without a decoder, surveys, audio-visual enhancement, and non-camera uses of "multi-view" are excluded; decoders cited by the target or described by a read prior with no source text are counted with their stated design. Dated against the target first public month 2020-06: prior before 2019-12, [concurrent] 2019-12 to 2020-12, [later] after.
+- Used in: ["Notic My Speech" - Blending Speech Patterns With Multimedia](../../reviews/notic-my-speech-blending-speech-patterns-with-multimedia/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  |  |
+| End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention |  |  |
+| End-to-End Multi-View Lipreading (Petridis & Pantic BMVC 2017) |  |  |
+| Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System |  |  |
+| Combining Multiple Views for Visual Speech Recognition |  |  |
+| Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed |  |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| Lipper: Synthesizing Thy Speech using Multi-View Lipreading |  |  |
+| Multi-Perspective LSTM for Joint Visual Representation Learning |  |  |
+
 ## nam-whisper-converter-time-mapping
 
 - Table: [`nam-whisper-converter-time-mapping.csv`](nam-whisper-converter-time-mapping.csv) (7345 slot-filled, 60 pattern match, usual design in 18, 5 read in full)
@@ -8809,7 +8827,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ten-phrase-lipreading-temporal-model-and-test-split.csv`](ten-phrase-lipreading-temporal-model-and-test-split.csv) (7345 slot-filled, 90 pattern match, usual design in 12, 4 read in full)
 - Inclusion rule: Recognizers that report a visual-only classification accuracy of their own for the ten OuluVS2 phrases, recorded in OuluVS2 itself or in the iBUG normal/whispered/silent corpus that reuses them, merged by real title; each labelled by how the decision uses the frames of an utterance (temporal back end, multi-frame or concatenated-frame input, or independent single frames) and by how the test set is separated. Boundary: digit, sentence or viseme tasks, audio-visual recognition, speech synthesis, frontalization studies without a phrase accuracy, comparison-table and related-work mentions, and surveys are excluded. Dated against the target first public month 2025-09: prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after. The same population carries the M12 split labels.
-- Used in: [Lip Reading to Distinguish Phrases Using Squeezenet](../../reviews/lip-reading-to-distinguish-phrases-using-squeezenet/), [Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System](../../reviews/visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system/)
+- Used in: [Lip Reading to Distinguish Phrases Using Squeezenet](../../reviews/lip-reading-to-distinguish-phrases-using-squeezenet/), ["Notic My Speech" - Blending Speech Patterns With Multimedia](../../reviews/notic-my-speech-blending-speech-patterns-with-multimedia/), [Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System](../../reviews/visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
