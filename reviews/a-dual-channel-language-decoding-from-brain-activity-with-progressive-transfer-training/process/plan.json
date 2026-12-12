@@ -1,0 +1,40 @@
+{
+ "target": "doi-10.1002-hbm.25603",
+ "first_public": "2021-07",
+ "date_basis": "Human Brain Mapping version of record, published online 2021-07-27; no preprint found",
+ "window": "prior before 2021-01; [concurrent] 2021-01 to 2022-01; [later] after 2022-01",
+ "setting": "fMRI decoders that generate sentences describing viewed natural images; cross-signal check for the training schedule",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Viewing ImageNet images.",
+  "M02": "Annotator sentences; image as training-only input.",
+  "M04": "Passive viewing.",
+  "M05": "Six visual areas, 2,000 voxels each.",
+  "M07": "No external language model.",
+  "M08": "Short sentences.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Five annotator sentences per image.",
+  "M12": "WCS against annotator sentences.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "paired-modality-input-annealed-out-during-decoder-training",
+   "inclusion_rule": "Population: fMRI decoders that generate free text (captions or sentences) describing viewed natural images or videos; prior = first public before 2021-01, [concurrent] 2021-01 to 2022-01, [later] after 2022-01 (target first public 2021-07). Design compared: how a paired stimulus (image or audio) available only in training enters the training of the brain decoder: (a) brain map fitted separately to a fixed pretrained feature space, then a fixed caption generator; (b) frozen teacher distillation; (c) the paired-stimulus features fed into the same decoder alongside the brain features with a weight annealed to zero during training. Boundary: decoders of heard, read or imagined language, retrieval or identification without generated text, imagery-only decoders, EEG, MEG and intracranial decoders, reviews, surveys and neuroscience analyses are excluded; versions of one study are merged; fMRI caption generators outside the collection found through the earliest caption work and its citing literature are added. Cross-signal check for design (c): two main-text keyword searches over every paper in the collection (any signal), each hit decided at the matching passage.",
+   "metric": "WCS gain over brain-only training (Fig. 8)"
+  },
+  {
+   "slot": "M06",
+   "topic": "fmri-viewed-image-caption-decoder-modality-fusion",
+   "reuse": "components/M06 topic table, append-only with slug-suffixed keys",
+   "inclusion_rule": "fMRI decoders whose output is free text describing viewed natural images or videos, scored against reference descriptions; prior = first public before 2021-01, [concurrent] 2021-01 to 2022-01, [later] after 2022-01 (target first public 2021-07). Design compared: the space the brain features are trained against (one fixed pretrained feature space; image and text targets together; a jointly trained image channel with no external pretraining). Boundary as in the topic rule: language-stimulus decoders, retrieval without generated text, image reconstruction, EEG, MEG and intracranial decoders, reviews and datasets excluded; versions merged; fMRI caption generators outside the collection added.",
+   "metric": "BLEU-4 / METEOR on NSD for today's state of the art"
+  }
+ ]
+}
