@@ -1,0 +1,34 @@
+{
+ "slug": "medium-vocabulary-continuous-audio-visual-speech-recognition",
+ "pid": "isca-wiggers02_icslp",
+ "first_public": "2002-09",
+ "window": "prior before 2002-03; [concurrent] 2002-03 to 2003-03; [later] after 2003-03",
+ "scope_note": "Continuous audio-visual recognition of Dutch read speech with a 1,050-word bigram on a five-speaker corpus, with state-synchronous multi-stream HMMs whose visual stream is tied by viseme class.",
+ "changed": {
+  "M06": "state-synchronous multi-stream HMM, phoneme units for audio and viseme-tied units for the lip stream; compared with feature fusion and phoneme-unit multi-stream",
+  "M03": "bimodal models bootstrapped from a Polyphone-trained audio recognizer (visual Gaussians initialised at global values, two Baum-Welch passes); stream weights and consonant-viseme weights set manually for each known noise level"
+ },
+ "incidental": {},
+ "lineage": {
+  "M01": "Polyphone telephone speech for the audio models; own Dutch audio-visual corpus",
+  "M05": "lip-selective colour filtering of Wojdel and Rothkrantz 2001 (target ref. 10)",
+  "M07": "bigram trained on the corpus",
+  "M12": "one held-out test set of 40 utterances"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "av-recognizer-stream-integration-and-asynchrony",
+   "reuse": "components/M06/av-recognizer-stream-integration-and-asynchrony.json (append, slug-suffixed keys)",
+   "inclusion_rule": "Audio-visual speech recognizers first public before 2002-03 with a recognition result, labelled by task scale (continuous word recognition with a vocabulary of 1,000 words or more vs smaller tasks) and by the units of the visual stream (viseme units beside phoneme or sub-word audio units vs other units). Boundary: perception, visual-only, synthesis and tracking studies excluded; versions merged by real title; studies with no source text labelled only from a citing paper's description, else unclassified.",
+   "metric": "word accuracy / WER of the audio-visual system against audio alone on the same test set"
+  },
+  {
+   "slot": "M03",
+   "topic": "avsr-stream-weight-setting",
+   "reuse": "components/M03/avsr-stream-weight-setting.json (append, slug-suffixed keys)",
+   "inclusion_rule": "The same dated population, each labelled for how stream weights are set: automatically or by training (reliability or confidence measure, SNR mapping, discriminative training), manually or by grid per condition, none or fixed, not stated; unclassified when no description of the rule is available.",
+   "metric": "recognition in noise with weights set with or without knowledge of the test noise level"
+  }
+ ]
+}
