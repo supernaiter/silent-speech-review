@@ -1,0 +1,12 @@
+{
+ "short": "Best labelled speaker adaptation for lip reading when posted (GRID 3.80% WER, LRW-ID 89.99%), since passed; the claim that prompts beat fine-tuning rests on a 0.08-point, test-selected lead.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Labelled speaker adaptation of a lip reader to unseen speakers with 5 minutes per speaker: GRID speakers 1, 2, 20, 22 (WER) and LRW-ID 20 speakers (word accuracy)",
+  "paper": "3.80% WER (GRID), 89.99% (LRW-ID)",
+  "prior_best": "5.67% WER and 87.91% by user-dependent padding [@kim2022udp] (same group, 2022-08)",
+  "today": "3.59% WER and 90.45% by LSHUC [@luo2023separable]; 90.86% on LRW-ID in the paper's own 2024 revision with adapters [@kim2023prompt]",
+  "basis": "Same splits and adaptation minutes in all three papers; the earlier comparison comes from the same group's conference paper six months before, and no earlier lip-reading work reports labelled per-speaker adaptation on these splits."
+ },
+ "position": "At first posting the paper [@kim2023prompt] set the best labelled-adaptation result on GRID's four unseen speakers, 3.80% WER with 5 minutes per speaker against 5.67% for the same group's [concurrent] user-dependent padding, posted six months earlier [@kim2022udp], and 89.99% on LRW-ID against 87.91%; today [later] LSHUC [@luo2023separable] reports 3.59% and 90.45%, and the paper's own 2024 revision 90.86% on LRW-ID by adding adapters (Table 10). Speaker adaptation (M03) is ahead for lip reading: none of the 331 earlier lip-reading decoders learns padding or input prompts (Appendix), the closest priors use visual i-vectors [@kandala2019speaker] or adversarial retraining [@wand2017improving], and the gain repeats on two corpora. The padding form, though, is the group's own earlier method [@kim2022udp]; what is new is the addition and concatenation forms. The claim that prompts \"even outperform the finetuning methods\" on LRW-ID (Sec. 5.2) is unsupported: the lead is 0.08 points at 5 minutes for a prompt combination picked on the test speakers, while full fine-tuning wins on GRID (Table 8). Evaluation (M12) is standard and weaker than the group's own earlier protocol, which averaged 5 folds of adaptation samples [@kim2022udp]."
+}
