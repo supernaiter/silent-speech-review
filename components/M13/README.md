@@ -376,6 +376,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
 | Continuous Speech Recognition Using Articulatory Data | 2000 |  |
 
+## lip-reading-application-use-outside-the-lab
+
+- Table: [`lip-reading-application-use-outside-the-lab.csv`](lip-reading-application-use-outside-the-lab.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Machine lip-reading decoders (visual-only or audio-visual) first public before 2019-02 whose main text describes an implemented recognition system that a person operates (real-time or online demonstrator, laptop, phone, robot or in-car system), taken from the keyword matches on system or device terms within the camera lip-reading records, plus every such system the target cites; each labelled by who used it and how it was scored: released to people outside the development group with logged results / laboratory or recruited-speaker evaluation / implementation without a user evaluation. Boundary: device mentions in motivation only, front-ends without a recognition result, corpora, talking heads, perception studies and audio-only recognizers are excluded.
+- Used in: [LiP25w: Word-level Lip Reading Web Application for Smart Device](../../reviews/lip25w-word-level-lip-reading-web-application-for-smart-device/)
+
 ## lipreading-compute-cost-reporting
 
 - Table: [`lipreading-compute-cost-reporting.csv`](lipreading-compute-cost-reporting.csv) (6075 slot-filled, 238 pattern match, usual design in 3, 5 read in full)
