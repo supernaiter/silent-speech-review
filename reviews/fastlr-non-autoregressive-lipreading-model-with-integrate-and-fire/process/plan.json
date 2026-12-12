@@ -1,0 +1,31 @@
+{
+ "target": "arxiv-2008.02516",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "inherited": {
+  "M01": "Voiced speech video: LRS2 (BBC) and GRID.",
+  "M02": "Text transcripts only.",
+  "M03": "Joint CTC and autoregressive auxiliary training on a shared encoder (hybrid CTC/attention lineage), then NAR main stage.",
+  "M04": "Offline recognition of voiced speech video.",
+  "M05": "Mouth crops; frozen MV-LRS-pretrained front end on LRS2, jointly trained 3D CNN on GRID.",
+  "M08": "1k BPE subwords (LRS2), characters (GRID).",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Dataset transcripts."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ctc-vs-attention",
+   "reuse": "components/M06/ctc-vs-attention.json",
+   "inclusion_rule": "Sentence-level lip-reading or AVSR decoders on lip or face video first public before 2020-02, from the topic table candidates plus every decoder the target cites, labelled by the decoder run at inference (CTC output, autoregressive attention, transducer, HMM, length-predicting non-autoregressive).",
+   "metric": "LRS2 visual-only test WER"
+  }
+ ]
+}
