@@ -31,7 +31,8 @@
  },
  "used_by": [
   "automatic-lips-reading-for-audio-visual-speech-processing-and-recognition",
-  "lip-reading-in-the-wild"
+  "lip-reading-in-the-wild",
+  "visual-words-for-automatic-lip-reading"
  ],
  "inclusion_rule": "Machine lip-reading recognizers (visual-only or audio-visual) that recognise words, phrases, letters, digits, phones or sentences from lip or face video and report a recognition result, first public up to May 2017, merged by real title, plus every lip-reading corpus or decoder the target cites. Candidates: records with a camera modality whose title or component text names lip reading, speechreading, visual or audio-visual speech recognition, visemes, or a lip-reading corpus (OuluVS, AVLetters, CUAVE, GRID, LRW). Boundary: human speechreading and perception studies, neuroscience, synthesis and animation, enhancement and separation, voice-activity and prominence detection, lip tracking, tongue or ultrasound sensing and surveys are excluded; works with no source text are decided on the target's description. Classified by the visual front end: hand-crafted features (DCT, PCA or appearance models, lip contours, LBP-TOP and similar) with an HMM, SVM or template classifier, versus a deep network on mouth pixels or features (CNN, deep autoencoder or belief network, deep bottleneck features, LSTM). Keyword matches for deep networks include mentions and are an upper bound.",
  "design_regex": {
@@ -8946,5 +8947,47 @@
    "isca-chaloupka08_avsp",
    "isca-chaloupka10_avsp"
   ]
+ },
+ "inclusion_rule_visual-words-for-automatic-lip-reading": "Same re-dated recogniser population as the M08 topic isolated-word-lipreading-recognition-unit: the 44 prior recognisers with source text that state a word unit, labelled by the classifier that scores a test word: HMM, hybrid ANN/HMM or SVM/HMM, other networks or rules, or template matching (nearest neighbour or DTW over stored examples).",
+ "window_visual-words-for-automatic-lip-reading": "prior before 2009-06; [concurrent] 2009-06 to 2010-06; [later] after 2010-06; year-only 2009 and 2010 records are date unresolved (target: PhD thesis dated December 2009, University of Buckingham; arXiv 1409.6689 posted 2014-09)",
+ "design_counts_visual-words-for-automatic-lip-reading": {
+  "population": 44,
+  "tier": "confirmed",
+  "counts": {
+   "svm-hmm": 1,
+   "hmm": 34,
+   "ann-hmm": 4,
+   "diffusion": 1,
+   "knn-template": 1,
+   "tdnn": 1,
+   "mlp": 1,
+   "fuzzy-rules": 1
+  },
+  "template_or_nearest_neighbour_pids": [
+   "w1496682132-dcu"
+  ],
+  "cited_template_prior": "Petajan 1984 (DTW, described by the target, no source text)"
+ },
+ "usual_approach_visual-words-for-automatic-lip-reading": {
+  "design": "hidden Markov models scoring each test word",
+  "n": 39,
+  "tier": "confirmed",
+  "population_unique": 44,
+  "note": "HMM 34, hybrid ANN/HMM 4, SVM/HMM 1, nearest-neighbour templates 1, other 4"
+ },
+ "state_of_the_art_visual-words-for-automatic-lip-reading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "timing": "later",
+  "metric": "LRW top-1 word accuracy, 500 whole-word classes, BBC speakers, visual input only at test, 157 h of LRW training video, mean of three seeds (95.0 with word boundaries); a different corpus and vocabulary from the target, so not a matched value",
+  "value": 93.2,
+  "unit": "% top-1",
+  "confirmed_in_text": true
+ },
+ "deciding_priors_visual-words-for-automatic-lip-reading": {
+  "pids": [
+   "w1496682132-dcu"
+  ],
+  "note": "Yu et al. 2006 classify with k-nearest neighbour over template distributions; Petajan 1984 (cited by the target) matched whole words with DTW."
  }
 }

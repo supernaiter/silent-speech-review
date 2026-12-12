@@ -1,6 +1,6 @@
 {
  "slug": "visual-words-for-automatic-lip-reading",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,28 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-12T03:11:48+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T03:14:46+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T03:18:52+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 60 found, 0 missing, 1 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-word-lipreading-visual-front-end-pre-lrw": "ok",
+  "topic counts M08-isolated-word-lipreading-recognition-unit": "ok"
+ },
  "inputs": {
   "notes_sha256": "200b494be9f4b490d49ff928261179523bca8a650f9e928b4183bdef22c43d9e",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +59,6 @@
  },
  "body_chars": {
   "draft": 13211,
-  "final": null
+  "final": 13331
  }
 }
