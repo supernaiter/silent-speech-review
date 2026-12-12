@@ -142,6 +142,7 @@ Data behind this review. Full texts of the papers are not included.
 - [`process/claims.md`](process/claims.md): claim table of the published review
 - [`components/M06/causal-closed-loop-speech-synthesis.csv`](../../components/M06/causal-closed-loop-speech-synthesis.csv): M06 topic "causal-closed-loop-speech-synthesis", every candidate paper with its decision (7345 slot-filled, 87 pattern match, usual design in 24, 3 read in full)
 - [`components/M09/closed-loop-synthesis-feedback-modality.csv`](../../components/M09/closed-loop-synthesis-feedback-modality.csv): M09 topic "closed-loop-synthesis-feedback-modality", every candidate paper with its decision (82 slot-filled, 63 pattern match, usual design in 3, 6 read in full)
+- [`components/M13/causal-closed-loop-speech-synthesis.csv`](../../components/M13/causal-closed-loop-speech-synthesis.csv): M06 topic "causal-closed-loop-speech-synthesis", every candidate paper with its decision (7345 slot-filled, 87 pattern match, usual design in 24, 3 read in full)
 
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)

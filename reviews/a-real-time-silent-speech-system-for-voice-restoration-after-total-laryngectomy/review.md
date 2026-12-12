@@ -4,25 +4,25 @@ Jose A. Gonzalez, Phil D. Green. Revista de Logopedia, Foniatría y Audiología 
 
 ## Verdict
 
-The headline of [[1]](#ref-1), 74.81% words correct over six speakers and 92.00% for speaker M4 (Table 2), repeats digit for digit the group's listening test of a fixed-lag RNN with whispered excitation published about ten months earlier [[2]](#ref-2) (Tables II-III)<!--calc-->, so it was level with the best magnet-sensor result by being that result, and still is: the later magnet-sensor study scores distortion only [[3]](#ref-3), and the best later articulography figure, 18.5% listener word error for one EMA speaker [[4]](#ref-4) [later], uses another sensor, corpus and metric. The one new component, conversion on an Android phone with a stated delay below 50 ms (M13), is standard: real-time articulatory synthesis with playback had run in 3 of 20 earlier studies (Appendix), one of which measured a delay below 30 ms and scored its live output [[5]](#ref-5), while this paper reports no timings, device or app-output score. The output (M08) is not reported: the paper does not say that its intelligibility figures come from whispered output, which the 2017 listeners ranked among the less natural, yet its abstract promises natural speech resembling the speaker's own voice. Use after laryngectomy is untested, and the authors themselves list implantation and missing parallel data as open problems (Discussion).
+The headline of [[1]](#ref-1), 74.81% words correct over six speakers and 92.00% for speaker M4 (Table 2), is no new result: it repeats digit for digit the group's listening test of an RNN with whispered excitation published about ten months earlier [[2]](#ref-2) (Tables II-III)<!--calc-->, so it restates the best prior magnet-sensor result, which still stands: the later magnet-sensor study scores distortion only [[3]](#ref-3), and the best later articulography figure, 18.5% listener word error for one EMA speaker [[4]](#ref-4) [later], uses another sensor, corpus and metric. The one new component, conversion on an Android phone (M13), is not reported: no earlier study in this setting ran synthesis on a phone (Appendix), but the paper gives only an upper bound of 50 ms, with no per-step timings, device or listener score for app output, whereas the closest prior recorded and scored its live output [[5]](#ref-5). The output (M08) is not reported either: the methods describe voiced output from predicted F0, while Table 2 holds the whispered figures, which the 2017 listeners ranked among the less natural, yet the abstract promises natural speech resembling the speaker's own voice. Use after laryngectomy is untested, as the authors concede (Discussion).
 
 ## Against the field, component by component
 
 ### M13 Runtime: phone-based real-time conversion
 
-**Usual approach:** Of 20 earlier speech synthesizers driven by measured EMA or PMA, 3 ran in real time with the audio played back to the speaker [[6]](#ref-6) [[7]](#ref-7) [[5]](#ref-5); the two that describe their platform run in Max/MSP, and none of the 20 runs on a phone (Appendix). The paper moves conversion and vocoding to an Android app fed over Bluetooth (section Real-time speech synthesis).
+**Usual approach:** Of 20 earlier synthesizers driven by measured EMA or PMA, 3 ran in real time with playback to the speaker [[6]](#ref-6) [[7]](#ref-7) [[5]](#ref-5); the two that name a platform use Max/MSP, and none of the 20 runs on a phone (Appendix). The paper moves conversion to an Android app fed over Bluetooth (section Real-time speech synthesis).
 
-**State of the art:** For articulography, the 2016 closed loop of [[5]](#ref-5): delay below 30 ms, live output scored at 86% vowel and 49% VCV identification over 4 speakers. Across signals, a 2025 intracortical synthesizer runs within 10 ms at a median listener word error of 43.75% [[8]](#ref-8) [later].
+**State of the art:** For articulography, the 2016 closed loop of [[5]](#ref-5): a stated delay below 30 ms, silent articulation driving a reference speaker's synthesizer on a PC, and live output recorded and scored at 86% vowel and 49% VCV identification over 4 speakers. Across signals, a 2025 intracortical synthesizer runs within 10 ms at a median listener word error of 43.75% [[8]](#ref-8) [later].
 
-The 50 ms bound is not new: the 2017 journal paper estimated 25-50 ms for the same network [[2]](#ref-2), and an intracortical formant synthesizer averaged 50 ms on a desktop computer [[9]](#ref-9). The phone adds portability, supported by one sentence saying that timings "indicate" real time, with no per-step values or device (section Real-time speech synthesis), and no result in the paper comes from the app. Verdict: standard. The platform differs from all 20 earlier studies (Appendix), but the difference is asserted, not measured, so it cannot be credited against a prior that measured both delay and live intelligibility [[5]](#ref-5).
+The 50 ms bound is not new: the 2017 journal paper estimated 25-50 ms for the same network [[2]](#ref-2), and an intracortical formant synthesizer averaged 50 ms on a desktop computer [[9]](#ref-9). Delay bounds are stated, not measured, on both sides (section Real-time speech synthesis) [[5]](#ref-5); the gap is that the 2016 system's live audio was scored by listeners, while no result in this paper comes from the app. Verdict: not reported. The phone runtime is a design none of the 20 earlier studies has (Appendix), claimed without the timings, device or output evaluation needed to credit it.
 
 ### M08 Output: which excitation produced 92%
 
-**Usual approach:** Listener word transcription of articulography-driven synthesis appears in 2 of 20 earlier studies (Appendix): the group's PMA test [[2]](#ref-2) and an EMA test on 30 French sentences, 96% of words recognised with the speaker's original pitch [[5]](#ref-5). The paper reports the PMA test again without naming its excitation (Table 2).
+**Usual approach:** Of the 20 earlier studies, 9 take the excitation from the recorded speech and 3 predict F0 and voicing, the group's 2017 work among them (Appendix); an EMA test with the original pitch, offline, reached 96% of words on 30 French sentences [[5]](#ref-5). The paper describes a predicted-F0 pipeline (section Speech generation procedure) and reports Table 2 without naming its excitation.
 
 **State of the art:** On PMA, the 2017 values: 74.81% words correct with whispered excitation against 67.69% with predicted F0 and voicing over six speakers, 92.00% against 87.53% for M4 [[2]](#ref-2); the later 10-speaker PMA study ran no listening test [[3]](#ref-3).
 
-Table 2 matches the 2017 whispered rows, so the 92% is the noise-excited result, the setting the 2017 listeners placed among the less natural [[2]](#ref-2); the voiced setting, the one that could sound like the speaker, scored 7.12 points lower on average<!--calc-->. Verdict: not reported: the paper needed to state the excitation behind its only intelligibility figure.
+Table 2 matches the 2017 whispered rows, so the 92% is the noise-excited result, a variant the methods never mention; the voiced output the methods describe scored 67.69% and 87.53% in 2017 [[2]](#ref-2), 7.12 points lower on average<!--calc-->. Verdict: not reported: the paper needed to state the excitation behind its only intelligibility figure.
 
 ## The 13 components
 
@@ -33,25 +33,25 @@ Table 2 matches the 2017 whispered rows, so the 92% is the noise-excited result,
 | M03 Training and adaptation | Speaker-dependent training | Speaker-dependent training | – | standard |
 | M04 Use-time action | Overt articulation only | Overt articulation | – | standard |
 | M05 Sensors | PMA headset, 6 magnets, 4 tri-axial sensors | EMA coils | – | standard |
-| M06 Processing and decoding | Fixed-lag RNN, PCA input features | Statistical mapping to vocoder features | – | standard |
+| M06 Processing and decoding | RNN (fixed-lag in the 2017 papers), PCA input features | Statistical mapping to vocoder features | – | standard |
 | M07 Lexicon and LM | None | None | – | standard |
-| M08 Output | STRAIGHT vocoder; excitation of the scored samples unstated | Vocoder output with its excitation stated | 74.81% whispered vs 67.69% voiced, PMA [[2]](#ref-2) | not reported |
+| M08 Output | STRAIGHT vocoder; excitation of the scored samples unstated | Excitation copied from the recording (9 of 20 earlier studies) | 74.81% whispered vs 67.69% voiced, PMA [[2]](#ref-2) | not reported |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Parallel audio; listener transcription | Parallel audio as reference | – | standard |
 | M12 Evaluation | MCD per phone class; 21 raters, 9 samples each | Listener transcription | – | standard |
-| M13 Device and cost | Android app over Bluetooth, delay stated below 50 ms | No real-time playback (17 of 20 earlier studies) | Below 30 ms, live output scored, EMA [[5]](#ref-5) | standard |
+| M13 Device and cost | Android app over Bluetooth, delay stated below 50 ms | No real-time playback (17 of 20 earlier studies) | Live output scored by listeners, EMA, stated delay below 30 ms [[5]](#ref-5) | not reported |
 
 ## Where the claims outrun the evidence
 
-- Table 2 is presented as this study's result but equals Tables II and III of [[2]](#ref-2), which the text cites only for the choice of architecture (section Speech generation procedure); a clinical reader will take it as a test of the app.
-- The abstract's claim of speech that "sounds natural, resembles the subject's own voice and is fairly intelligible" joins two excitations: the 92% belongs to whispered output [[2]](#ref-2).
+- Table 2 is presented as this study's result but equals Tables II and III of [[2]](#ref-2), which the text cites only for architecture (section Speech generation procedure).
+- The abstract's "sounds natural, resembles the subject's own voice and is fairly intelligible" joins two excitations: the 92% belongs to whispered output [[2]](#ref-2). Its "phonetically-rich corpus" was filtered in 2017 to avoid proper names and unusual words [[2]](#ref-2).
 - The 92% is one speaker, M4, singled out in 2017 for the best objective results [[2]](#ref-2), who also recorded the most data, 519 sentences (Table 1); the 2017 authors state that differences between systems were not statistically significant [[2]](#ref-2).
 - "Results for healthy subjects demonstrate the feasibility" (section Conclusions) rests on overt reading by six healthy speakers (Table 1); silent articulation, the condition of a laryngectomee, was not tested.
 
 ## What the field needs next
 
-1. M13: end-to-end latency measured on the phone, per processing step and as a distribution, with the device named.
+1. M13: end-to-end latency measured on a named phone, per step and as a distribution.
 2. M13 with M12: listener transcription of app output during live, silent articulation, as done on a computer for EMA [[5]](#ref-5).
 3. M08: intelligibility and naturalness reported per excitation on the same samples.
 4. M04: a test with laryngectomy patients, including the authors' proposal of miming to another voice (Discussion).
@@ -61,14 +61,14 @@ Table 2 matches the 2017 whispered rows, so the 92% is the noise-excited result,
 - Which excitation generated the samples behind Table 2, and are they the samples of the 2017 journal test?
 - Which phone ran the app, and what were the measured times per processing step?
 - Was any audio generated by the app evaluated by listeners or by distortion measures?
-- Were the test sentences restricted to common vocabulary, as in the 2017 test?
+- Were the test sentences filtered as in the 2017 test?
 
 ## Appendix: literature search
 
 Setting for both topics: decoders that synthesize speech audio, or acoustic synthesis parameters, from measured point-tracking articulography (EMA or PMA); reviews, inversion, talking heads, text-to-speech, recognisers and model-only synthesizers excluded; versions and reports of the same recordings merged. Prior = first public before 2018-03 (target first public 2018-09, DOI record created 2018-09-14); [concurrent] 2018-03 to 2019-03; [later] after 2019-03. Dated population: 20 prior unique studies, the 19 dated at the same cut-off in the articulography topic table plus [[5]](#ref-5); the group's Interspeech 2017 paper and [[2]](#ref-2) share recordings and models and count as one. Every in-setting work the target cites ([[10]](#ref-10), the Interspeech 2017 paper, [[2]](#ref-2)) is inside it; its other references are recognisers, sensing hardware, clinical background and signal processing.
 
 - **M13 / causal-closed-loop-speech-synthesis.** Inclusion rule: topic table rule (speech acoustics synthesized online from a non-acoustic signal and played back to the user), applied to the 20-study setting and classified by platform. Counts: 87 unique studies by keyword, all years; a generation step slot-filled in 24 of 84 unique studies. At target time, each of the 20 checked in its main text: real-time playback 3 of 20; stated delay 2 of 20; live output scored by listeners 1 of 20; synthesis on a phone 0 of 20 (keyword matches for smartphone, Android, mobile phone or tablet: 1 of 20, [[10]](#ref-10), naming a tablet PC only as a possible processing unit). Whole collection up to 2018: 3,909 studies with text, 63 with smartphone or Android plus synthesis terms in the main text; none synthesizes speech from a non-acoustic signal on a phone before the target (recall sample: Janke and Diener 2017 records with a phone microphone, Wang et al. 2014 names phones as future work). Cross-signal prior: [[9]](#ref-9). Read: [[5]](#ref-5), [[7]](#ref-7), [[9]](#ref-9), [[2]](#ref-2), [[8]](#ref-8). Known-item recall 1.0 (3 of 3 seeds).
-- **M06 / articulography-to-speech-synthesis** (used for the standing and for M08). Inclusion rule: topic table rule (speech synthesized from measured EMA, PMA or magnetic tracking; inversion, talking heads and model-only synthesizers excluded). Counts: 69 unique studies by keyword, all years; usual design parametric vocoder features, 40 of 69 (keyword matches). At target time: listener word transcription of synthesized sentences 2 of 20 ([[2]](#ref-2), [[5]](#ref-5)); [concurrent]: Taguchi and Kaburagi 2018 (EMA, listener word error 30.1%); [later]: [[3]](#ref-3), [[4]](#ref-4). Read: [[2]](#ref-2), [[5]](#ref-5), [[4]](#ref-4), [[3]](#ref-3). Known-item recall 1.0 (2 of 2 in-setting works cited by the target and held in the collection).
+- **M06 / articulography-to-speech-synthesis** (used for the standing and for M08). Inclusion rule: topic table rule (speech synthesized from measured EMA, PMA or magnetic tracking; inversion, talking heads and model-only synthesizers excluded). Counts: 69 unique studies by keyword, all years; usual design parametric vocoder features, 40 of 69 (keyword matches). At target time: excitation taken from the recorded speech 9 of 20, predicted F0 and voicing 3 of 20, fixed or whispered 6 of 20, unclassified 2 of 20; listener word transcription of synthesized sentences 2 of 20 ([[2]](#ref-2), [[5]](#ref-5)); [concurrent]: Taguchi and Kaburagi 2018 (EMA, listener word error 30.1%); [later]: [[3]](#ref-3), [[4]](#ref-4). Read: [[2]](#ref-2), [[5]](#ref-5), [[4]](#ref-4), [[3]](#ref-3). Known-item recall 1.0 (2 of 2 in-setting works cited by the target and held in the collection).
 
 ## References
 
