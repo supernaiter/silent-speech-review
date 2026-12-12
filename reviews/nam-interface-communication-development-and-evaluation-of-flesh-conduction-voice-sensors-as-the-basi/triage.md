@@ -1,0 +1,15 @@
+# Triage of the independent evaluation (9 findings)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 (major) | accepted | The CiNii record of the July 2004 IPSJ report (thesis ref. [40], 16 July 2004) says in its abstract that the author rebuilt the NAM microphone with soft silicone and that NAM recognition rate and sound quality rose sharply. This is prior by date (before 2004-08) and by the same author. Its numbers are not available, so it is counted as a same-author prior, not merged as a version. The build and its gain are therefore not first shown in the thesis. No thesis result beats the best prior value (93.33%) by more than the spread. M05 changed from ahead to standard. | Verdict; M05 section; table; slots M05; verdict.json; audit rows (ref. [40] included prior, ref. [39] excluded); new reference; Question 3; extra.json |
+| 2 (major) | accepted | 94.8% is one unrepeated 24-sentence run. The same OCWSS build with 400 sentences peaks at about 93% and ends at about 92.5% (Fig. 3.24, bars read on a 1-point grid). | Verdict sentence 1; State of the art line; table cell; verdict.json standing.today |
+| 3 (minor) | accepted | Fig. 3.22 shows the OCMSS build. The matched figure is the OCWSS bar in Fig. 3.24. The Julius version also changes (3.4.2 against 3.4, Sec. 3.7). | Verdict; M05 evidence; claims section; notes t20, t21 |
+| 4 (minor) | accepted | The 3.3-point spread is between published stethoscopic results with different data amounts (90.3% with 710 utterances against about 87% with 400 sentences in Fig. 3.24). The 5.1-point figure compared the tenth pass with the stethoscopic peak. The lead is now stated as about 3 to 5.5 points at the tenth pass across the three builds. | Verdict; M05 section |
+| 5 (minor) | accepted | The five-word estimate assumed the 2003 test word count. It is dropped. The Question now asks whether the test sentences are those of 2003. | Verdict; Questions |
+| 6 (minor) | accepted | Sec. 3.6.3 cites a same-laboratory recognition test in noise. | Verdict sentence 5; claims section |
+| 7 (minor) | accepted in part | One sentence now states that the 400-sentence comparison and the conference version are one experiment, with the thesis as its first full account. The published Remodeling review is outside this review's files. Its claim that the soft-silicone design was first described in a February 2005 thesis is wrong: it appeared in July 2004 (ref. [40]). Its "93.9% is the best today" omits the thesis's unrepeated 94.8%. These are flagged to the caller. | M05 section; hand-off |
+| 8 (minor) | accepted | The IEICE 2006 text header gives Vol. J89-D No. 8 pp. 1802-1810 (August 2006). | refs.json, .md, .bib |
+| 9 (minor) | accepted | The EURASIP 2007 article restates the Interspeech 2005 experiment (93.9% against 88.9%); it is merged with that study. Refs. [39] and [40] are now decided. The population is 52 candidates; there are 6 prior body-conducted recognizers. | Audit rows; Appendix |
+
+Counts: 9 findings; 8 accepted, 1 accepted in part, 0 rejected.
