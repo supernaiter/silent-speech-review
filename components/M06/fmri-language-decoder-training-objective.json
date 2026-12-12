@@ -956,6 +956,7 @@
  ],
  "used_by": [
   "brain2word-decoding-brain-activity-for-language-generation",
+  "open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm",
   "optimizing-fmri-data-acquisition-for-decoding-natural-speech-with-limited-participants"
  ],
  "inclusion_rule_brain2word-decoding-brain-activity-for-language-generation": "fMRI decoders of linguistic content (read or heard words, sentences or passages) whose output is an identified stimulus, a semantic vector or text, first public before 2021-03: prior before 2020-03, [concurrent] 2020-03 to 2021-03 (target first public 2020-09). Boundary: encoding-only and neuroscience analyses without a stimulus decoder, non-linguistic stimuli (movies, images, imagined letter shapes), other signals (EEG, MEG, intracranial), simulations without fMRI data, vocal-tract MRI and reviews are excluded; versions of one study count once; every decoder the target cites is screened by the same rule.",
@@ -1948,5 +1949,155 @@
    "loc": "Sec. 2.5",
    "quote": "During inference we use a character-level language model"
   }
- ]
+ ],
+ "inclusion_rule_open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm": "Same rule as the topic table, applied at the target's first public date (prior before 2023-11-13), with the fMRI decoders the target cites added. Design compared: a training-only contrastive term that pulls the brain representation towards a text or language-model representation of the same stimulus, versus none. Cross-signal precedent checked in EEG and MEG brain-to-text decoders first public before 2023-11-13 (DeWave, BELT, Defossez et al.).",
+ "prior_time_tally_open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm": {
+  "window": "prior = first public before 2023-11-13; [concurrent] 2023-11-13 to 2024-11-13 (target first public 2024-05-13, arXiv v1); [later] after 2024-11-13",
+  "population_prior": [
+   {
+    "pid": "doi-10.1101-2021.05.23.445249",
+    "first_public": "2021-05",
+    "design": "classification"
+   },
+   {
+    "pid": "biorxiv-2022.05.24.492109",
+    "first_public": "2022-05",
+    "design": "classification"
+   },
+   {
+    "pid": "arxiv-2306.10854",
+    "first_public": "2023-06",
+    "design": "classification"
+   },
+   {
+    "pid": "arxiv-2009.04765",
+    "first_public": "2020-09",
+    "design": "regression to word embeddings with a classification head"
+   },
+   {
+    "pid": "doi-10.1038-s41593-023-01304-9",
+    "first_public": "2022-09",
+    "design": "encoding-model likelihood over language-model candidates"
+   },
+   {
+    "pid": "doi-10.1038-s41467-018-03068-4",
+    "first_public": "2018-03",
+    "design": "regression to sentence embeddings",
+    "note": "cited by the target, outside the collection"
+   },
+   {
+    "pid": "doi-10.1609-aaai.v33i01.33017047",
+    "first_public": "2019-07",
+    "design": "regression to sentence embeddings",
+    "note": "cited by the target, outside the collection"
+   },
+   {
+    "pid": "arxiv-2307.05355",
+    "first_public": "2023-07",
+    "design": "language-model generation loss",
+    "note": "UniCoRN; cited by the target, outside the collection"
+   },
+   {
+    "pid": "pmc-11393141-7tfmri",
+    "first_public": "2023 (month unresolved)",
+    "design": "classification",
+    "timing": "date unresolved"
+   }
+  ],
+  "population_prior_unique": 8,
+  "date_unresolved": 1,
+  "design_counts": [
+   {
+    "design": "no brain-to-text contrastive term",
+    "n": 9,
+    "of": 9
+   },
+   {
+    "design": "brain-to-text contrastive term",
+    "n": 0,
+    "of": 9
+   }
+  ],
+  "tier": "confirmed (unique studies, labels assigned per study)",
+  "concurrent": [
+   "arxiv-2311.09889",
+   "arxiv-2312.10987",
+   "arxiv-2403.11771",
+   "arxiv-2403.17516",
+   "arxiv-2405.14055",
+   "applsci-14177720-crossperc"
+  ],
+  "cross_signal_prior": [
+   {
+    "pid": "arxiv-2309.14030",
+    "first_public": "2023-09",
+    "design": "EEG-to-text decoder with a text-EEG contrastive alignment term to a pretrained language model; cited by the target"
+   },
+   {
+    "pid": "arxiv-2309.12056",
+    "first_public": "2023-09",
+    "design": "EEG-to-text decoder with a contrastive EEG-language alignment step"
+   },
+   {
+    "pid": "arxiv-2208.12266-natmi",
+    "first_public": "2022-08",
+    "design": "MEG and EEG contrastive alignment to speech-model features (perceived speech, segment retrieval)"
+   }
+  ],
+  "same_group_excluded": [
+   {
+    "pid": "arxiv-2210.06756",
+    "first_public": "2022-10",
+    "design": "fMRI aligned with visual and linguistic features by mutual-information terms; visual stimuli"
+   }
+  ]
+ },
+ "usual_approach_open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm": {
+  "design": "no brain-to-text contrastive term in fMRI decoders",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "arxiv-2009.04765",
+   "doi-10.1038-s41593-023-01304-9",
+   "arxiv-2307.05355",
+   "doi-10.1101-2021.05.23.445249"
+  ],
+  "note": "0 of 9 prior fMRI decoders (8 dated, 1 with unresolved month) use a contrastive brain-to-text term; in EEG, DeWave (cited by the target) and BELT used text-EEG contrastive alignment two months before the target's window opens."
+ },
+ "read_fulltext_open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm": [
+  {
+   "pid": "arxiv-2309.14030",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "it realizes translation on raw waves without marker by introducing text-EEG contrastive alignment training"
+  },
+  {
+   "pid": "arxiv-2309.12056",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Semantical EEG representation is achieved by a contrastive learning step that provides natural language supervision."
+  },
+  {
+   "pid": "arxiv-2405.07840",
+   "role": "target",
+   "loc": "Table 3",
+   "quote": "BP-GPT-wo-contras 0.2027 0.2041 0.2043 0.1943 0.1958 0.1946 0.829 0.8278 0.8281"
+  },
+  {
+   "pid": "arxiv-2210.06756",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we exploit both intra- and inter-modality mutual information maximization regularization terms",
+   "note": "same group; visual stimuli, excluded by the stimulus rule"
+  }
+ ],
+ "state_of_the_art_open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm": {
+  "pid": "arxiv-2405.07840",
+  "year": 2024,
+  "timing": "target",
+  "metric": "gain from the contrastive term, special-token stop rule, METEOR, subjects UTS01-03 (Table 3); no other fMRI decoder of the LeBel story reports this ablation",
+  "value": 0.0139,
+  "unit": "METEOR"
+ }
 }
