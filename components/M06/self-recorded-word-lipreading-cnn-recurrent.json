@@ -7101,6 +7101,7 @@
   "analysis-of-lip-reading-of-assamese-digits-using-deep-learning",
   "deep-learning-based-audio-visual-speech-recognition-for-bosnian-digits",
   "indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re",
+  "lip-reading-using-deep-learning-in-turkish-language",
   "noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl"
  ],
  "added_from_descriptions": [
@@ -7371,6 +7372,120 @@
   "pids": [
    "doi-10.3390-app9081599",
    "doi-10.3390-s22207738"
+  ]
+ },
+ "inclusion_rule_lip-reading-using-deep-learning-in-turkish-language": "The include decisions and per-study labels of this topic table (deep-network classifiers of closed word, phrase or digit sets from camera video recorded by the authors; convolutional front-end followed by a recurrent back-end / other design), re-dated against the target (first public 2024-07, online with DOI registered 2024-07-17; issue 2024-09): prior before 2024-01, [concurrent] 2024-01 to 2025-01, [later] after. The target and its second copy in the collection are excluded from the count. The two earlier Turkish studies labelled from a description stay included; the earlier Arabic smartphone word classifier the target cites (Elrefaei et al. 2019, ref. 28) is included but unclassified, since no network is described and no source text is in the collection. Every work the target cites is decided below.",
+ "dated_population_lip-reading-using-deep-learning-in-turkish-language": {
+  "prior": [
+   "doi-10.3390-app9081599",
+   "doi-10.21203-rs.3.rs-173380-v1",
+   "doi-10.21203-rs.3.rs-177220-v1",
+   "doi-10.3390-s22082938",
+   "doi-10.3390-s22207738",
+   "doi-10.3390-acoustics5010020",
+   "w4386214025-ifmo",
+   "doi-10.1016-j.jestch.2022.101206",
+   "doi-10.46238-jobda.1100903"
+  ],
+  "prior_n": 9,
+  "prior_unclassified": {
+   "doi-10.1016-j.procs.2019.12.122": "Elrefaei et al. 2019, ten Arabic words recorded by 22 people on smartphones; network not described in the target; no source text in the collection"
+  },
+  "concurrent": [
+   "acisc-6479124-inlip",
+   "doi-10.3390-app15020563 (Erbey and Barisci 2025, self-recorded Turkish digits, 3D-CNN ensemble, 94.53%; no source text in the collection)"
+  ],
+  "later": [
+   "stj-13-1-18-assamese-lip",
+   "doi-10.1007-s11760-026-05252-2 (Sabaz et al. 2026, Turkish lip reading; no accuracy in its public record)"
+  ],
+  "target": [
+   "ijai-2024-turkish",
+   "w4400733400-turkish24"
+  ]
+ },
+ "usual_approach_lip-reading-using-deep-learning-in-turkish-language": {
+  "design": "convolutional front-end followed by a recurrent back-end (LSTM or GRU)",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "doi-10.3390-app9081599",
+   "doi-10.3390-s22082938",
+   "doi-10.3390-s22207738",
+   "w4386214025-ifmo",
+   "doi-10.1016-j.jestch.2022.101206"
+  ],
+  "note": "5 of 9 earlier studies (Jeon and Kim 2022 counted twice: two distinct articles and designs); other 4: VGG16 on 224 x 224 frame images 2 (doi-10.21203-rs.3.rs-177220-v1, doi-10.3390-acoustics5010020), convolutional network with no temporal layer described 1 (doi-10.46238-jobda.1100903, labelled from the target's Sec. 2), LSTM with a feed-forward network 1 (doi-10.21203-rs.3.rs-173380-v1). None of the 9 is labelled as tiling all frames of a word into one image."
+ },
+ "target_label_lip-reading-using-deep-learning-in-turkish-language": {
+  "label": "other: 2D convolutional network on the 48 lip frames of a word tiled into one 7 x 7 grid image, resized to 224 x 224 grayscale; no temporal layer",
+  "basis": "Sec. 3.2; Sec. 5; Fig. 7",
+  "baselines": "pretrained VGG on the adjectives subset only (10%) and Inception-v3 on the verbs subset only (64.06%), same tiled input (Table 3)"
+ },
+ "state_of_the_art_lip-reading-using-deep-learning-in-turkish-language": {
+  "pid": "doi-10.1016-j.jestch.2022.101206",
+  "year": 2022,
+  "metric": "closest matched task: Turkish isolated-word classification from video recorded by the authors, 111 words, ResNet-18 with Bi-LSTM (its abstract); 24 speakers according to Berkol et al. 2023 (Sec. 1); division not described",
+  "value": 84.5,
+  "unit": "% accuracy",
+  "timing": "prior",
+  "confirmed_in_text": "own abstract and a read paper"
+ },
+ "read_lip-reading-using-deep-learning-in-turkish-language": [
+  {
+   "pid": "doi-10.1016-j.jestch.2022.101206",
+   "role": "prior",
+   "loc": "Abstract (publisher record)",
+   "quote": "ResNet-18 and Bi-LSTM pair gives the best results in both word and sentence datasets with accuracy values 84.5% and 88.55%, respectively"
+  },
+  {
+   "pid": "ijai-2024-turkish",
+   "role": "target",
+   "loc": "Sec. 2; Sec. 3.2; Sec. 5; Sec. 6; Table 3",
+   "quote": "lip regions were extracted from all frames of a word video and recorded sequentially in a single photograph"
+  },
+  {
+   "pid": "data8010015-turkish-lr",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "ResNet-18 and Bi-LSTM algorithms gave the best results in both datasets with 84.5% and 88.55% accuracy scores, respectively"
+  },
+  {
+   "pid": "doi-10.3390-app9081599",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the accuracy of the proposed model is 88.2% in the test dataset and 84.9% for the contrastive model"
+  }
+ ],
+ "decisions_cited_by_target_lip-reading-using-deep-learning-in-turkish-language": {
+  "doi-10.1016-j.jestch.2022.101206 (Atila and Sabaz 2022, ref. 6)": "include: Turkish words recorded by the authors; labelled from the description in the target and in Berkol et al. 2023",
+  "doi-10.46238-jobda.1100903 (Pourmousa and Özen 2022, ref. 29)": "include: same group, 20 Turkish numbers, 70 speakers; labelled from the target's description",
+  "doi-10.1016-j.procs.2019.12.122 (Elrefaei et al. 2019, ref. 28)": "include, unclassified: ten Arabic words, 22 smartphone recorders; network not described; no source text in the collection",
+  "Chen et al. 2020 (ref. 4, NSTDB)": "unclassified: whether the Chinese word data were recorded by the authors is not stated in the target; no source text in the collection",
+  "Li et al. 2016 (ref. 1)": "unclassified: no record or source text in the collection; data source not described in the target",
+  "Nambeesan et al. 2021 (ref. 30)": "exclude: MIRACL-VC1 (public benchmark); tiles all lip frames of a word into one image (target Sec. 2)",
+  "Garg et al. 2016 (ref. 7)": "exclude: MIRACL-VC1 (public benchmark)",
+  "Martinez et al. 2020; Ma et al. 2021 (refs. 8, 32)": "exclude: LRW and LRW-1000 (public benchmarks)",
+  "Sarhan et al. 2021 (ref. 31)": "exclude: GRID (public benchmark)",
+  "Ozcan and Basturk 2019 (ref. 9, w2944749979-turkishcnn)": "exclude: AVLetters letters (public benchmark)",
+  "arxiv-1802.05521 (Faisal and Manzoor 2018, ref. 52)": "exclude: Urdu sentence-level transcription",
+  "Noda et al. 2014; Yargic and Dogan 2013 (refs. 5, 10)": "exclude: first public before 2016",
+  "refs. 3, 11-27": "exclude: LRS and dataset papers or public corpora",
+  "refs. 2, 33-51": "exclude: surveys, word-frequency lists and general convolutional-network works without a lip-reading classifier"
+ },
+ "recall_check_lip-reading-using-deep-learning-in-turkish-language": {
+  "method": "title keyword scan for Turkish over the whole collection",
+  "hits": "Turkish lip-reading entries: the target (two copies), Berkol et al. 2023 (YouTube clips, dataset without a classifier: exclude), Pervan Akman et al. 2024 (YouTube clips, [concurrent]: exclude), Ozcan and Basturk 2019 (AVLetters: exclude); the other title hits are not lip reading",
+  "added": 0
+ },
+ "known_item_recall_lip-reading-using-deep-learning-in-turkish-language": {
+  "seeds": "Lu and Li 2019, the closest earlier self-recorded classifier with source text",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "pids": [
+   "doi-10.3390-app9081599"
   ]
  }
 }
