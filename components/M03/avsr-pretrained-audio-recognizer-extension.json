@@ -6561,6 +6561,7 @@
   "adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models",
   "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr",
   "labeling-audio-visual-speech-corpora-and-training-an-ann-hmm-audio-visual-speech-recognition-system",
+  "noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl",
   "self-supervised-adaptive-av-fusion-module-for-pre-trained-asr-models"
  ],
  "inclusion_rule_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": "The same 314-study AVSR population of this table (target outside it: scene video, no 'audio-visual speech recognition' wording), dated against the target's first public month 2023-03: prior before 2022-09 (114), [concurrent] 2022-09 to 2023-09 (32), [later] after 2023-09 (135), date unresolved 4, undated 29; month from the arXiv id or the issue month of the journal or conference, else the year. Design labels are those of this table (every main-text passage naming a pretrained audio-only model, Whisper, wav2vec 2.0, HuBERT, BEST-RQ, OWSM or a pretrained or off-the-shelf ASR model), plus Miao and Metze 2016, whose visual adaptive training starts from a well-trained audio-only DNN. Boundary: every context-aware (scene-video) AV-ASR system the target cites is decided; those outside the collection are labelled from the target's description; versions count once. Synonym boundary: scene-video work worded as multimodal or context-aware speech recognition can fall outside the keyword set; such priors found are decided separately.",
@@ -10991,5 +10992,110 @@
   "unit": "% WER",
   "timing": "prior",
   "confirmed_in_text": true
+ },
+ "inclusion_rule_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": "The same 349-study AVSR population and include decisions as this topic table (314 included), re-dated against the target (first public 2022-10-12): prior before 2022-04, [concurrent] 2022-04 to 2023-04, [later] after; month from the arXiv id, else the year. The authors' own earlier paper (Sensors, 2022-04-12), which the target cites and which the population filter does not reach, is added as a same-group prior. Each study is labelled by how its audio stream is obtained: trained with the visual stream (from scratch or from an audio-only pretrained model trained further); an audio-only recogniser kept frozen whose output is combined with a trained visual stream; or a closed-source commercial cloud recogniser whose word output is embedded and fused with a trained visual network. Boundary: a commercial recogniser used only as an audio-only baseline, for data filtering or transcription, or named only in related work, is not a fusion design.",
+ "dated_population_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": {
+  "prior": 110,
+  "prior_same_group_added": [
+   "doi-10.3390-s22082938"
+  ],
+  "concurrent": 13,
+  "date_unresolved_2022": [
+   "doi-10.1055-s-0042-1744170",
+   "doi-10.3390-s22155501",
+   "ib22-lleer",
+   "isca-gabeur22-avatar",
+   "isca-ivanko22-davis",
+   "isca-rose22-activespeaker"
+  ],
+  "date_unresolved_2023": 13,
+  "later": 142,
+  "undated": 29,
+  "target": [
+   "doi-10.3390-s22207738",
+   "pmc-9609693-mavsr"
+  ]
+ },
+ "design_counts_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": {
+  "population_prior": 111,
+  "audio_trained_with_video_no_audio_only_pretrained_model": 108,
+  "audio_only_pretrained_model_trained_further": {
+   "n": 1,
+   "pids": [
+    "arxiv-2203.07996"
+   ]
+  },
+  "frozen_audio_recogniser_output_rescored_with_visual_posteriors": {
+   "n": 1,
+   "pids": [
+    "isca-sari18-avicar"
+   ]
+  },
+  "commercial_cloud_recogniser_transcript_fused_with_trained_visual_network": {
+   "n": 1,
+   "pids": [
+    "doi-10.3390-s22082938"
+   ]
+  },
+  "same_group_added": {
+   "doi-10.3390-s22082938": "commercial cloud recogniser five-word output list (Microsoft API, Word2Vec) concatenated with a trained 3D-CNN and BiGRU visual network, CTC; 20 keywords"
+  },
+  "note": "Labels for the 110 prior studies taken from this topic table (reuse designs read; others carry no audio-only pretrained model in the main text). A keyword scan of all 314 included texts for commercial or cloud recognisers (Google Speech, IBM Watson, Azure, speech API, cloud-based speech, off-the-shelf ASR) gives 12 matches; the prior ones use the recogniser as an audio-only baseline (arxiv-1611.05358), for label filtering (arxiv-1809.02108), as a server-side voicemail transcriber without video (isca-ljolje11-visvoicemail), or name it in passing (isca-xie12-avfusion); none fuses its output with video."
+ },
+ "fulltext_step_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": {
+  "pattern": "google (cloud )?speech|speech-to-text api|azure|ibm watson|watson speech|cloud-based speech|speech api|commercial (asr|speech recogniser)|off-the-shelf (asr|speech recogni)",
+  "scope": "main text of the 314 included studies",
+  "matches": 12,
+  "prior_matches": {
+   "arxiv-1611.05358": "audio-only baseline",
+   "arxiv-1809.02108": "label filtering",
+   "isca-ljolje11-visvoicemail": "server-side transcription, no video stream",
+   "isca-xie12-avfusion": "mentioned in passing"
+  },
+  "fusion_of_commercial_recogniser_output_with_video_prior": 0
+ },
+ "usual_approach_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": {
+  "design": "audio stream trained together with the visual stream; no audio-only pretrained recogniser",
+  "n": 108,
+  "tier": "confirmed",
+  "population_unique": 111,
+  "pids": [
+   "arxiv-1611.05358",
+   "arxiv-1809.02108"
+  ],
+  "note": "108 of 111 prior AVSR studies (110 from the topic table plus the authors' April 2022 paper, doi-10.3390-s22082938); 1 trains an audio-only pretrained model further (arxiv-2203.07996); 1 keeps an audio recognizer frozen and rescores its lattices with visual posteriors (isca-sari18-avicar); 1 fuses a commercial cloud recognizer's returned word list with a trained visual network (doi-10.3390-s22082938)."
+ },
+ "state_of_the_art_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": {
+  "note": "no other system is scored on the target 54-keyword recordings, which are not released; no shared measure"
+ },
+ "read_fulltext_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": [
+  {
+   "pid": "doi-10.3390-s22082938",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Vectors extracted from API and vision were classified after concatenation."
+  },
+  {
+   "pid": "isca-sari18-avicar",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we use the visual unit posteriors from neural networks trained on visual features to rescore audio-only recognition lat- tices"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "Google Speech API clean 17.6% 22.6% 78.4"
+  }
+ ],
+ "known_item_recall_noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl": {
+  "seeds": "AVSR works the target cites that are in the collection: the authors' April 2022 paper",
+  "seeds_in_wiki": 1,
+  "found": 0,
+  "recall": 0.0,
+  "missed": [
+   "doi-10.3390-s22082938"
+  ],
+  "note": "added by citation"
  }
 }
