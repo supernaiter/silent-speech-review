@@ -1,0 +1,12 @@
+{
+ "short": "No matched earlier result on heard ECoG sentences (28.6% phoneme error); a later decoder reaches 12.0% on the same data. Self-supervised speech target is new; generator pretraining had priors.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Reconstruction of heard TIMIT sentences from about 20 min of ECoG per participant, nine participants, random 70/20/10 trial split, phoneme error rate from a recognizer trained on TIMIT",
+  "paper": "PER 28.6% (best participant 26.1%), ESTOI 0.371 [@li2023neural2speech]",
+  "prior_best": null,
+  "today": "PER 12.0% on the same recordings with a [later] dual-pathway decoder; this paper's acoustic design scores 28.1% under that scorer [@li2025dualpath]",
+  "basis": "Earlier heard-speech reconstructions from intracranial recordings were scored on words, digits (75% listener recognition) or spectrogram correlation, not on sentence phoneme error; the 12.0% vs 28.1% comparison uses one scorer on the same recordings."
+ },
+ "position": "At publication the 28.6% phoneme error rate (PER) on heard TIMIT sentences from about 20 minutes of ECoG in each of nine participants [@li2023neural2speech] had no matched comparison, as earlier heard-speech reconstructions were scored on words or digits (at best 75% of digits recognized) [@akbari2019] [@pasley2012]; today a dual-pathway decoder reaches 12.0% on the same recordings, where this paper's design scores 28.1% under the same scorer [@li2025dualpath]. The new component is the decoder route (M06): neural activity regressed onto continuous wav2vec 2.0 features and voiced by HiFi-GAN, which none of 20 earlier intracranial speech-audio decoders did (Appendix), so it is ahead by design. The training scheme (M03), a generator pretrained on 960 h of LibriSpeech with only an LSTM adaptor trained per participant, is standard: intracranial decoders had already been trained into the latent of a GAN built from public speech [@berezutskaya2022towards] and onto targets of a speech encoder pretrained without neural data [@wang2023distributed]. The framing that earlier decoders were \"trained on neural recording data from scratch\" (Sec. 1) fails for both, and 3 more of the 20 voiced their output with vocoders trained on other speech (Appendix). The strongest overreach is \"large-scale pre-training is vital\" (Sec. 3.2.2): neither baseline has a pretrained vocoder, so generator and target are never separated, and a vocoder-voiced spectrogram baseline [@kohler2021synthesizing] is missing."
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction",
+ "pid": "arxiv-2310.04644",
+ "first_public": "2023-10",
+ "window": "prior before 2023-04-07; [concurrent] 2023-04-07 to 2024-04-07; [later] after 2024-04-07 (arXiv v1 posted 2023-10-07)",
+ "scope_note": "Reconstruction of heard sentences from about 20 min of ECoG per participant; one population of intracranial speech-audio decoders for both changed slots.",
+ "changed": {
+  "M03": "speech autoencoder (frozen wav2vec 2.0 encoder, HiFi-GAN generator) trained on 960 h of LibriSpeech, then frozen; only a per-participant LSTM adaptor trained on neural data",
+  "M06": "neural activity regressed onto continuous wav2vec 2.0 features at 49 Hz, voiced by the pretrained generator"
+ },
+ "incidental": {},
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-synthesis-intermediate-representation",
+   "reuse": "components/M06/intracranial-synthesis-intermediate-representation.json",
+   "inclusion_rule": "intracranial speech-audio decoders first public before 2023-04-07, labelled by the intermediate between neural features and sound",
+   "metric": "PER / ESTOI on matched recordings"
+  },
+  {
+   "slot": "M03",
+   "topic": "audio-only-decoder-pretraining",
+   "reuse": "components/M03/audio-only-decoder-pretraining.json",
+   "inclusion_rule": "same population, labelled by how the speech-generating part is trained",
+   "metric": "PER / ESTOI on matched recordings"
+  }
+ ],
+ "other_slots": {
+  "M01": "about 20 min of heard TIMIT sentences per participant, nine participants",
+  "M02": "stimulus audio",
+  "M04": "passive listening",
+  "M05": "high-density ECoG, high-gamma, speech-responsive electrodes",
+  "M07": "none",
+  "M08": "waveform from HiFi-GAN",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "stimulus audio; TIMIT phoneme transcripts",
+  "M12": "random 70/20/10 trial split, ESTOI, mel MSE, PER by own recognizer",
+  "M13": "offline"
+ }
+}

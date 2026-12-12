@@ -1,0 +1,669 @@
+{
+ "target": {
+  "pid": "arxiv-2310.04644",
+  "pids": [
+   "arxiv-2310.04644"
+  ],
+  "title": "Neural2Speech: A Transfer Learning Framework for Neural-Driven Speech Reconstruction",
+  "authors": [
+   "Li, Jiawei",
+   "Guo, Chunxu",
+   "Fu, Li",
+   "Fan, Lu",
+   "Chang, Edward F.",
+   "Li, Yuanning"
+  ],
+  "venue": "ICASSP 2024 (arXiv:2310.04644)",
+  "first_public": "2023-10",
+  "version": "arXiv v2 (2024-01-31)",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-2 from the text; Figs. 1-3 not needed for values",
+   "code": "https://github.com/CCTN-BCI/Neural2Speech"
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Two phases: speech autoencoder pretrained on speech corpora, then a lightweight adaptor trained on neural recordings",
+   "quote": "First, a speech autoencoder is pre-trained on readily available speech corpora to decode speech waveforms from the encoded speech representations.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Encoder frozen (wav2vec 2.0 pretrained on 960 h LibriSpeech); HiFi-GAN generator trained; then autoencoder frozen and LSTM trained",
+   "quote": "",
+   "loc": "Sec. 2.1",
+   "quote_sha1": "36b03db1f08afcac6bfc3dc9e2c1b1b8d53fbedc"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Autoencoder trained on 960 h of LibriSpeech",
+   "value": "960",
+   "unit": "hours",
+   "quote": "We used the public 960 hours of LibriSpeech corpus",
+   "loc": "Sec. 3.1.1"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Autoencoder training took 12 days on 6 GPUs for 400 epochs",
+   "value": "12",
+   "unit": "days",
+   "quote": "",
+   "loc": "Sec. 3.1.2",
+   "quote_sha1": "d60bdb1bd6e5d202d418a7c0dbc0514e6c03bc2e"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "LSTM adaptor maps neural activity onto wav2vec 2.0 speech embeddings",
+   "quote": "we used an LSTM module to align the recorded neural activity to the speech embedding features extracted from the Wav2Vec2.0 speech encoder",
+   "loc": "Sec. 2.1"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Neural activity downsampled to the 49 Hz wav2vec 2.0 frame rate; 768-dimensional features",
+   "value": "49",
+   "unit": "Hz",
+   "quote": "neural activity to the same as the speech embedding sequence from Wav2Vec2.0 (49Hz) for feature alignment",
+   "loc": "Sec. 3.1.1"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Non-sequential adaptors (MLPs) were notably worse; no numbers given",
+   "quote": "",
+   "loc": "Sec. 2.3",
+   "quote_sha1": "55c137e075bcc4f4d7b78cd2876035ef466d6758"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M01",
+   "text": "Nine participants listened to 599 TIMIT sentences, a 20-minute subset",
+   "value": "599",
+   "unit": "sentences",
+   "condition": "nine participants, ECoG over auditory cortex",
+   "quote": "passively listened to 599 sentences of natural speech, a 20-minute subset from the TIMIT corpus",
+   "loc": "Sec. 3.1.1"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Random 70/20/10 split of the 599 trials per participant",
+   "quote": "The train, validation, and test sets took up 70%, 20%, and 10% of the total trials (599 sentences) respectively.",
+   "loc": "Sec. 3.1.2"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Mean mel-spectral MSE 0.067 and ESTOI 0.371 across nine participants",
+   "value": "0.371",
+   "unit": "ESTOI",
+   "condition": "test trials, nine participants",
+   "quote": "with mean MSE = 0.067, and mean ESTOI = 0.371",
+   "loc": "Sec. 3.2.2; Table 2"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Best participant ESTOI 0.395",
+   "value": "0.395",
+   "unit": "ESTOI",
+   "quote": "",
+   "loc": "Sec. 3.2.2",
+   "quote_sha1": "6faef68f318a69fba1a90e5ce59deccb5c783b1c"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Average PER 0.286 (best participant 0.261); raw speech PER 0.189 with the same recognizer",
+   "value": "0.286",
+   "unit": "PER",
+   "condition": "180 test trials, wav2vec 2.0 phoneme recognizer fine-tuned on TIMIT",
+   "quote": "The average PER of the neural-driven reconstructed speech was 0.286",
+   "loc": "Sec. 3.2.2; Fig. 3"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Recognizer PER on the original speech 0.189",
+   "value": "0.189",
+   "unit": "PER",
+   "quote": "the raw speech PER = 0.189",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "PER computed on 180 test trials, 20 per participant",
+   "value": "20",
+   "unit": "trials per participant",
+   "quote": "evaluated on 180 test trials (20 trials for each participant)",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "No baseline reached PER below 0.5",
+   "value": "0.5",
+   "unit": "PER",
+   "quote": "",
+   "loc": "Sec. 3.2.2",
+   "quote_sha1": "fc938ca935a67beddf1b5d6425ad2f5e0e30ab3f"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 2: MLP regression MSE 29.186, ESTOI 0.067",
+   "value": "29.186",
+   "unit": "mel-spectral MSE",
+   "quote": "MLP regression [21] 29.186",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 2: LSTM-CNN regression MSE 0.104, ESTOI 0.063",
+   "value": "0.063",
+   "unit": "ESTOI",
+   "quote": "LSTM-CNN regression 0.104",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 2: without the Laplacian loss MSE 0.017 and ESTOI 0.327 (full model 0.067 and 0.371)",
+   "value": "0.017",
+   "unit": "mel-spectral MSE",
+   "quote": "0.017±0.005 0.327±0.011",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 2: without the mel loss MSE 0.150, ESTOI 0.308",
+   "value": "0.308",
+   "unit": "ESTOI",
+   "quote": "",
+   "loc": "Table 2",
+   "quote_sha1": "6a7c54c1d48fc0da8405f9b050a416dcae46fd11"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Both baselines trained from scratch on the 20-min ECoG data",
+   "quote": "from scratch using only the 20-min ECoG data, a framework similar to [22]",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Conclusion drawn from the baselines: large-scale pre-training is vital",
+   "quote": "through large-scale pre-training is vital to neural-driven speech reconstruction",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Framing: previous works trained on neural data from scratch",
+   "quote": "Unlike previous neural-driven speech reconstruction works which trained the model on neural recording data from scratch",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M01",
+   "text": "Conclusion: far less data than approaches needing hours or days",
+   "quote": "",
+   "loc": "Sec. 4",
+   "quote_sha1": "112ebad5b34a26e3e076a21512c682d0f055f674"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Phoneme recognizer fine-tuned from wav2vec 2.0 on TIMIT",
+   "quote": "we trained an automatic phoneme recognizer that transcribes speech waveform into phoneme sequences, using the TIMIT set",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Loss weight chosen by an ablation test; selection data not named",
+   "quote": "was selected using an ablation test",
+   "loc": "Sec. 3.1.2"
+  },
+  {
+   "id": "t26",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Autoencoder resynthesis of TIMIT test speech: MSE 0.20, MOS 3.54, ESTOI 0.825",
+   "value": "0.825",
+   "unit": "ESTOI",
+   "condition": "TIMIT test set, 1680 sentences, no neural input",
+   "quote": "with mean MSE = 0.20, MOS = 3.54 and ESTOI = 0.825",
+   "loc": "Sec. 3.2.1; Table 1"
+  },
+  {
+   "id": "t27",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Mel loss contributes most to acoustic fidelity (authors)",
+   "quote": "contributed most to the acoustic fidelity of the reconstructed speech",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t28",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Speech-responsive electrodes chosen by a t-test of post- vs pre-onset response; trials used not stated",
+   "quote": "in order to select speech-responsive electrodes",
+   "loc": "Sec. 3.1.1"
+  },
+  {
+   "id": "t29",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M01",
+   "text": "Framing of prior data needs: Metzger et al. used 17 days of recordings",
+   "value": "17",
+   "unit": "days",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "6ea7d38a0aef1cbd3981367770e80623f13b350f"
+  },
+  {
+   "id": "t30",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M12",
+   "text": "Code and reconstructed waveforms released",
+   "quote": "",
+   "loc": "Sec. 1, footnote 1",
+   "quote_sha1": "6df6576b6bce6f003a66ce36e8d955b6baf3ebc1"
+  },
+  {
+   "id": "t31",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "How the two baselines produce waveforms (vocoder or inversion) is not stated; neither uses a pretrained vocoder by description",
+   "quote": "Neither of the two baselines achieved a reasonable MSE or ESTOI value.",
+   "loc": "Sec. 3.2.2"
+  },
+  {
+   "id": "t32",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Whether the 599 stimulus sentences overlap the recognizer TIMIT training set, or repeat across the random split, is not stated; no seeds or repeated runs",
+   "quote": "",
+   "loc": "Sec. 3.1.3",
+   "quote_sha1": "6ea547b9593d7bf673894d58cbbdef35ffde9461"
+  },
+  {
+   "id": "t33",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Per-participant adaptor: 2 LSTM layers, hidden 300, output 768; 500 epochs, 12 hours",
+   "value": "768",
+   "unit": "output dimension",
+   "quote": "The neural feature adaptor consisted of 2 unidirectional LSTM layers.",
+   "loc": "Sec. 3.1.2"
+  },
+  {
+   "id": "p1",
+   "paper": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Berezutskaya et al. 2022: GAN trained on a public speech corpus, intracranial decoder trained to predict its latent vectors",
+   "quote": "Then, using an intracranial brain dataset we trained a decoder network to predict latent vectors, which were given as input to the GAN generator.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p2",
+   "paper": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "GAN training data: about 5.5 h of Dutch speech plus about 3 h of sounds",
+   "value": "5.5",
+   "unit": "hours",
+   "quote": "retrained it on an audio dataset that combined a spoken Dutch corpus IFA [18] (ca. 5.5 hours)",
+   "loc": "Sec. III.B"
+  },
+  {
+   "id": "p3",
+   "paper": "pmc-10589651-ffwd",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Wang et al. (bioRxiv 2021-12): speech encoder pretrained without neural data before ECoG decoder training; ECoG decoder matches its speech parameters",
+   "quote": "The speech encoder ( Fig. 6 B ) is pretrained using an independent unsupervised approach before the ECoG decoder training.",
+   "loc": "Methods, Speech encoder"
+  },
+  {
+   "id": "p4",
+   "paper": "doi-10.1088-1741-2552-ab0c59",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Angrick et al. 2019: WaveNet vocoder trained on a larger separate corpus",
+   "quote": "The Wavenet vocoder uses a much larger training corpus to map the logMel spectrograms directly onto an acoustic speech signal.",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "p5",
+   "paper": "doi-10.1088-1741-2552-ab0c59",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Angrick et al. 2019: ECoG mapped to log-mel spectrogram",
+   "quote": "deep neural networks can be used to map ECoG from speech production areas onto an intermediate representation of speech (logMel spectrogram)",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2111.01457",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Kohler et al. 2021: sEEG to mel spectrogram, pretrained WaveGlow vocoder",
+   "quote": "The second uses the pre-trained WaveGlow vocoder",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "id": "p7",
+   "paper": "doi-10.1088-1741-2552-ace8be",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Berezutskaya et al. 2023 (bioRxiv 2022-08): spectrograms voiced by a separate pretrained vocoder",
+   "quote": "a separate pretrained vocoder called WaveGan was used",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "p8",
+   "paper": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Anumanchipalli et al. 2019: articulatory intermediate then acoustics",
+   "quote": "Recurrent neural networks first decoded directly recorded cortical activity into articulatory movement representations, and then transformed those representations into speech acoustics.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p9",
+   "paper": "pmc-2784218-wirelesssynth",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Guenther et al. 2009: continuous formant parameters for a synthesizer",
+   "quote": "we decode continuous auditory parameters for a real-time speech synthesizer",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p10",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Defossez et al. 2022: M/EEG mapped onto wav2vec 2.0 representations with a contrastive loss, for segment identification, no audio output",
+   "quote": "trained with a contrastive objective to predict the representations of the audio waveform learnt by wav2vec 2.0",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p11",
+   "paper": "arxiv-2212.11377",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "ReVISE 2022-12: video voiced through discrete units of a self-supervised speech model",
+   "quote": "connected by discrete units derived from a self-supervised speech model",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p12",
+   "paper": "doi-10.1609-aaai.v35i16.17693",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "TaLNet 2021: decoder of a TTS model trained on a speech corpus transferred into tongue-and-lip-to-speech",
+   "quote": "then the parameters of its de- coder are transferred to the TaLNet decoder",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p13",
+   "paper": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Akbari et al. 2019: heard digits, 75% listener recognition from DNN-to-vocoder reconstruction",
+   "value": "75",
+   "unit": "% listener accuracy",
+   "condition": "closed set of digits, five ECoG patients",
+   "quote": "resulted in 75% intelligibility scores on a closed-set, digit recognition task",
+   "loc": "Discussion"
+  },
+  {
+   "id": "c1",
+   "paper": "doi-10.1038-s41586-023-06443-4",
+   "role": "concurrent",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Metzger et al. 2023-08: RNN predicts discrete HuBERT units for synthesis",
+   "quote": "we trained the RNN to predict the probabilities of 100 discrete speech units at each time step",
+   "loc": "Methods"
+  },
+  {
+   "id": "c2",
+   "paper": "arxiv-2312.13600",
+   "role": "concurrent",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "BrainTalker 2023-12: ECoG encoder trained to match wav2vec 2.0 representations",
+   "quote": "to latent embeddings that match Wav2Vec 2.0 representations",
+   "loc": "Abstract"
+  },
+  {
+   "id": "s1",
+   "paper": "doi-10.7554-elife.109400",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Later dual-pathway decoder on the same recordings: PER 12.0%, WER 18.9%",
+   "value": "12.0",
+   "unit": "% PER",
+   "condition": "same nine participants and 20-min recordings, later scorer",
+   "quote": "our model achieved superior performance with a WER of 18.9% ± 3.3% and PER of 12.0% ± 2.5%",
+   "loc": "Results"
+  },
+  {
+   "id": "s2",
+   "paper": "doi-10.7554-elife.109400",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Acoustic pathway alone (wav2vec 2.0 + HiFi-GAN with neural adaptor) under the later scorer: PER 28.1%, WER 74.6%",
+   "value": "28.1",
+   "unit": "% PER",
+   "quote": "PER drops by 58% (12.0±2.5% vs 28.1±2.2%",
+   "loc": "Results"
+  },
+  {
+   "id": "s3",
+   "paper": "doi-10.7554-elife.109400",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Baseline 2 is the acoustic pathway",
+   "quote": "Baseline 2 represents the output of our acoustic pathway implementation",
+   "loc": "Results"
+  },
+  {
+   "id": "s4",
+   "paper": "doi-10.7554-elife.109400",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Acoustic pathway WER 74.6%",
+   "value": "74.6",
+   "unit": "% WER",
+   "quote": "",
+   "loc": "Results",
+   "quote_sha1": "23cecd2e07b989d98a1ca7854a6e003b28010b01"
+  },
+  {
+   "id": "s5",
+   "paper": "doi-10.1101-2024.12.16.628596",
+   "role": "later",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Later report of the same decoder: PER 28.6%, listeners recognized 71.6% of words",
+   "value": "71.6",
+   "unit": "% words recognized",
+   "quote": "with phoneme error rate (PER) at 28.6%, and human listeners were able to recognize 71.6% of the words",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p14",
+   "paper": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Berezutskaya et al. 2022: heard speech from a full-length film, scored by Pearson correlation, VAD match and pitch match",
+   "quote": "while they watched a full-length Dutch feature film",
+   "loc": "Sec. III.A"
+  },
+  {
+   "id": "t34",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Wav2vec 2.0 target motivated by the same group's finding that its embeddings correlate with brain responses (ref. [13])",
+   "quote": "Previous work has shown that the speech embeddings in Wav2Vec 2.0 were strongly correlated to the speech responses in the human brain [13].",
+   "loc": "Sec. 2.1"
+  },
+  {
+   "id": "t35",
+   "paper": "arxiv-2310.04644",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Adaptor output dimension 768",
+   "quote": "The dimensions of the hidden space and the output were 300 and 768 respectively.",
+   "loc": "Sec. 3.1.2"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Is any earlier intracranial decoder trained to hit the latent of a speech generator pretrained on audio alone?",
+   "answer": "Yes: Berezutskaya et al. (EMBC 2022) trained a GAN on public speech and decoded its latent vectors from intracranial data; Wang et al. (bioRxiv 2021-12) pretrained a speech encoder without neural data.",
+   "entry_ids": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "q": "How do the two baselines produce waveforms?",
+   "answer": "Not stated in Sec. 3.2.2 or Table 2.",
+   "entry_ids": [
+    "t31"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
