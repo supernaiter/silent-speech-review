@@ -1,0 +1,80 @@
+# A hybrid ANN/HMM audio-visual speech recognition system
+
+Martin Heckmann, Frédéric Berthommier, Kristian Kroschel. AVSP 2001, Aalborg. [isca-archive.org/avsp_2001/heckmann01_avsp](https://www.isca-archive.org/avsp_2001/heckmann01_avsp.html)
+
+## Verdict
+
+No earlier result shares the headline's condition: with babble noise at -6 dB the entropy-driven fusion reaches 21.4% word error rate (WER) against 22.1% video-only and 97.9% audio-only on one male speaker's number strings [[1]](#ref-1), the group's earlier paper on these recordings gave only white-noise curves and 35.1% video-only WER [[2]](#ref-2), and no other group has used the corpus since (Appendix). The recognizer (M06) is standard: it is the group's 2000 hybrid [[2]](#ref-2). The changed component, an automatic fusion weight from posterior entropy (M03), takes the usual route, automatic weights in 11 of the 17 earlier recognizers that state a rule (Appendix), but is behind the best comparable work, which computed entropy or confidence weights locally during recognition [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), while here one entropy average over the whole test set fixes one weight (Sec. 5). The claim that the method suits "new, previously unseen noise conditions" (Sec. 7) is untested: both reported noises are among the five used to fit the mapping (Sec. 4.3).
+
+## Against the field, component by component
+
+### M03 Calibration: setting the audio-video weight from posterior entropy
+
+**Usual approach:** Of the 17 earlier audio-visual recognizers that state a weight rule (20 classified, Appendix), 11 set weights automatically, from posterior entropy [[3]](#ref-3), [[4]](#ref-4), local confidence fitted on held-out data [[5]](#ref-5) or discriminative training; 4 set them manually per noise condition, among them the group's 2000 system, which assumed the SNR known [[2]](#ref-2). The paper maps the test-set average of the audio posterior entropy to one weight through a sigmoid fitted over five noises at 12 SNR values (Secs. 4.3, 5).
+
+**State of the art:** In 2022 a [later] fusion network fed with per-stream hybrid posteriors and time-varying reliability measures outperforms oracle dynamic stream weighting on LRS2 and LRS3, 51% relative WER reduction over hybrid audio-only [[6]](#ref-6); with no later result on this corpus (Appendix), the gap is one of design.
+
+Under babble noise the automatic weight trails the hand-set one by at most 1.0 point (21.4% against 20.9% at -6 dB, 7.9% against 6.9% at 6 dB, about 14% relative<!--calc-->; Table 2); the authors concede it is "slightly worse than the results obtained form the video channel alone" at high WER (Sec. 6). Verdict: behind, against the best comparable work: at least 3 earlier recognizers update the weight from local reliability during recognition, Duchnowski et al. "dynamically during recognition" [[3]](#ref-3), Meier et al. from network activations [[4]](#ref-4), and, best of them, Potamianos and Neti, who fit confidence-dependent exponents on held-out data and gain an additional 20% in phone classification from local over global exponents on a 260-subject corpus [[5]](#ref-5). One weight per test set leaves noise that changes within a session untracked [[5]](#ref-5).
+
+### M06 Processing: hybrid MLP posteriors fused by geometric weighting
+
+**Usual approach:** Of 27 classified earlier audio-visual recognizers, 18 score frames generatively and 9 with neural networks (Appendix), among them the group's hybrid on these recordings [[2]](#ref-2). The paper recasts its weighted posterior product as geometric weighting, one parameter from video only to audio only (Sec. 4.2).
+
+**State of the art:** The 2022 [later] fusion network over hybrid posteriors [[6]](#ref-6); no result on this corpus.
+
+At 3 dB babble the hand-set fusion gives 11.3% against 54.1% audio-only and 22.1% video-only (Table 2), half the error of the better stream<!--calc-->, so the synergy claim (Sec. 6) holds. No gain over 2000 can be credited to the rule: the noise differs and the video stream itself fell from 35.1% [[2]](#ref-2) to 22.1% (Sec. 3.2). Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | One male speaker reading NUMBERS95 number strings aloud | Recorded voiced speech | – | standard |
+| M02 Training-only supervision | Forced-alignment phoneme labels, copied to video | Frame or phoneme labels | – | standard |
+| M03 Training and adaptation | One weight per test set from averaged posterior entropy | Automatic or trained weights, of 17 stating a rule (11) | – | behind |
+| M04 Use-time action | Voiced speech, audio and video | Voiced speech | – | standard |
+| M05 Sensors | 8 kHz audio plus noise; six chroma-key lip parameters, 25 frames/s | Microphone plus mouth-region video | – | standard |
+| M06 Processing and decoding | Hybrid MLP/HMM per stream; posteriors fused by geometric weighting | Generative HMM or Gaussian-mixture scoring, of 27 (18) | – | standard |
+| M07 Lexicon and LM | 30-number dictionary, continuous number strings | Closed vocabulary | – | standard |
+| M08 Output | Word sequence | Word sequence | – | standard |
+| M09 Confirmation | None (offline) | None | – | not applicable |
+| M10 Correction | None (offline) | None | – | not applicable |
+| M11 Reference construction | AVNB95: one speaker, 1712 sentences split in two halves | Small one-speaker or few-speaker corpora | – | standard |
+| M12 Evaluation | WER per SNR for babble and car noise, hand-set and automatic weights | WER over SNR with added noise | – | standard |
+| M13 Device and cost | Blue lip ink for chroma keying; cost not given | Not reported in this era | – | not reported |
+
+## Where the claims outrun the evidence
+
+- "Previously unseen noise conditions" (Sec. 7): the mapping was fitted on babble, factory1, factory2, white and car noise (Sec. 4.3), and results are shown only for babble and car (Figs. 2-3). The [concurrent] companion paper fits the same sigmoid on all 60 noise and SNR conditions, with optimal weights found "by adapting the fusion parameter manually" [[7]](#ref-7).
+- "A small deterioration in comparison to the optimal scores" (Sec. 6): neither paper names the data on which the optimal weights and the mapping were obtained, so both audio-visual curves are upper bounds.
+- The authors note that the result may change with "a transition to a multispeaker application" (Sec. 6).
+
+## What the field needs next
+
+- M03: fit the mapping on four noises and test on the fifth, with optimal weights chosen on the training half.
+- M03: frame-level entropy weights against the test-set average on the same recordings.
+- M11: a second speaker.
+
+## Questions for the authors
+
+- On which half of the corpus were the optimal fusion parameters and the sigmoid obtained?
+- How many words does the test half hold, and how much does WER move between trainings?
+- Which changes took video-only WER from 35.1% (2000) to 25.9% (Table 1)?
+- Why is clean audio WER 0.6% in Sec. 3.2 but 0.8% in Table 2?
+
+## Appendix: literature search
+
+- M03, avsr-stream-weight-setting. Inclusion rule: audio-visual recognizers (audio plus mouth video in, words or speech units out; perception, synthesis, enhancement, tracking-only and corpus-only studies and single-modality recognizers excluded; versions merged by title; every recognizer the target cites added; target excluded), dated against 2001-09: prior before 2001-03, [concurrent] 2001-03 to 2002-03; each labelled for how stream weights are set. Counts: keyword population 1011 unique studies of all years (pattern match), 7345 with the processing slot filled (slot-filled); every candidate given an include or exclude decision, those first public after 2002-03 excluded as [later]. Prior population 28: 21 in the collection and 7 cited by the target and absent from it. Of the 20 classified (confirmed, per-study labels): automatic or trained 11, manually per condition 4, none or fixed 2, not stated 3; 11 of the 17 that state a rule; unclassified 8 (the 7 cited works, whose rule the target does not describe, and 1 with no source text). Earlier recognizers that update weights from local reliability during recognition, read: [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5); same-group prior read: [[2]](#ref-2); [concurrent] included 8, among them [[7]](#ref-7). Later work read for the state of the art: [[6]](#ref-6). Known-item recall 1.0 (2 of 2 cited recognizers in the collection).
+- M06, avsr-frame-classifier-hybrid. Inclusion rule: the same population, labelled for the frame or state scorer. Counts: keyword population 1011 unique studies (pattern match), 7345 slot-filled. Of the 27 classified priors (1 unclassified): generative HMM or Gaussian mixture 18, neural network 9 (6 in the collection, 3 cited by the target: Stork et al. 1992, Bregler et al. 1993, Meier et al. 1996, labelled from the target's Sec. 1). Read: [[2]](#ref-2), [[3]](#ref-3). Known-item recall 1.0.
+- Corpus check for the standing: keyword matches for the corpus name (AVNB) over all main texts: only the group's 2000 paper, the target and the group's 2002 paper on a different speaker.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [a-hybrid-ann-hmm-audio-visual-speech-recognition-system.bib](a-hybrid-ann-hmm-audio-visual-speech-recognition-system.bib).
+
+1. <a id="ref-1"></a>Heckmann, M., Berthommier, F., Kroschel, K. “A hybrid ANN/HMM audio-visual speech recognition system.” *International Conference on Auditory-Visual Speech Processing (AVSP 2001)*, 2001, 189–194. <https://www.isca-archive.org/avsp_2001/heckmann01_avsp.html> Target. [wiki: isca-heckmann01-annhmm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heckmann01-annhmm/article.md) [wiki: isca-heckmann01_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heckmann01_avsp/article.md)
+2. <a id="ref-2"></a>Heckmann, M., Berthommier, F., Savariaux, C., Kroschel, K. “Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system.” *6th International Conference on Spoken Language Processing (ICSLP 2000)*, 2000. doi:[10.21437/ICSLP.2000-739](https://doi.org/10.21437/ICSLP.2000-739). Prior; same group, system and corpus, hand-set weight. [wiki: isca-heckmann00_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heckmann00_icslp/article.md)
+3. <a id="ref-3"></a>Duchnowski, P., Meier, U., Waibel, A. “See me, hear me: integrating automatic speech recognition and lip-reading.” *3rd International Conference on Spoken Language Processing (ICSLP 94)*, 1994. doi:[10.21437/ICSLP.1994-139](https://doi.org/10.21437/ICSLP.1994-139). Prior; entropy weights computed during recognition. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading) [wiki: isca-duchnowski94_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-duchnowski94_icslp/article.md)
+4. <a id="ref-4"></a>Meier, U., Stiefelhagen, R., Yang, J. “Preprocessing of visual speech under real world conditions.” *ESCA Workshop on Audio-Visual Speech Processing (AVSP 1997)*, 1997. <https://www.isca-archive.org/avsp_1997/meier97_avsp.html> Prior; entropy weights from network activations. [wiki: isca-meier97_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-meier97_avsp/article.md)
+5. <a id="ref-5"></a>Potamianos, G., Neti, C. “Stream confidence estimation for audio-visual speech recognition.” *6th International Conference on Spoken Language Processing (ICSLP 2000)*, 2000. doi:[10.21437/ICSLP.2000-643](https://doi.org/10.21437/ICSLP.2000-643). Prior; local confidence-dependent stream exponents estimated on held-out data; cited by the target. [wiki: isca-potamianos00c_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-potamianos00c_icslp/article.md)
+6. <a id="ref-6"></a>Yu, W., Zeiler, S., Kolossa, D. “Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition.” *Sensors*, 2022, 22, 5501. doi:[10.3390/s22155501](https://doi.org/10.3390/s22155501). Later; decision fusion net over hybrid posteriors with reliability inputs. [later] [wiki: pmc-9370936-reliability-avsr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9370936-reliability-avsr/article.md) [wiki: doi-10.3390-s22155501](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s22155501/article.md)
+7. <a id="ref-7"></a>Heckmann, M., Wild, T., Berthommier, F., Kroschel, K. “Comparing audio- and a-posteriori-probability-based stream confidence measures for audio-visual speech recognition.” *7th European Conference on Speech Communication and Technology (Eurospeech 2001)*, 2001. doi:[10.21437/Eurospeech.2001-293](https://doi.org/10.21437/Eurospeech.2001-293). Concurrent; same group, system and corpus. [concurrent] [wiki: isca-heckmann01_eurospeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heckmann01_eurospeech/article.md)
