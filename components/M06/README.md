@@ -8415,7 +8415,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`rtmri-to-speech-input-representation.csv`](rtmri-to-speech-input-representation.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI (real-time, dynamic, cine or tagged), classified by the input representation fed to the synthesis stage (image frames or image sequences; tracked contour or landmark coordinates; tagged-MRI motion fields) and by the synthesis path (learned network to spectral features then vocoder; learned network to waveform; physical acoustic simulation). Boundary: MRI recognition and classification, inversion, segmentation, analysis, acquisition, articulatory synthesizers not driven by a recorded MRI sequence, X-ray and non-MRI decoders are excluded; the MRI decoders the target cites are added; versions count once; prior = first public before 2023-01 (target first public 2023-07); [concurrent] 2023-01 to 2024-01; [later] after 2024-01.
-- Used in: [Deep Speech Synthesis from MRI-Based Articulatory Representations](../../reviews/deep-speech-synthesis-from-mri-based-articulatory-representations/)
+- Used in: [Deep Speech Synthesis from MRI-Based Articulatory Representations](../../reviews/deep-speech-synthesis-from-mri-based-articulatory-representations/), [Speaker Dependent Articulatory-to-Acoustic Mapping Using Real-Time MRI of the Vocal Tract](../../reviews/speaker-dependent-articulatory-to-acoustic-mapping-using-real-time-mri-of-the-vocal-tract/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
