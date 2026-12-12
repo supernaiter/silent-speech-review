@@ -1,0 +1,12 @@
+{
+ "short": "Lowest reported Persian Arman-AV lip-reading error (70.19% WER vs 72.83% in the group's earlier paper); the gains are measured against a degraded baseline, 0.8 points over no fine-tuning.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Arman-AV Persian sentence-level lip reading, visual only, test portion, WER",
+  "paper": "70.19% WER, 44.08% CER (decoding mode not stated)",
+  "prior_best": "72.83% WER beam search, 76.71% greedy, the group's dataset paper [@peymanfard2023armanav], [concurrent]; no earlier report on this corpus",
+  "today": "70.19% [@peymanfard2023visemes]; no later lip-reading result on Arman-AV",
+  "basis": "Same corpus, test portion and metric in both papers; the margin is 2.64 points against beam search and 6.52 against greedy decoding, and the target does not state which it used."
+ },
+ "position": "On Persian sentence-level lip reading on the Arman-AV test portion, the paper's 70.19% WER [@peymanfard2023visemes] improves on the only earlier report, the group's own [concurrent] dataset paper at 72.83% with beam search and 76.71% greedy [@peymanfard2023armanav], by 2.64 to 6.52 points depending on a decoding mode Table I does not state, and no later Arman-AV lip-reading result exists (Appendix)<!--calc-->. The one changed component, fine-tuning a self-supervised audio-visual encoder on viseme sequences instead of characters (M02), is ahead by design: none of 320 earlier lip-reading and audio-visual recognisers does this (Appendix), although viseme targets themselves are old [@sterpu2018dnns; @fenghour2020lip; @peymanfard2022external]. The reported gains are measured against a character-fine-tuned encoder that is worse than none: with the same audio-visual model on the same corpus, the untuned encoder gave 44.98% greedy WER [@peymanfard2023armanav], character fine-tuning 46.63% and viseme fine-tuning 44.18% (Table III), a gain of 0.80 points over leaving the encoder alone<!--calc-->. The abstract's \"9.1% relative to the best previous method\" is the distance from a degraded baseline, and the language-transfer explanation is untested."
+}
