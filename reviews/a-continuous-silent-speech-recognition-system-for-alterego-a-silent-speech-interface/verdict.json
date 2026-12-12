@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: 14.8% error on unseen sentences from a 20-word vocabulary of silent EMG. CTC beats the thesis's own word classifier; the 10.7% uses a language model built on the test sentences.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Transcription of unseen 3-6-word sentences from a 20-word vocabulary, surface EMG during articulation described as without visible movement, user count not stated, tests from the training session; error = average normalized edit distance",
+  "paper": "14.8% without and 10.7% with an n-gram model counted on the dataset's own sentences (Sec. 4.2.3, Table 5.1); Sec. 4.3 gives 16.4% and 11.4%",
+  "prior_best": "no matched earlier result; nearest: 8.9% WER on mouthed phrases over a 2200-word vocabulary [@meltzner2018]; same device line: 92.01% accuracy on isolated digits [@kapur2018]",
+  "today": "no matched later result; mouthed open-vocabulary silent EMG: 12.2% WER on the Gaddy benchmark [@benster2024]",
+  "basis": "Vocabulary (20 words vs 2200 or open), speaking mode (described as internal vs mouthed), number of users and test protocol all differ, and the 10.7% uses a language model counted on the test sentences."
+ },
+ "position": "The headline has no shared measure with earlier or later work: 14.8% error without and 10.7% with a language model on unseen 3-6-word sentences from a 20-word vocabulary, tested in the training session [@wadkins2019], against 8.9% word error on mouthed phrases over a 2200-word vocabulary before it [@meltzner2018] and 12.2% on open-vocabulary mouthed EMG today [@benster2024]. The one changed component, CTC sentence decoding, is standard: CTC decoded silent lip video in 2016 [@assael2016] and throat EMG with a microphone in 2017 [@elmahdy2017], and 11 of 15 classified earlier silent-sensor sentence recognizers used hidden Markov models (Appendix). Its real gain is internal: CTC beats the thesis's own word-plus-activation classifier on all four datasets. The 10.7% and the language-model gain are not held-out results, because the n-gram counts include the 50 test sentences and test sets are evaluated during training. Articulation without visible movement, the defining condition, is asserted rather than measured, and the number of users goes unstated (the 20-word set refers to \"the user\", Sec. 3.2.3), so user and session generalization stays open, as the author concedes (Sec. 5.3)."
+}
