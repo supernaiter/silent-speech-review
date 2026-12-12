@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.1038-s41598-022-07842-9",
+ "versions": [
+  "doi-10.1038-s41598-022-07842-9",
+  "pmc-8913675-sfcw-radar"
+ ],
+ "first_public": "2022-03",
+ "window": "prior before 2021-09; [concurrent] 2021-09 to 2022-09; [later] after 2022-09",
+ "setting": "Recognizers of speech items from radar or other radio-frequency sensing of the face, neck or articulators; 6 prior unique studies.",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Ten prompted repetitions per word per session, three sessions",
+  "M02": "Prompt labels; audio recorded alongside",
+  "M03": "Per-speaker BiLSTM, random search over 20 hyperparameter sets",
+  "M04": "Words spoken aloud",
+  "M06": "Magnitude and phase-delta spectra into one BiLSTM layer",
+  "M07": "Closed 50-word set; word endpoints set by hand from the audio, test items included",
+  "M08": "Isolated word label (50 classes)",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Prompted word",
+  "M12": "Random 70/10/20 split over all sessions, and leave-one-session-out after antenna re-attachment; feature set picked per speaker on test accuracy",
+  "M13": "Custom SFCW board with FPGA, taped antennas; code and data public"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "contactless-radar-word-recognition-sensor",
+   "reuse": "components/M05/contactless-radar-word-recognition-sensor.json",
+   "inclusion_rule": "recognizers of speech items from radar or other RF sensing of the face, neck or articulators; design compared: placement of the RF element and what is measured, at what frame rate; boundary: no recognizer, reviews, datasets excluded",
+   "pattern": "transmission spectr|through the vocal tract|antennas near facial skin, cheek or chin",
+   "design_field": "modalities; placement labelled per study",
+   "metric": "closed-set word accuracy with vocabulary, speakers and split"
+  }
+ ]
+}
