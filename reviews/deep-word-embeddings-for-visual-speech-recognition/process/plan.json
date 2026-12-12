@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-1710.11201",
+ "changed": [
+  "M03",
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRW BBC broadcast speech (Chung and Zisserman 2016).",
+  "M02": "Word-label cross-entropy over the training words, as in LRW work.",
+  "M04": "Pre-cut 1.16 s LRW clips with the target word inside continuous speech.",
+  "M05": "Grayscale mouth crops, preprocessing from ResNet-LSTM (Stafylakis and Tzimiropoulos 2017).",
+  "M08": "Closed-set word decision; PLDA likelihoods for unseen words.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "LRW labels and boundaries.",
+  "M12": "Top-1/top-5 error and EER; one run per configuration.",
+  "M13": "Not addressed."
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "lrw-word-boundary-input",
+   "reuse": "components/M07/lrw-word-boundary-input.json",
+   "inclusion_rule": "English LRW 500-word decoders (plus every work the target cites), re-dated to this target, classified by how word boundaries enter the recognizer at test.",
+   "metric": "LRW top-1 error with and without boundary input"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-temporal-backend",
+   "reuse": "components/M06/word-lipreading-temporal-backend.json",
+   "inclusion_rule": "The same LRW population, classified by how the back end turns frame features into one word decision.",
+   "metric": "LRW top-1 error without boundary input"
+  },
+  {
+   "slot": "M03",
+   "topic": "few-shot-user-vocabulary-enrollment",
+   "reuse": "components/M03/few-shot-user-vocabulary-enrollment.json",
+   "inclusion_rule": "Non-acoustic decoders that recognize training-unseen words from a few enrolled examples; topic table plus an extended term search over camera-modality texts up to 2018.",
+   "metric": "top-1 identification error / EER on held-out words against examples per word"
+  }
+ ]
+}
