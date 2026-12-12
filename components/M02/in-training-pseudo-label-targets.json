@@ -198,6 +198,7 @@
   }
  ],
  "used_by": [
+  "av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition",
   "pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition"
  ],
  "tally": {
@@ -227,5 +228,663 @@
   "unread": 0,
   "confirmed_unique": 2,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": "Published rule, dated against 2023-09 (arXiv v1 of the target): VSR/AVSR studies that train on text pseudo-labels for unlabelled video, labelled by how and when the labels are made: during training by the model itself or a teacher that tracks it; one offline round by an audio or separately fine-tuned recogniser; offline self-training of a lip reader on an unseen speaker. Boundary: cluster or feature-regression targets (self-supervised, not text), dataset annotation by forced alignment, language-identity labels, machine-translation targets and citations without the design are excluded; versions merged by title.",
+ "dated_counts_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": {
+  "cutoffs": "target v1 2023-09-29; prior before 2023-03-29, [concurrent] 2023-03-29 to 2024-03-29, [later] after; month from the arXiv id (March 2023 items dated by their v1 day: 8 moved to prior, 2303.17480 and 2303.17200 concurrent), else the year of any version (unresolved when the year overlaps the window)",
+  "population": "VSR/AVSR studies (index text or title names lip reading, VSR, AVSR or audio-visual speech recognition), 1,048 unique without the target, plus u-HuBERT cited by the target (prior); 537 prior by keyword population after day-level dating plus u-HuBERT = 538",
+  "population_prior": 538,
+  "population_concurrent": 62,
+  "population_later": 293,
+  "population_undated": 156,
+  "keyword_hits_prior": {
+   "pseudo_label": 10,
+   "self_training": 6,
+   "auto_transcripts": 15,
+   "in_training_teacher": 1,
+   "union_unique_studies": 22
+  },
+  "keyword_hits_concurrent": {
+   "pseudo_label": 6,
+   "self_training": 4,
+   "auto_transcripts": 9,
+   "in_training_teacher": 0,
+   "union_unique_studies": 15
+  },
+  "keyword_hits_undated": {
+   "pseudo_label": 2,
+   "auto_transcripts": 16,
+   "in_training_teacher": 1,
+   "union_unique_studies": 17
+  },
+  "design_labels_prior": {
+   "in_training_text_pseudo_labels": 0,
+   "offline_round_audio_or_fine_tuned_labeller": 7,
+   "offline_lip_reader_speaker_adaptation": 1,
+   "excluded": 14,
+   "closest_excluded_designs": "momentum or EMA teachers regenerating feature targets (RAVEn, AV2vec, AV-data2vec); adaptive audio-visual master on labelled data (Ren et al. 2021)"
+  },
+  "design_labels_concurrent": {
+   "in_training_text_pseudo_labels": 0,
+   "offline_automatic_labels": 4,
+   "excluded": 11
+  },
+  "design_labels_undated": {
+   "in_training_text_pseudo_labels": 0,
+   "excluded": 17
+  },
+  "main_text_only": true
+ },
+ "candidates_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-1911.12747",
+   "key": "afouras2020asr",
+   "timing": "prior",
+   "decision": "include",
+   "design": "offline transcripts from an external ASR model, plus distillation",
+   "loc": "Fig. 1"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "key": "ma2022vsrml",
+   "timing": "prior",
+   "decision": "include",
+   "design": "offline automatically generated transcriptions as extra training data",
+   "loc": "Abstract"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "key": "shi2022avhubert",
+   "timing": "prior",
+   "decision": "include",
+   "design": "one offline round, HuBERT fine-tuned on the same labelled hours",
+   "loc": "Sec. 4.4; App. B.4"
+  },
+  {
+   "pid": "arxiv-2211.11275",
+   "key": "vatlm",
+   "timing": "prior",
+   "decision": "include",
+   "design": "one offline round (AV-HuBERT self-training recipe)",
+   "loc": "Table 3"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "key": "haliassos2023raven",
+   "timing": "prior",
+   "decision": "include",
+   "design": "one offline round by its fine-tuned audio encoder",
+   "loc": "Sec. 3"
+  },
+  {
+   "pid": "arxiv-2209.09735",
+   "key": "relaxed-attention",
+   "timing": "prior",
+   "decision": "include",
+   "design": "fine-tunes on AV-HuBERT offline pseudo-labels of 1,326 h",
+   "loc": "Sec. 4"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "key": "kim2022speaker",
+   "timing": "prior",
+   "decision": "include",
+   "design": "offline self-training of a lip reader on an unseen speaker (adaptation)",
+   "loc": "Sec. 4"
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "key": "zhang2023av2vec",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "momentum teacher for feature regression, no text labels",
+   "loc": "Abstract"
+  },
+  {
+   "pid": "arxiv-2205.14295",
+   "key": "lip-roi",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "cluster pseudo-labels of AV-HuBERT pre-training",
+   "loc": "Sec. 2"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "key": "lira",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "mention of ASR captions; own design self-supervised",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "isca-afouras20-vislang",
+   "key": "vislang",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "language-identity pseudo-labels",
+   "loc": "Sec. 3"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "key": "lipch-net",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "semi-automatic annotation of a labelled corpus",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "isca-aboutabit07-cued",
+   "key": "cued07",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "forced-alignment phonetic labels",
+   "loc": "Sec. 2"
+  },
+  {
+   "pid": "isca-botelho21-apnea",
+   "key": "apnea",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "facial landmark labelling, not speech recognition training",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "isca-hueber08_segvocoder",
+   "key": "hueber08",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "forced-alignment phonetic labels (two versions merged)",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "pid": "isca-musti10_interspeech",
+   "key": "musti10",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "segmentation remark",
+   "loc": "Sec. 5"
+  },
+  {
+   "pid": "isca-siciliano03_avsp",
+   "key": "synface",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "forced-alignment labels",
+   "loc": "Sec. 2"
+  },
+  {
+   "pid": "isca-takacs09_interspeech",
+   "key": "takacs09",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "citation only",
+   "loc": "References"
+  },
+  {
+   "pid": "pmc-3810281-talkerxmod",
+   "key": "talkerxmod",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "perception study, automatic phonemic transcription of responses (two versions merged)",
+   "loc": "Methods"
+  },
+  {
+   "pid": "rs-19574628-saenko",
+   "key": "saenko",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "forced-alignment articulatory labels",
+   "loc": "Sec. 4"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "key": "hsu2022uhubert",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "cited by the target; one model for three inputs, no text pseudo-labels",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "key": "ren2021master",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "cited by the target; adaptive audio-visual master teacher on labelled data, no pseudo-labels for unlabelled video (closest excluded design)",
+   "loc": "Abstract"
+  },
+  {
+   "pid": "arxiv-2302.06419",
+   "key": "av-data2vec",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "EMA teacher regenerating feature targets in pre-training, no text labels",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "key": "auto-avsr",
+   "timing": "prior",
+   "decision": "include",
+   "design": "offline automatic labels from external ASR",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "key": "synthvsr",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "offline ASR pseudo-labelled audio-visual data",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "key": "whisper-labels",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "offline Whisper automatic labels",
+   "loc": "Title"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "key": "visual-units",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "reuses offline automatic labels",
+   "loc": "Sec. 3"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "key": "arabic-vosk",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "offline Vosk transcription of a new corpus",
+   "loc": "Sec. 3"
+  },
+  {
+   "pid": "acl-2023-848-univpm",
+   "key": "univpm",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "table mention of AV-HuBERT self-training",
+   "loc": "Table 4"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "key": "lip2vec",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "pseudo-labelled test set, not training labels",
+   "loc": "Sec. 4"
+  },
+  {
+   "pid": "arxiv-2311.14063",
+   "key": "wildvsr",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "table mention",
+   "loc": "Table 2"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "vsp-llm",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "cluster pseudo-label mention",
+   "loc": "Sec. 2"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "muavic",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "machine-translation pseudo-labels",
+   "loc": "Table 1"
+  },
+  {
+   "pid": "arxiv-2303.17480",
+   "key": "cluster-av",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "cluster pseudo-labels",
+   "loc": "Sec. 3"
+  },
+  {
+   "pid": "arxiv-2402.13004",
+   "key": "hybrid-vs-ctc",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "mention",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "key": "dropout-bias",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "mention",
+   "loc": "Sec. 1"
+  },
+  {
+   "pid": "arxiv-2307.04552",
+   "key": "c2307",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "citation only",
+   "loc": "References"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "key": "c2308",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "citation only",
+   "loc": "References"
+  },
+  {
+   "pid": "arxiv-2312.13873",
+   "key": "c2312",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "citation only",
+   "loc": "References"
+  },
+  {
+   "pid": "arxiv-2401.03424",
+   "key": "c2401",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "citation only",
+   "loc": "References"
+  },
+  {
+   "pid": "aaai-29882-lips-occlusion-avsr",
+   "key": "aaai-29882-lips-occlusion-avsr",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "cluster pseudo-label mention",
+   "loc": "text"
+  },
+  {
+   "pid": "cvf-zhang24-es3",
+   "key": "cvf-zhang24-es3",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "Siamese teacher for representation learning, no text labels",
+   "loc": "text"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0300926",
+   "key": "doi-10.1371-journal.pone.0300926",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "key": "doi-10.21203-rs.3.rs-3852300-v1",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-dhbre",
+   "key": "doi-10.31234-osf.io-dhbre",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "doi-10.3390-math11122665",
+   "key": "doi-10.3390-math11122665",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "review",
+   "loc": "text"
+  },
+  {
+   "pid": "doi-10.3390-s23042071",
+   "key": "doi-10.3390-s23042071",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "automatic syllable labelling of audio for an acoustic model",
+   "loc": "text"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "hal-4183135-neurolip",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "ib24-liprtve-ext",
+   "key": "ib24-liprtve-ext",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "automatic transcription for corpus annotation, hand-corrected",
+   "loc": "text"
+  },
+  {
+   "pid": "ib24-simt-avsr",
+   "key": "ib24-simt-avsr",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "in24-disfluency-av",
+   "key": "in24-disfluency-av",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "in24-lipger",
+   "key": "in24-lipger",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "isca-daubias01_eurospeech",
+   "key": "isca-daubias01_eurospeech",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "key": "isca-daubias03_eurospeech",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "isca-eungi24-avfacial",
+   "key": "isca-eungi24-avfacial",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "isca-prajwal24-lipreaders",
+   "key": "isca-prajwal24-lipreaders",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  },
+  {
+   "pid": "w7217959857-hspub",
+   "key": "w7217959857-hspub",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "citation or mention only",
+   "loc": "text"
+  }
+ ],
+ "usual_approach_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": {
+  "design": "one offline labelling round by an audio or separately fine-tuned recogniser",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 538,
+  "pids": [
+   "arxiv-1911.12747",
+   "arxiv-2202.13084",
+   "arxiv-2201.02184",
+   "arxiv-2211.11275",
+   "arxiv-2212.06246",
+   "arxiv-2209.09735",
+   "arxiv-2303.14307"
+  ],
+  "note": "8 of 538 prior VSR/AVSR studies train on text pseudo-labels for unlabelled video: 7 label offline in one round with an audio or separately fine-tuned recogniser, 1 self-trains a lip reader offline on an unseen speaker; 0 regenerate labels during training"
+ },
+ "state_of_the_art_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR/ASR/AVSR WER, one Large model, 433 h labelled LRS3, LRS3+VoxCeleb2 unlabelled, in-training pseudo-labels (USR 22.3/1.2/1.1% in the same setting)",
+  "value": 21.5,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Table C.3",
+   "quote": "433 1,759 w/o pre-training 62.3 Self-training 51.7"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "and then use the model for pseudo-labelling the unlabelled data."
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "CTC loss on the ASR-generated transcripts"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "we employ a self-training method [32,55,58,62] that pseudo labels the unlabeled samples with the pre-trained lip reading model before adaptation."
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The parameters of the teacher model are a momentum update of the student."
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the teacher should adjust teaching contents adaptively with the evolution of the student"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "role": "prior",
+   "loc": "Table 2; App. A.4",
+   "quote": "The total number of characters is 166 million."
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "1.3 4.6 1.5 20.5 29.1 11.4"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "sota",
+   "loc": "Table 17; App. J",
+   "quote": "Semi-supervised ✗ Semi-supervised 37.8 4.0 3.9"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2 (right, Large)",
+   "quote": "USR 2.0 ✓ 21.5 1.3 1.0"
+  }
+ ],
+ "recall_sample_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2201.02184",
+   "snippet": "ing AV- HuBERT with self-training. Speciﬁcally, we generate pseudo labels for unlabeled data using a ﬁne- tuned HuBERT, and ﬁne-tune the pre-trained AV-",
+   "label": "one offline round, HuBERT fine-tuned on the same labelled hours"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "snippet": " One way to leverage unlabelled videos for VSR is to use an external ASR model for pseudo-labelling (Afouras et al., 2020; Ma et al., 2022). However, this requ",
+   "label": "one offline round by its fine-tuned audio encoder"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "snippet": " an ASR teacher into a stu- dent VSR model. CTC loss on the ASR-generated transcripts is combined with minimizing the KL-divergence between the s",
+   "label": "offline transcripts from an external ASR model, plus distillation"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "snippet": "y this, we employ a self-training method [32,55,58,62] that pseudo labels the unlabeled samples with the pre-trained lip reading model before adaptation. W",
+   "label": "offline self-training of a lip reader on an unseen speaker (adaptation)"
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "snippet": "sed teacher for semi-supervised learning. MPL [27] adopts a momentum teacher to generate pseudo-labels for semi-supervised ASR. For self-supervised learning, BYOL",
+   "label": "momentum teacher for feature regression, no text labels"
+  },
+  {
+   "pid": "arxiv-2211.11275",
+   "snippet": "oach is used to decode the untranscribed V oxceleb2 dataset to obtain pseudo labels and add them to the training set, our model achieves a WER ",
+   "label": "one offline round (AV-HuBERT self-training recipe)"
+  },
+  {
+   "pid": "arxiv-2209.09735",
+   "snippet": "raining data. We also use self-training (bottom segment) by creating pseudo-labels for the 1,326 h of unlabeled data and using these for ﬁne-t",
+   "label": "fine-tunes on AV-HuBERT offline pseudo-labels of 1,326 h"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "snippet": "g additional training data, even in other languages or with automatically generated transcriptions, results in further improvement. 1 Introduction Visual spee",
+   "label": "offline automatically generated transcriptions as extra training data"
+  },
+  {
+   "pid": "isca-afouras20-vislang",
+   "snippet": "the search space for each lan- guage considerably. The ﬁnal language pseudo-labels are ob- tained by exploiting the redundancy between these t",
+   "label": "language-identity pseudo-labels"
+  },
+  {
+   "pid": "arxiv-2205.14295",
+   "snippet": "odal contextualized features, which are used for predicting pseudo labels derived from cluster assignment. The clusters are generated from MFCC or hidden ",
+   "label": "cluster pseudo-labels of AV-HuBERT pre-training"
+  }
+ ],
+ "known_item_recall_av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition": {
+  "seeds": [
+   "arxiv-2201.02184",
+   "arxiv-2212.06246",
+   "arxiv-1911.12747",
+   "arxiv-2211.11275"
+  ],
+  "found": [
+   "arxiv-2201.02184",
+   "arxiv-2212.06246",
+   "arxiv-1911.12747",
+   "arxiv-2211.11275"
+  ],
+  "recall": 1.0
  }
 }
