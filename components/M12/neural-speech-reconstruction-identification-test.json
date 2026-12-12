@@ -2497,6 +2497,7 @@
  },
  "used_by": [
   "decoding-spectrotemporal-features-of-overt-and-covert-speech-from-the-human-cortex",
+  "decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no",
   "real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi",
   "reconstructing-speech-from-human-auditory-cortex",
   "relating-the-neural-representations-of-vocalized-mimed-and-imagined-speech",
@@ -3202,5 +3203,166 @@
   "doi-10.1109-embc.2016.7591004": "include: prior (Herff 2016 (EMBC, same group; design as described by Angrick 2020)), added from the population",
   "doi-10.1016-j.neucom.2018.10.080": "include: prior (Angrick 2019 Neurocomputing (same group)), added from the population",
   "doi-10.1088-1741-2552-abbfef": "include: prior (Wilson 2020), added from the population"
+ },
+ "inclusion_rule_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": "Decoders that reconstruct a spectral acoustic representation of heard speech (spectrogram, mel or vocoder features, or audio) from neural recordings of any kind (EEG, MEG, ECoG, sEEG, intracortical), any species, first public before 2018-10-20. Boundary: envelope-only trackers, auditory attention decoders that do not reconstruct a spectrogram, classifiers of heard words or sounds, reconstructions of non-speech sounds, decoders of produced, attempted or imagined speech, analyses without a decoder, and reviews are excluded; versions of one study count once. Candidates: keyword matches in the collection plus every decoder the target cites. Design of interest: whether the scored test stimuli were absent from training, and what the headline is selected on. Window: prior before 2018-10-20; [concurrent] 2018-10-20 to 2019-10-20; [later] after (target first public as bioRxiv 10.1101/614248 on 2019-04-20; Communications Biology 2019-12-11).",
+ "prior_time_population_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": [
+  {
+   "study": "Mesgarani et al. 2009",
+   "pids": [],
+   "doi": "10.1152/jn.91128.2008",
+   "in_collection": false,
+   "first_public": "2009-09",
+   "species": "ferret",
+   "signal": "single-unit spiking, primary auditory cortex",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "not established (TIMIT sentences; split not given in the abstract)"
+  },
+  {
+   "study": "Pasley et al. 2012",
+   "pids": [
+    "pmc-3269422-speechrecon",
+    "pmc-3269422-pasley",
+    "doi-10.1371-journal.pbio.1001251"
+   ],
+   "first_public": "2012-01",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "yes (out-of-sample word, leave-one-out)"
+  },
+  {
+   "study": "Mesgarani and Chang 2012",
+   "pids": [
+    "doi-10.1038-nature11020"
+   ],
+   "first_public": "2012-04",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "yes (filters from a separate corpus; test speakers and phrases unseen)"
+  },
+  {
+   "study": "Yang et al. 2015",
+   "pids": [
+    "isca-yang15c_interspeech"
+   ],
+   "first_public": "2015-09",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "feedforward DNN, linear baseline",
+   "test_stimuli_absent_from_training": "not stated"
+  },
+  {
+   "study": "Leonard et al. 2016",
+   "pids": [
+    "pmc-5187421-restoration"
+   ],
+   "first_public": "2016-12",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "yes (filters from a natural speech corpus, applied to the restoration words)"
+  },
+  {
+   "study": "Akbari et al. 2019",
+   "pids": [
+    "doi-10.1038-s41598-018-37359-z",
+    "pmc-6351601-audrecon",
+    "pmc-6351601-intelligible"
+   ],
+   "first_public": "2018-06",
+   "species": "human",
+   "signal": "intracranial field potentials (ECoG and depth)",
+   "decoder": "feedforward DNN to vocoder parameters, linear baseline",
+   "test_stimuli_absent_from_training": "yes (digits and speakers not in training)"
+  }
+ ],
+ "design_counts_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "population": 6,
+  "population_studies": [
+   "Mesgarani et al. 2009",
+   "Pasley et al. 2012",
+   "Mesgarani and Chang 2012",
+   "Yang et al. 2015",
+   "Leonard et al. 2016",
+   "Akbari et al. 2019"
+  ],
+  "signal_ecog_or_intracranial_field_potentials": 5,
+  "signal_intracortical_spiking": 1,
+  "species_human": 5,
+  "species_non_human": 1,
+  "decoder_linear_only": 4,
+  "decoder_feedforward_network": 2,
+  "decoder_recurrent": 0,
+  "test_stimuli_absent_from_training": 4,
+  "test_stimuli_absent_not_established": 2,
+  "test_stimuli_all_seen_in_training": 0
+ },
+ "usual_approach_at_target_time_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "design": "test stimuli absent from training (unseen words, sentences, speakers or digits)",
+  "n": 6,
+  "matched": 4,
+  "tier": "confirmed",
+  "not_established": 2
+ },
+ "target_design_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "test_stimuli": "all five words, each a single synthetic token played 40-60 times, occur in training, validation and test",
+  "selection": "models ranked by validation correlation; headline 0.88 validation, 0.79 test",
+  "unseen_words": "3 words, one presentation each: 0.88, 0.65, 0.56"
+ },
+ "state_of_the_art_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "pid": "doi-10.1101-2024.12.16.628596",
+  "year": 2024,
+  "metric": "heard TIMIT sentences re-synthesized from ECoG (pre-trained encoder-decoder); listener word recognition and ESTOI on a held-out 10% of the recordings",
+  "value": "71.6% words recognized; ESTOI 0.377",
+  "unit": "%",
+  "timing": "later"
+ },
+ "read_fulltext_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": [
+  {
+   "pid": "pmc-3269422-pasley",
+   "role": "prior",
+   "loc": "Results; Discussion",
+   "quote": "the reconstruction model was trained on stimulus-response data from isolated words and evaluated by directly comparing the original and reconstructed spectrograms of the out-of-sample word"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We chose 40 digit sounds (zero to nine), spoken by four speakers (two females) that were not included in the training of the models."
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "role": "prior",
+   "loc": "Methods, Stimulus reconstruction",
+   "quote": "Neither of the speakers or phrases in the CRM data set was used in estimation of the filters."
+  },
+  {
+   "pid": "pmc-5187421-restoration",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "The stimulus reconstruction filters were created using neural responses to a natural speech corpus."
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We compared the reconstructed spectrograms estimated with two different models: a linear regression model and a deep neural network."
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "role": "sota",
+   "loc": "Abstract; Results (Fig. 2b)",
+   "quote": "human listeners were able to recognize 71.6% of the words in the re-synthesized speech"
+  }
+ ],
+ "known_item_recall_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "seeds": [
+   "pmc-3269422-pasley",
+   "doi-10.1038-s41598-018-37359-z"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
  }
 }

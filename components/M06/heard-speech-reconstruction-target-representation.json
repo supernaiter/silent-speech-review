@@ -1273,6 +1273,7 @@
  },
  "deciding_priors_note": "Deciding priors read: Chang et al. 2010 (pSTG ECoG, passive listening, classification of /ba/-/da/-/ga/ responses, no reconstruction) and Guenther et al. 2009 (intracortical, attempted production, Kalman-filter formant decoding). The authors credit non-human auditory reconstruction (their refs 14, 15; outside the ledger).",
  "used_by": [
+  "decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no",
   "reconstructing-speech-from-human-auditory-cortex",
   "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings",
   "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks",
@@ -2341,5 +2342,1602 @@
   "timing": "later",
   "note": "no later heard-speech intracranial study reports the target's sentence-level spectrogram correlation on a matched protocol; the same laboratory's later network-versus-linear comparison is Akbari et al. 2019 (75% digit recognition, 67% above linear spectrogram regression)"
  },
- "deciding_priors_note_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": "Read: Mesgarani and Chang 2012 (ECoG, heard speech, normalized reverse correlation, spectrogram r 0.60 on held-out speakers and phrases) and Pasley et al. 2012 (ECoG, heard speech, regularized linear regression, mean r 0.28). Concurrent: Chakrabarti 2015 thesis (production, one-hidden-layer network) and Faisal et al. 2015 (MEG, linear)."
+ "deciding_priors_note_speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks": "Read: Mesgarani and Chang 2012 (ECoG, heard speech, normalized reverse correlation, spectrogram r 0.60 on held-out speakers and phrases) and Pasley et al. 2012 (ECoG, heard speech, regularized linear regression, mean r 0.28). Concurrent: Chakrabarti 2015 thesis (production, one-hidden-layer network) and Faisal et al. 2015 (MEG, linear).",
+ "inclusion_rule_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": "Decoders that reconstruct a spectral acoustic representation of heard speech (spectrogram, mel or vocoder features, or audio) from neural recordings of any kind (EEG, MEG, ECoG, sEEG, intracortical), any species, first public before 2018-10-20. Boundary: envelope-only trackers, auditory attention decoders that do not reconstruct a spectrogram, classifiers of heard words or sounds, reconstructions of non-speech sounds, decoders of produced, attempted or imagined speech, analyses without a decoder, and reviews are excluded; versions of one study count once. Candidates: keyword matches in the collection plus every decoder the target cites. Design of interest: the neural-to-acoustic decoder (linear regression, feedforward network, recurrent network) and its target. Window: prior before 2018-10-20; [concurrent] 2018-10-20 to 2019-10-20; [later] after (target first public as bioRxiv 10.1101/614248 on 2019-04-20; Communications Biology 2019-12-11).",
+ "prior_time_population_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": [
+  {
+   "study": "Mesgarani et al. 2009",
+   "pids": [],
+   "doi": "10.1152/jn.91128.2008",
+   "in_collection": false,
+   "first_public": "2009-09",
+   "species": "ferret",
+   "signal": "single-unit spiking, primary auditory cortex",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "not established (TIMIT sentences; split not given in the abstract)"
+  },
+  {
+   "study": "Pasley et al. 2012",
+   "pids": [
+    "pmc-3269422-speechrecon",
+    "pmc-3269422-pasley",
+    "doi-10.1371-journal.pbio.1001251"
+   ],
+   "first_public": "2012-01",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "yes (out-of-sample word, leave-one-out)"
+  },
+  {
+   "study": "Mesgarani and Chang 2012",
+   "pids": [
+    "doi-10.1038-nature11020"
+   ],
+   "first_public": "2012-04",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "yes (filters from a separate corpus; test speakers and phrases unseen)"
+  },
+  {
+   "study": "Yang et al. 2015",
+   "pids": [
+    "isca-yang15c_interspeech"
+   ],
+   "first_public": "2015-09",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "feedforward DNN, linear baseline",
+   "test_stimuli_absent_from_training": "not stated"
+  },
+  {
+   "study": "Leonard et al. 2016",
+   "pids": [
+    "pmc-5187421-restoration"
+   ],
+   "first_public": "2016-12",
+   "species": "human",
+   "signal": "ECoG high gamma",
+   "decoder": "linear",
+   "test_stimuli_absent_from_training": "yes (filters from a natural speech corpus, applied to the restoration words)"
+  },
+  {
+   "study": "Akbari et al. 2019",
+   "pids": [
+    "doi-10.1038-s41598-018-37359-z",
+    "pmc-6351601-audrecon",
+    "pmc-6351601-intelligible"
+   ],
+   "first_public": "2018-06",
+   "species": "human",
+   "signal": "intracranial field potentials (ECoG and depth)",
+   "decoder": "feedforward DNN to vocoder parameters, linear baseline",
+   "test_stimuli_absent_from_training": "yes (digits and speakers not in training)"
+  }
+ ],
+ "design_counts_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "population": 6,
+  "population_studies": [
+   "Mesgarani et al. 2009",
+   "Pasley et al. 2012",
+   "Mesgarani and Chang 2012",
+   "Yang et al. 2015",
+   "Leonard et al. 2016",
+   "Akbari et al. 2019"
+  ],
+  "signal_ecog_or_intracranial_field_potentials": 5,
+  "signal_intracortical_spiking": 1,
+  "species_human": 5,
+  "species_non_human": 1,
+  "decoder_linear_only": 4,
+  "decoder_feedforward_network": 2,
+  "decoder_recurrent": 0,
+  "test_stimuli_absent_from_training": 4,
+  "test_stimuli_absent_not_established": 2,
+  "test_stimuli_all_seen_in_training": 0
+ },
+ "usual_approach_at_target_time_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "design": "linear regression to a spectrogram (feedforward network with a linear baseline in 2 of 6)",
+  "n": 6,
+  "matched": 4,
+  "tier": "confirmed",
+  "recurrent": 0
+ },
+ "target_designs_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "decoders_compared": [
+   "Kalman filter",
+   "Wiener filter",
+   "Wiener cascade",
+   "dense network",
+   "simple RNN",
+   "GRU",
+   "LSTM"
+  ],
+  "selected": "LSTM, one hidden layer, 2048 units, 128-band mel target, Griffin-Lim audio",
+  "comparison_data": "NHP-0 rostral parabelt array, 5 words, 96 channels"
+ },
+ "state_of_the_art_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "pid": "doi-10.1101-2024.12.16.628596",
+  "year": 2024,
+  "metric": "heard TIMIT sentences re-synthesized from ECoG (pre-trained encoder-decoder); listener word recognition and ESTOI on a held-out 10% of the recordings",
+  "value": "71.6% words recognized; ESTOI 0.377",
+  "unit": "%",
+  "timing": "later"
+ },
+ "read_fulltext_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": [
+  {
+   "pid": "pmc-3269422-pasley",
+   "role": "prior",
+   "loc": "Results; Discussion",
+   "quote": "the reconstruction model was trained on stimulus-response data from isolated words and evaluated by directly comparing the original and reconstructed spectrograms of the out-of-sample word"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We chose 40 digit sounds (zero to nine), spoken by four speakers (two females) that were not included in the training of the models."
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "role": "prior",
+   "loc": "Methods, Stimulus reconstruction",
+   "quote": "Neither of the speakers or phrases in the CRM data set was used in estimation of the filters."
+  },
+  {
+   "pid": "pmc-5187421-restoration",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "The stimulus reconstruction filters were created using neural responses to a natural speech corpus."
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We compared the reconstructed spectrograms estimated with two different models: a linear regression model and a deep neural network."
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "role": "sota",
+   "loc": "Abstract; Results (Fig. 2b)",
+   "quote": "human listeners were able to recognize 71.6% of the words in the re-synthesized speech"
+  }
+ ],
+ "decisions_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": [
+  {
+   "pid": "arxiv-1507.05869",
+   "decision": "exclude",
+   "reason": "exclude: classifies heard words, sentences or sounds; no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2301-07173-neurotalk",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2309.07701",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2309.16457",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2402.16996",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2501-04359-augvae",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2506.10165",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2508.03166",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2508.04240",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2510.27247",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2512.03458",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2512.17978",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2602.13447-msmsaad",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2602.23003-scataad",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2603-02255-mebm",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2603.02254",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2605.24524-srcattr",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2605.31173-mindvoice",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2607.05165",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2607.12071",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2607.12071-xattnfuse",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2607.25626",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2608-25204-libribrain100",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2608.01481-megmasc",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2608.22420",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.04455-brain2speech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.11341-comadit",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.15490-msgmm",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.24095",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.29820",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.31898-maestro",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.31997",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2609.40359-b2t-shortcuts",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2610.04180-movaad",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "arxiv-2610.09539-soundbubble",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "biorxiv-2022.11.15.516461",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "biorxiv-2024.09.10.610824",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1002-advs.202401379",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1002-aur.70097",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25415",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1007-s11357-025-02013-w",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2111403",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.crneur.2021.100015",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.cub.2018.03.044",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2021.100915",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2026.101816",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.jneumeth.2023.110036",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2011.11.097",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2020.117282",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120143",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.nicl.2024.103695",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1016-j.pneurobio.2025.102823",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-019-10994-4",
+   "decision": "exclude",
+   "reason": "exclude: classifies heard words, sentences or sounds; no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05462-2",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05957-y",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06397-4",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06466-8",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Akbari et al. 2019)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-60277-2",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-024-06913-z",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-026-10394-7",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2309166120",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aaab6f",
+   "decision": "exclude",
+   "reason": "exclude: classifies heard words, sentences or sounds; no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad8d0a",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adf2de",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2560-7-4-046006",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "doi-10.1093-braincomms-fcag261",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.05.578911",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1101-2025.07.14.664754",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1101-395483",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1111-ejn.70083",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1111-ejn.70538",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.aav6134",
+   "decision": "include",
+   "reason": "include: [concurrent] heard-speech spectral reconstruction (Han et al. 2019); outside the prior count"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.abc6348",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1348",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1162-nol.a.215",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1162-nol_a_00100",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1177-09727531241262193",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1177-23312165241266316",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1177-23312165261439202",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1186-s12984-025-01689-7",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3000840",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3002178",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003924",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0289288",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0313854",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0320519",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0055-25.2025",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0068-25.2025",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0069-26.2026",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0130-23.2023",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0272-25.2026",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2048-23.2024",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2735-20.2022",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2875-08.2008",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11134147v1",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9916752.v1",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.25560-81092",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-a6qfw",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2018.00141",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2019.00243",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.557534",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1460139",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1661010",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1692628",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00349",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00531",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2019.01267",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2020.00603",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2022.869426",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3389-fphys.2021.700655",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3390-biology15131028",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci13071036",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci13081126",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci13091345",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15040336",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.36244-icj.2024.1.6",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "doi-10.64898-2026.03.02.709171",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.30.735633",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.7302-4628",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.7554-elife.100830",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "doi-10.7554-elife.109400",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "gatech-matthews-201212-phd",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "iber24-eegperimag",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "iber24-megphone",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "ijcai-2026-402-hffnid",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-buragohain26_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-derrick14_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "isca-dubois12_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "isca-kausar26_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-kim04i_avspintro",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "isca-lee24c_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-macintyre23_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-martin07_avsp",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "isca-meng22d_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-monesi21_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-neelabh24_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-pietrowicz15_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "isca-puffay22_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-qiu23_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-sadakata13_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "isca-shams25_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-sharon20_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-wellington26_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Yang et al. 2015)"
+  },
+  {
+   "pid": "isca-zhang20t_interspeech",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "jne-17-abb25e-acoustic",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "oa-W138214614",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "oa-W416947624",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-10256166-tonal-synth",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-10272218-semantic-eeg",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-10510111-berezutskaya",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11053081-als-ecog-synth",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11226700-imagineddetect",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11328033-mask-tracking",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11424044-ailistener",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11471778-crossfreq-language",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11483070-snrtrack",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11489951-adt-envelope",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11502806-aef-segmentation",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-11673410-tragcnn-saad",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12026362-invbcirev",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12037164-silentgaze",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12106081-whisperecog",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12174370-eegdataset",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12226714-podcastecog",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12286133-lipread-review",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12333864-bci20",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12369848-voice-synth-np",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12592156-native-nonnative",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12629276-aad-neurofeedback",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12695901-meg-scans",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12864990-chineeeg2",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12864990-chineseeg2",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12864990-readlisten",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-12962650-dualpath",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13060832-seegtrack",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13155409-llm-att",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13373405-aad",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13377365-autism-mcgurk",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13397126-aphasia-tracking",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13446743-endog-rhythm",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13504003-aad-persp",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13504003-aadhear",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13507231-load-tracking",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13522956-hgbursts",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13560466-hier-noise",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13581289-llg",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13633114-iiegaad",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-ecog-mandarin",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-ecog-tonal",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-ecogmand",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-ecogmandarin",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-ecogtonal",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-ecogtone",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13635214-tonalecog",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13642302-eegsync",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13642302-egvowel",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-13642302-fpga",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-3096823-phoneme-intracortical",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "pmc-3269422-speechrecon",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Pasley et al. 2012)"
+  },
+  {
+   "pid": "pmc-3709159-supramodal",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-4000028-bilatsm",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-4248808-vispathways",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-4480273-thetagamma",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "pmc-4786411-motorauditory",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-4961688-ceegrid",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "pmc-5187421-restoration",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Leonard et al. 2016)"
+  },
+  {
+   "pid": "pmc-5462535-avspeech",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-5462535-localspeechenc",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-5483633-avasd",
+   "decision": "exclude",
+   "reason": "exclude: perception or multisensory study, speech technology or review without a neural acoustic decoder"
+  },
+  {
+   "pid": "pmc-5624994-eeghier",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "pmc-5878153-entrainment",
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention selection only, or no heard speech audio reconstructed"
+  },
+  {
+   "pid": "pmc-6351601-audrecon",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Akbari et al. 2019)"
+  },
+  {
+   "pid": "pmc-6667454-qadialogue",
+   "decision": "exclude",
+   "reason": "exclude: classifies heard words, sentences or sounds; no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-6882773-braintospeech",
+   "decision": "exclude",
+   "reason": "exclude: decoder of produced, attempted or imagined speech (or its classification), not of heard speech"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-8630510-visualspeechbands",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-9382878-slowunits",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-9627034-formant",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-pmc12037164",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc12979642-wordclass",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc13215671-mtcomp",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc13329805-wordenv",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc13374923-switchstreams",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc13491566-rhythm",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc13596737-accenttrack",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "decision": "exclude",
+   "reason": "exclude: first public after 2019-10-20 ([later]); outside the prior-time population (checked for spike-based heard-speech reconstruction: none)"
+  },
+  {
+   "pid": "pmc-3269422-pasley",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Pasley et al. 2012)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.1001251",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Pasley et al. 2012)"
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Mesgarani and Chang 2012)"
+  },
+  {
+   "pid": "pmc-6351601-intelligible",
+   "decision": "include",
+   "reason": "include: prior heard-speech spectral reconstruction (Akbari et al. 2019)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-019-0707-9",
+   "decision": "target",
+   "reason": "target"
+  },
+  {
+   "pid": "pmc-6906475-spikedec",
+   "decision": "target",
+   "reason": "target"
+  }
+ ],
+ "decisions_note_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": "same population and decisions as the M05 topic heard-speech-reconstruction-recording-type",
+ "known_item_recall_decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no": {
+  "seeds": [
+   "pmc-3269422-speechrecon",
+   "doi-10.1038-s41598-018-37359-z"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ }
 }

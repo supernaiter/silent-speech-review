@@ -518,6 +518,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SilentMask: Mask-type Silent Speech Interface with Measurement of Mouth Movement | 2021 |  |
 | Feasibility Study on Vocal Command Recognition using a Face-Mask with Printed Strain Gauge toward Silent Speech Interaction | 2021 |  |
 
+## heard-speech-reconstruction-recording-type
+
+- Table: [`heard-speech-reconstruction-recording-type.csv`](heard-speech-reconstruction-recording-type.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that reconstruct a spectral acoustic representation of heard speech (spectrogram, mel or vocoder features, or audio) from neural recordings of any kind (EEG, MEG, ECoG, sEEG, intracortical), any species, first public before 2018-10-20. Boundary: envelope-only trackers, auditory attention decoders that do not reconstruct a spectrogram, classifiers of heard words or sounds, reconstructions of non-speech sounds, decoders of produced, attempted or imagined speech, analyses without a decoder, and reviews are excluded; versions of one study count once. Candidates: keyword matches in the collection plus every decoder the target cites. Design of interest: the recording the reconstruction is decoded from (field potentials or spiking; species). Window: prior before 2018-10-20; [concurrent] 2018-10-20 to 2019-10-20; [later] after (target first public as bioRxiv 10.1101/614248 on 2019-04-20; Communications Biology 2019-12-11).
+- Used in: [Decoding speech from spike-based neural population recordings in secondary auditory cortex of non-human primates](../../reviews/decoding-speech-from-spike-based-neural-population-recordings-in-secondary-auditory-cortex-of-no/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Speaker-independent auditory attention decoding without access to clean speech sources | 2019 |  |
+| Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks | 2015 |  |
+| Reconstructing speech from human auditory cortex | 2012 |  |
+| Perceptual restoration of masked speech in human cortex | 2016 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Reconstructing Speech from Human Auditory Cortex | 2012 |  |
+| doi-10.1371-journal.pbio.1001251 |  |  |
+| doi-10.1038-nature11020 |  |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+
 ## imagined-speech-eeg-a-priori-electrode-subset
 
 - Table: [`imagined-speech-eeg-a-priori-electrode-subset.csv`](imagined-speech-eeg-a-priori-electrode-subset.csv) (7329 slot-filled, 167 pattern match, usual design in 31, 3 read in full)
