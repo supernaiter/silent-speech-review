@@ -4,7 +4,7 @@ Sanghun Jeon, Mun Sang Kim. Sensors 22(8), 2938, 2022. [doi:10.3390/s22082938](h
 
 ## Verdict
 
-On its own kiosk test of 20 spoken commands mixed with eight DEMAND noises, the system [[1]](#ref-1) reached 89.76-95.01% word accuracy against 74.53-93.68% for the Microsoft cloud recogniser alone; no other study reports this test (Appendix), so it has no shared measure, and the nearest result, decision fusion on 10 OuluVS2 phrases with a 3-point gain at 0 dB [[2]](#ref-2), uses another corpus and a matched audio baseline. The one changed component, feeding the cloud recogniser's five-word hypothesis list into the network as a word2vec vector beside the lip features, is standard: it is the logit-level fusion of Wand and Schmidhuber [[3]](#ref-3) with the audio network swapped for a commercial service, a swap absent from 131 earlier decoders (Appendix) whose benefit is never measured. The lip-reading front end is the same group's network published four months earlier [[4]](#ref-4) [concurrent], presented here as new. The evaluation is behind: the audio-only row is open-vocabulary transcription scored by exact match while the fused system is a 20-way classifier, so the gains mix lip information with a vocabulary constraint that earlier word-level studies control [[5]](#ref-5), [[3]](#ref-3), [[2]](#ref-2). The abstract's "average" gain of 14.42% is the best single environment; the eight gains average 7.19 points<!--calc-->.
+On its own kiosk test of 20 spoken commands mixed with eight DEMAND noises, the system [[1]](#ref-1) reached 89.76-95.01% word accuracy against 74.53-93.68% for the Microsoft cloud recogniser alone; no other study reports this test (Appendix), so there is no shared measure; the nearest result, a 3-point fusion gain at 0 dB on 10 OuluVS2 phrases [[2]](#ref-2), uses another corpus. The one changed component, feeding the cloud recogniser's five-word hypothesis list into the network as a word2vec vector beside the lip features, is standard: it follows the two-step fusion of Wand and Schmidhuber [[3]](#ref-3) with the frozen recogniser swapped for a commercial service and its logits for word embeddings, a swap absent from 131 earlier decoders (Appendix) and never measured. The lip-reading front end is the same group's network published four months earlier [[4]](#ref-4) [concurrent], presented here as new. The evaluation is behind: the audio-only row is open-vocabulary transcription scored by exact match while the fused network is trained only on the 20 commands, so the gains mix lip information with a vocabulary constraint that earlier word-level studies control [[5]](#ref-5), [[3]](#ref-3), [[2]](#ref-2). The abstract's "average" gain of 14.42% is the living-room environment alone, second largest of eight; Sec. 5.6 itself gives the mean as 7.19%, beside an unexplained 11.05%.
 
 ## Against the field, component by component
 
@@ -12,19 +12,19 @@ On its own kiosk test of 20 spoken commands mixed with eight DEMAND noises, the 
 
 **Usual approach:** all 131 earlier audio-visual decoders take an acoustic audio stream or fuse recognisers trained in house (Appendix): waveform learning [[5]](#ref-5), audio lattices rescored with visual posteriors [[6]](#ref-6), decision fusion [[2]](#ref-2), and word classification from concatenated logits of frozen audio and video networks [[3]](#ref-3). None of them uses a commercial recogniser's output (Appendix). The paper embeds Microsoft Azure's five returned words with word2vec beside the lip features (Sec. 3, 4.2).
 
-**State of the art:** the kiosk test is private; a [concurrent] 2022 paper by the same group reuses the design for 53 classes [[7]](#ref-7). Today lips are added by opening a strong recogniser: Whisper-Flamingo (2024) feeds visual features into Whisper, 0.76% WER on LRS3 sentences [[8]](#ref-8) [later], not comparable here.
+**State of the art:** the test is private; a [concurrent] same-group paper reuses the design for 53 classes [[7]](#ref-7). Today lips are added inside an open recogniser: Whisper-Flamingo (2024), 0.76% WER on LRS3 sentences [[8]](#ref-8) [later], not comparable here.
 
-Against [[3]](#ref-3) the change is the provider and the interface: a closed service instead of an own network, word embeddings instead of logits over the task classes. Both discard information: summing the five vectors (Sec. 3) drops rank and confidence, and a misheard command enters only through the news-text neighbourhood of the wrong word, a poor proxy for confusing "off" with "of". The swap pays only if the service beats an in-house recogniser on the same 20 words; none is trained, nor is plain decision fusion [[2]](#ref-2) tried. The practical advantage, adding lips without access to the acoustic model, comes with unreported latency, network dependence and third-party handling of speech. The claim of the first such cloud-recogniser system (Sec. 1) holds as worded (Appendix); the integration is new, the fusion is not. Verdict: standard.
+Both changes discard information: summing the five vectors (Sec. 3) drops rank and confidence, and a misheard command enters only through the news-text neighbourhood of the wrong word, a poor proxy for confusing "off" with "of". The swap pays only if the service beats an in-house recogniser on the same 20 words; none is trained, nor is plain decision fusion [[2]](#ref-2) tried. Adding lips without access to the acoustic model is practical, but latency and network dependence go unreported. The claim of the first such cloud-recogniser system (Sec. 1) holds as worded (Appendix); the integration is new, the fusion is not. Verdict: standard.
 
-The visual branch is the network of [[4]](#ref-4), called new in Sec. 3; its 95.893% character accuracy (Sec. 5.3, split not stated) becomes 74.54% word accuracy at the kiosk, a gap the authors attribute to uncontrolled conditions (Sec. 5.6).
+The visual branch, called new in Sec. 3, is the network of [[4]](#ref-4); its 95.893% character accuracy (Sec. 5.3) becomes 74.54% word accuracy at the kiosk, a gap the authors blame on uncontrolled conditions (Sec. 5.6).
 
 ### M12 Evaluation: an audio baseline outside the task vocabulary
 
-**Usual approach:** earlier word- and phrase-level audio-visual studies train the audio-only baseline on the same vocabulary: 500 LRW words [[5]](#ref-5), 51 GRID words [[3]](#ref-3), 10 OuluVS2 phrases [[2]](#ref-2). Here it is the cloud transcript scored by exact match (Sec. 4.2).
+**Usual approach:** the three earlier word- and phrase-level audio-visual studies read (Appendix) all train the audio-only baseline on the same vocabulary: 500 LRW words [[5]](#ref-5), 51 GRID words [[3]](#ref-3), 10 OuluVS2 phrases [[2]](#ref-2). Here it is the cloud transcript scored by exact match (Sec. 4.2).
 
-**State of the art:** with a matched audio baseline the fused gain at moderate noise is modest: 1.3 and 3.9 points at 5 and 0 dB on LRW (2018) [[5]](#ref-5), 3 points at 0 dB on ten phrases (2021) [[2]](#ref-2), whose authors note that a 10-class task keeps accuracy in noise high.
+**State of the art:** with a matched audio baseline the fused gain at moderate noise is modest: 1.3 and 3.9 points at 5 and 0 dB on LRW (2018) [[5]](#ref-5), 3 points at 0 dB on ten phrases (2021) [[2]](#ref-2), whose authors note that a 10-class task keeps noisy accuracy high.
 
-The reported gains, 1.33 to 15.23 points (Sec. 5.6), combine lip information with a classifier that can only answer one of 20 words, repairing an "of" for "off" that the audio row counts as an error. Visual-only accuracy, 74.54%, is at or below the audio-only row in every environment<!--calc-->, so the gain beyond the better single stream cannot be credited to the lips until a vocabulary-matched audio row exists. That undoes the claim that vision cut the spread across environments from 19.15 to 5.25 points (Sec. 6). Behind: three earlier studies meet the condition, the closest [[3]](#ref-3) (yardstick: best comparable work).
+The reported gains, 1.33 to 15.23 points (Sec. 5.6), combine lip information with a CTC network trained only on the 20 commands (Sec. 1, 3.4), in effect restricted to them, which can repair an "of" for "off" that the audio row counts as an error (Sec. 4.2 names no phrase list for the service). Visual-only accuracy, 74.54%, is below the audio-only row in seven environments and 0.01 point above it in the cafeteria<!--calc-->, so the gain beyond the better single stream cannot be credited to the lips until a vocabulary-matched audio row exists. That undoes the claim that vision cut the spread from 19.15 to 5.25 points (Sec. 6). Behind: three earlier studies meet the condition, the closest in vocabulary size and fusion design being [[3]](#ref-3).
 
 ## The 13 components
 
@@ -37,7 +37,7 @@ The reported gains, 1.33 to 15.23 points (Sec. 5.6), combine lip information wit
 | M05 Sensors | Microphone; camera, kiosk webcam | Microphone plus face video | – | standard |
 | M06 Processing and decoding | Cloud word list as word2vec, concatenated with a 3D-CNN lip reader | Acoustic input or in-house recognisers; cloud output in 0 of 131 | – | standard |
 | M07 Lexicon and LM | 20 words; unnamed language model | Stated language model | – | not reported |
-| M08 Output | One of 20 words | Word or character output | – | standard |
+| M08 Output | Characters by CTC, trained on 20 words | Word or character output | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Prompted keywords | Prompted transcripts | – | standard |
@@ -50,19 +50,20 @@ The reported gains, 1.33 to 15.23 points (Sec. 5.6), combine lip information wit
 - Sec. 6 claims 11.2 M fewer parameters than the baseline; Table 1 lists 4,571,388 and 3,455,857, about 1.12 M fewer<!--calc-->.
 - Sec. 3 sums the five word vectors, Sec. 4.2 concatenates them.
 - Sec. 3.4 mixes an unnamed language model into the beam search.
+- Sec. 6 puts the audio-only range at 74.53% to 95.01% (19.15 points), but 95.01% is the audio-visual car figure; Sec. 5.6 prints the audio-visual spread as "5.251.93%".
 
 ## What the field needs next
 
-- M12: the kiosk test with audio baselines restricted to the 20 commands.
-- M06: cloud-hypothesis embeddings against logit-level fusion with an in-house recogniser [[3]](#ref-3) on the same data.
+- M12: the kiosk test with a 20-command audio baseline.
+- M06: cloud-hypothesis embeddings against fusion with an in-house recogniser [[3]](#ref-3).
 - M13: round-trip latency and failure rate of the cloud recogniser at the kiosk.
 
 ## Questions for the authors
 
 - How many speakers form the kiosk test, and what does the ± spread cover?
 - Were the fusion layers trained on cloud outputs for clean or noisy audio?
-- Are the five word vectors summed or concatenated, and which language model enters the beam search?
-- How is the 11.05% average in Sec. 5.6 computed?
+- Which language model enters the beam search?
+- How is the 11.05% average in Sec. 5.6 computed, and at which SNR are the per-environment rows taken?
 
 ## Appendix: literature search
 
