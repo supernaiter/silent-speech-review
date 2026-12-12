@@ -1484,6 +1484,62 @@
    "quote": "End-to-End (Raw + Diﬀ Images) 66.3 (2.0) 69.2",
    "timing": "concurrent",
    "by": "lip-reading-with-hahn-convolutional-neural-networks"
+  },
+  {
+   "pid": "w2076462394-ngiamavsr",
+   "role": "prior",
+   "loc": "Sec. 4.1; Table 1a",
+   "quote": "64.4%±2.4%",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1601.05861",
+   "role": "prior",
+   "loc": "Sec. 4.2.1; Table 4",
+   "quote": "Here we test on one repeat of the available videos and train based on the remaining repeats for the same subjects.",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "for training and the last utterance is used for testing. This means that there are 520 training utterances and 260 test utterances.",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "role": "prior",
+   "loc": "Sec. 4.2; Table 5",
+   "quote": "training (520 videos) and the third time for testing (260",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "66.3 (2.0) 69.2",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "role": "prior",
+   "loc": "Sec. 4.3; Table 4",
+   "quote": "which results in 520 images for training and 260 for test",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "doi-10.1109-access.2019.2927166",
+   "role": "prior",
+   "loc": "Sec. I",
+   "quote": "Because CFIs convert video sequence to a single image, conventional CNNs such as AlexNet, VGG, and GoogleNet can work well for lip reading.",
+   "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -1530,6 +1586,7 @@
   "timing": "later"
  },
  "used_by": [
+  "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
   "lip-reading-with-hahn-convolutional-neural-networks",
   "multimodal-deep-learning"
  ],
@@ -1674,5 +1731,884 @@
    "value": 81.85,
    "metric": "same split, audio and video in training, video at test"
   }
+ },
+ "inclusion_rule_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": "Topic rule kept. For this review: Isolated-letter lip-reading decoders (video input, visual-only or audio-visual, one letter class per clip) that report a letter-recognition result, merged by real title; candidates are every record of the topic tables M12/letter-lipreading-test-split and M06/avletters-cuave-learned-visual-features, plus every work the target cites. Excluded: surveys, corpora without a letter result, related-work mentions, continuously spelled letter sequences, digit or word corpora (CUAVE, OuluVS2, LRW), sentence-level systems with character targets, non-video sensors. Target first public 2019-04 (BAJECE 7(2), issue dated 2019-04-30; accepted 2019-04-03): prior before 2018-10, [concurrent] 2018-10 to 2019-10, [later] after 2019-10; month from the arXiv id or the venue record, else year. Each included prior study is labelled by how the recognizer treats the clip (frame sequence or frames tiled into one still image) and by whether features are hand-engineered or learned; the result compared is video-only AVLetters accuracy with the third (or one) repetition held out and speakers seen in training.",
+ "decisions_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": [
+  {
+   "pid": "isca-matthews96_icslp",
+   "date": "1996",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on shape and multiscale spatial features",
+   "design_M03": "none",
+   "test_split": "held-out repetition",
+   "learned_features": false
+  },
+  {
+   "pid": "isca-matthews98_avsp",
+   "date": "1998",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on ASM, AAM and multiscale spatial features",
+   "design_M03": "none",
+   "test_split": "held-out repetition",
+   "learned_features": false
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "date": "2001",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on eigenlip features",
+   "design_M03": "none",
+   "test_split": "held-out repetition",
+   "learned_features": false
+  },
+  {
+   "pid": "isca-cox08_avsp",
+   "date": "2008",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM and sieve features",
+   "design_M03": "none",
+   "test_split": "speaker and repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "isca-hilder09_avsp",
+   "date": "2009",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM features",
+   "design_M03": "none",
+   "test_split": "repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "w2076462394-ngiamavsr",
+   "date": "2011-06",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: deep autoencoder features over frame windows, pooled over time slices, SVM",
+   "design_M03": "external unlabelled audio and video corpora for feature learning (audio in training); no data augmentation",
+   "test_split": "held-out third repetition",
+   "learned_features": true
+  },
+  {
+   "pid": "isca-bear15b_avsp",
+   "date": "2015",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM features",
+   "design_M03": "none",
+   "test_split": "repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "date": "2016-03",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: LSTM on DCT and deep bottleneck features",
+   "design_M03": "none",
+   "test_split": "held-out third repetition",
+   "learned_features": true
+  },
+  {
+   "pid": "arxiv-1601.05861",
+   "date": "2016-01",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: manifold kernels over LBP frame sequences, PLS",
+   "design_M03": "none",
+   "test_split": "held-out repetition",
+   "learned_features": false
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "date": "2016",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM features",
+   "design_M03": "none",
+   "test_split": "repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "date": "2017-01",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: LSTM on per-frame features",
+   "design_M03": "ImageNet-pretrained VGG-16 features; temporal-shift augmentation doubling the data",
+   "test_split": "not stated",
+   "learned_features": true
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "date": "2017-04",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: recurrent encoder-decoder (CorrRNN)",
+   "design_M03": "none",
+   "test_split": "held-out third repetition",
+   "learned_features": true
+  },
+  {
+   "pid": "arxiv-1710.01093",
+   "date": "2017",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM features",
+   "design_M03": "none",
+   "test_split": "repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "arxiv-1709.00572",
+   "date": "2017-09",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: CNN x MLP streams with LSTM",
+   "design_M03": "none",
+   "test_split": "speaker folds",
+   "learned_features": true
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "date": "2018-05",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM features",
+   "design_M03": "none",
+   "test_split": "repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "arxiv-1805.02948",
+   "date": "2018-05",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "frame sequence: HMM on AAM features",
+   "design_M03": "none",
+   "test_split": "repetition folds",
+   "learned_features": false
+  },
+  {
+   "pid": "t:george2014lipmotion",
+   "date": "2014",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "no source text",
+   "design_M03": "no source text",
+   "test_split": "no source text",
+   "reason": "George and Rathore 2014, 26 English letters; no record in the collection (taken over from the M12 topic table)"
+  },
+  {
+   "pid": "t:cruz2018filipino",
+   "date": "2018",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "no source text",
+   "design_M03": "no source text",
+   "test_split": "no source text",
+   "reason": "Cruz et al. 2018, letters; no record in the collection (taken over from the M12 topic table)"
+  },
+  {
+   "pid": "t:matthews2002extraction",
+   "date": "2002",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "no source text",
+   "design_M03": "no source text",
+   "test_split": "no source text",
+   "reason": "Matthews et al. 2002, AVLetters corpus and its HMM baselines; cited by the target as [15]; no record in the collection"
+  },
+  {
+   "pid": "t:feng2017multimodal",
+   "date": "2017-05",
+   "period": "prior",
+   "decision": "include",
+   "design_M06": "no source text",
+   "design_M03": "no source text",
+   "test_split": "no source text",
+   "reason": "Feng et al. 2017, CNN and LSTM recognizers on AVLetters; cited by the target as [18] and listed in its Table II; no record in the collection"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "date": "2018-10",
+   "period": "concurrent",
+   "decision": "include",
+   "design_M06": "not counted ([concurrent])"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "date": "2019-04",
+   "period": "concurrent",
+   "decision": "include",
+   "design_M06": "not counted ([concurrent])"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "date": "2019-04",
+   "period": "concurrent",
+   "decision": "include",
+   "design_M06": "not counted ([concurrent])"
+  },
+  {
+   "pid": "w3197091557-microcontent",
+   "date": "2021-10",
+   "period": "later",
+   "decision": "include",
+   "design_M06": "not counted ([later])"
+  },
+  {
+   "pid": "t:aljohani2023aqand",
+   "date": "2023-04",
+   "period": "later",
+   "decision": "include",
+   "design_M06": "not counted ([later])"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "date": "2025-01",
+   "period": "later",
+   "decision": "include",
+   "design_M06": "not counted ([later])"
+  },
+  {
+   "pid": "pmc-12196818-lipfinger",
+   "date": "2025",
+   "period": "later",
+   "decision": "include",
+   "design_M06": "not counted ([later])"
+  },
+  {
+   "pid": "bguir-2026-makarvsr",
+   "date": "2026",
+   "period": "later",
+   "decision": "include",
+   "design_M06": "not counted ([later])"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-53299-5",
+   "date": "2026-06",
+   "period": "later",
+   "decision": "include",
+   "design_M06": "not counted ([later])"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "decision": "exclude",
+   "reason": "CUAVE digit and phone recognition; AVLetters named only in related work"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "decision": "exclude",
+   "reason": "continuously spelled letter sequences, not one letter per clip"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "decision": "exclude",
+   "reason": "the target itself"
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "decision": "exclude",
+   "reason": "character targets of sentence-level AVSR, not isolated letters"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "decision": "exclude",
+   "reason": "word classification"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "decision": "exclude",
+   "reason": "LRW-1000 word benchmark; letters only as label format"
+  },
+  {
+   "pid": "arxiv-2012.07467",
+   "decision": "exclude",
+   "reason": "grapheme targets of sentence-level AVSR"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3062752",
+   "decision": "exclude",
+   "reason": "corpus design; letters part of the vocabulary, no letter lip-reading result"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "doi-10.22452-mjcs.vol38no4.4",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "doi-10.2991-jcis.2008.61",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "doi-10.3390-acoustics5010020",
+   "decision": "exclude",
+   "reason": "Kannada word recognition; letter studies cited only"
+  },
+  {
+   "pid": "doi-10.3390-ai6090222",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "decision": "exclude",
+   "reason": "AVLetters results quoted from the literature only"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "decision": "exclude",
+   "reason": "dataset review"
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "decision": "exclude",
+   "reason": "book chapter; AVLetters results quoted from the literature"
+  },
+  {
+   "pid": "iccv15-sui_dboltzmann",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "ijai-2024-turkish",
+   "decision": "exclude",
+   "reason": "Turkish word recognition"
+  },
+  {
+   "pid": "isca-lee04m_avicar",
+   "decision": "exclude",
+   "reason": "in-car corpus with isolated letters; no visual letter recognition result"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "decision": "exclude",
+   "reason": "lip-to-speech synthesis on GRID"
+  },
+  {
+   "pid": "isca-shdaifat03_avsp",
+   "decision": "exclude",
+   "reason": "AVLetters mentioned in related work only"
+  },
+  {
+   "pid": "pmc-11064067-robotgesture",
+   "decision": "exclude",
+   "reason": "sign-language hand gestures"
+  },
+  {
+   "pid": "pmc-11109036-schlieren",
+   "decision": "exclude",
+   "reason": "Schlieren airflow imaging, not lip video"
+  },
+  {
+   "pid": "pmc-11501095-lettersoundmeta",
+   "decision": "exclude",
+   "reason": "perception meta-analysis"
+  },
+  {
+   "pid": "pmc-11629424-ventcommapp",
+   "decision": "exclude",
+   "reason": "communication app study"
+  },
+  {
+   "pid": "pmc-13006734-strainssi",
+   "decision": "exclude",
+   "reason": "strain-sensor interface"
+  },
+  {
+   "pid": "pmc-13324735-fingerspell",
+   "decision": "exclude",
+   "reason": "fingerspelling review"
+  },
+  {
+   "pid": "zenodo-19695886-lipsynclite",
+   "decision": "exclude",
+   "reason": "GRID sentence-level character decoding"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE isolated-digit visual features (area-based transforms); no source text"
+  },
+  {
+   "pid": "isca-lucey05b_avsp",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE visual-only digit recognition with a free-parts representation; no source text"
+  },
+  {
+   "pid": "isca-dean05_avsp",
+   "decision": "exclude",
+   "reason": "speaker identification, not speech recognition"
+  },
+  {
+   "pid": "isca-walsh05_avsp",
+   "decision": "exclude",
+   "reason": "annotation framework on CUAVE, no recognizer"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "decision": "exclude",
+   "reason": "CUAVE named only in the reference list"
+  },
+  {
+   "pid": "isca-seymour07-mwsp",
+   "decision": "exclude",
+   "reason": "evaluates on XM2VTS; CUAVE named only in the reference list"
+  },
+  {
+   "pid": "isca-wu07d-2dpca",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE audio-visual recognition with 2DPCA visual features; three records merged"
+  },
+  {
+   "pid": "isca-lucey08_poselip",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE pose-invariant lipreading; three records merged"
+  },
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE audio-visual digit recognition in noise, AAM visual front end; cited by the target"
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE audio-visual digit recognition, DCT features selected by mutual information with class labels; cited by the target"
+  },
+  {
+   "pid": "isca-lan09_avsp",
+   "decision": "exclude",
+   "reason": "evaluates on GRID; AVLetters named only as history"
+  },
+  {
+   "pid": "isca-pachoud09_avsp",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE audio-visual digit recognition with PCA and SIFT-type descriptors and SVMs"
+  },
+  {
+   "pid": "isca-navarathna10_avsp",
+   "decision": "exclude",
+   "reason": "voice activity detection on CUAVE, not recognition"
+  },
+  {
+   "pid": "intech2011_avsr",
+   "decision": "exclude",
+   "reason": "book chapter evaluating on its own Dutch corpus; AVLetters and CUAVE named in its overview"
+  },
+  {
+   "pid": "isca-burlick13_interspeech",
+   "decision": "exclude",
+   "reason": "voice activity detection"
+  },
+  {
+   "pid": "isca-kalantari13_avsp",
+   "decision": "exclude",
+   "reason": "mouth tracking front end, no recognition result"
+  },
+  {
+   "pid": "isca-saitoh13_avsp",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE digit lipreading with AAM features and HMMs"
+  },
+  {
+   "pid": "isca-tao14-digitlip",
+   "decision": "exclude",
+   "reason": "own whisper corpus; CUAVE named as related corpus"
+  },
+  {
+   "pid": "oa-W650851844",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE visual word recognition"
+  },
+  {
+   "pid": "isca-thangthai15b_avsp",
+   "decision": "exclude",
+   "reason": "evaluates on its own corpus; names AVLetters and CUAVE when citing the target"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "decision": "exclude",
+   "reason": "evaluates on OuluVS2; CUAVE named only in the reference list"
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "decision": "exclude",
+   "reason": "LRW word recognition; CUAVE named in related work"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "decision": "exclude",
+   "reason": "evaluates on other corpora; AVLetters named in its comparison table"
+  },
+  {
+   "pid": "pmc-11456454-reservoir",
+   "decision": "exclude",
+   "reason": "not an isolated-letter decoder (CUAVE digits or another task): CUAVE audio-visual recognition in noise"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-abdelaziz17b-ntcdtimit",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-abdelaziz17b_interspeech",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-stafylakis17-resnetlstm",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-stafylakis17_interspeech",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-8321361-altconv-lipread",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-9029225-cloudlip",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "doi-10.3390-s22082938",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-9609693-mavsr",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "doi-10.3390-s22207738",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-8747278-mcnnlip",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-wang23o-mavd",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2306.02263",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "w4405706429-turkishcnnlstm",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "w4400733400-turkish24",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "cmes-63186-rehab",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "w7164654225-urdu",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-13527132-urdulip",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-13527132-urdu",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "mjcs-38-4-lipcoordnet",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-taylor16_interspeech",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2007.10629",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2101.03149",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2311.12468",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1808.09825",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1409.6689",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1808.00046",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1609.01932",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  }
+ ],
+ "cited_decisions_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "[15] Matthews et al. 2002": "include, prior, no record (t:matthews2002extraction)",
+  "[18] Feng et al. 2017": "include, prior, no record (t:feng2017multimodal)",
+  "[32] Ngiam et al. 2011": "include, prior: w2076462394-ngiamavsr",
+  "[4] Petridis et al. 2017": "exclude: arxiv-1701.05847, OuluVS2 and CUAVE phrases and digits",
+  "[22] Stafylakis and Tzimiropoulos 2017": "exclude: arxiv-1703.04105, LRW words",
+  "[23] Chung and Zisserman 2016": "exclude: w2594690981-lrw, LRW words",
+  "[2], [3], [5]-[9], [21], [24]": "not in the collection; the target describes them as word, phrase, digit or colour-name recognizers (MIRACL-VC1, ATR Japanese, Turkish colour names, digits), not letter decoders",
+  "[1], [14], [19], [20]": "surveys or corpora without a letter result"
+ },
+ "dated_population_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "cutoffs": "Target first public 2019-04 (BAJECE 7(2), issue dated 2019-04-30; accepted 2019-04-03): prior before 2018-10, [concurrent] 2018-10 to 2019-10, [later] after 2019-10; month from the arXiv id or the venue record, else year.",
+  "included_prior": 20,
+  "included_prior_with_record": 16,
+  "included_concurrent": 3,
+  "included_later": 6,
+  "candidates_decided": 127
+ },
+ "usual_approach_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "design": "letter clip modelled as a frame sequence (HMM, LSTM or recurrent network, sequence kernels or pooled frame-window features)",
+  "n": 16,
+  "tier": "confirmed",
+  "population_unique": 16,
+  "pids": [
+   "isca-matthews98_avsp",
+   "w2076462394-ngiamavsr",
+   "doi-10.1109-icassp.2016.7472088",
+   "arxiv-1601.05861",
+   "arxiv-1704.03152"
+  ],
+  "note": "16 of 16 prior letter decoders with a record model the clip as a frame sequence; 0 tile the frames into one still image; 11 use hand-engineered features and 5 learned features. Frame tiling with ImageNet networks precedes the target outside letter corpora (Saitoh et al. 2016, OuluVS2, as described by two [concurrent] read papers)."
+ },
+ "design_counts_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "prior_population": 20,
+  "with_record": 16,
+  "frame_sequence": 16,
+  "single_tiled_image": 0,
+  "hand_engineered": 11,
+  "learned_features": 5,
+  "no_source_text": 4,
+  "no_audio_same_protocol_above_target": 3,
+  "no_audio_same_protocol_above_target_pids": [
+   "arxiv-1601.05861",
+   "doi-10.1109-icassp.2016.7472088",
+   "t:feng2017multimodal"
+  ],
+  "audio_in_feature_learning_same_protocol_above_target": 3,
+  "audio_in_feature_learning_pids": [
+   "w2076462394-ngiamavsr",
+   "arxiv-1704.03152",
+   "arxiv-1701.04224"
+  ]
+ },
+ "state_of_the_art_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "pid": "arxiv-1904.01954",
+  "year": 2019,
+  "metric": "AVLetters 26-letter accuracy, video only, speakers seen in training, first two repetitions train and third test (520/260), mean of ten runs (maximum 69.2%)",
+  "value": 66.3,
+  "unit": "%",
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "condition": "No audio anywhere in training. Best earlier results under that condition: 65.13% (best of 28 kernel settings, one repetition held out) arxiv-1601.05861; 58.1% doi-10.1109-icassp.2016.7472088; 57.70% Feng et al. 2017 as listed in the target's Table II. Results with audio in feature learning or training are a different condition: 64.4% w2076462394-ngiamavsr, 81.85% arxiv-1704.03152 (same split), 88.83% arxiv-1701.04224 (split not stated). No [later] result without audio on this split in the population is higher."
+ },
+ "standing_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "paper": 54.62,
+  "prior_best_no_audio": 65.13,
+  "prior_best_no_audio_settings": 28,
+  "gap_points": 10.51,
+  "today": 66.3,
+  "gap_today_points": 11.68
+ },
+ "known_item_recall_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "seeds": "letter decoders the target cites that have a record in the collection: Ngiam et al. 2011 ([32])",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": []
+ },
+ "tally_lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation": {
+  "population_unique": 16,
+  "usual_approach": {
+   "design": "letter clip modelled as a frame sequence (HMM, LSTM or recurrent network, sequence kernels or pooled frame-window features)",
+   "n": 16,
+   "tier": "confirmed",
+   "population_unique": 16
+  },
+  "design_counts": {
+   "prior_population": 20,
+   "with_record": 16,
+   "frame_sequence": 16,
+   "single_tiled_image": 0,
+   "hand_engineered": 11,
+   "learned_features": 5,
+   "no_source_text": 4,
+   "no_audio_same_protocol_above_target": 3,
+   "no_audio_same_protocol_above_target_pids": [
+    "arxiv-1601.05861",
+    "doi-10.1109-icassp.2016.7472088",
+    "t:feng2017multimodal"
+   ],
+   "audio_in_feature_learning_same_protocol_above_target": 3,
+   "audio_in_feature_learning_pids": [
+    "w2076462394-ngiamavsr",
+    "arxiv-1704.03152",
+    "arxiv-1701.04224"
+   ]
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-1904.01954",
+   "value": 66.3,
+   "unit": "%",
+   "timing": "concurrent"
+  },
+  "read": [
+   "arxiv-1601.05861",
+   "arxiv-1704.03152",
+   "arxiv-1904.01954",
+   "doi-10.1109-access.2019.2927166",
+   "doi-10.1109-icassp.2016.7472088",
+   "w2076462394-ngiamavsr",
+   "w3082193865-hahncnn"
+  ]
  }
 }

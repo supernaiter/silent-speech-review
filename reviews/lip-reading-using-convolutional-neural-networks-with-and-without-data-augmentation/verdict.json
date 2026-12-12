@@ -1,0 +1,12 @@
+{
+ "short": "54.62% on AVLetters letters, about ten points below the best earlier same-split result without audio (65.13%); its model ranking is a test-set pick, its augmentation gain unsized.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "AVLetters isolated-letter lip reading, 26 classes, video only, speakers seen in training, third repetition held out (520 training, 260 test clips)",
+  "paper": "54.62% (AlexNet-initialised CNN with augmentation, minibatch 8; best of 18 test-set results)",
+  "prior_best": "65.13%, best of 28 kernel settings, one repetition held out, no audio [@bakry2016manifold]; with unlabelled audio in feature learning, 64.4% [@ngiam2011multimodal] and 81.85% on the same split [@yang2017deep], a different condition",
+  "today": "66.3% mean of ten runs, 69.2% maximum, same split, video only [@petridis2019endtoend] [concurrent]; no later video-only result on this split in the population is higher",
+  "basis": "Same corpus, split, class set and video-only input at test, with no audio anywhere in training on both sides; results that use audio in feature learning or training (64.4%, 81.85%, 88.83%) are a different condition."
+ },
+ "position": "The headline 54.62% letter accuracy on AVLetters (video only, speakers seen in training, third repetition held out) [@ozcan2019lip] was about ten points below the best earlier result on that protocol without audio in training, 65.13% [@bakry2016manifold], and remains below today's 66.3% [@petridis2019endtoend] [concurrent]<!--calc-->. Tiling 20 frames into one image for a CNN (M06) is behind: at least three earlier results without audio score higher on the same protocol (Appendix), and the tiling came from OuluVS2 work [@saitoh2016concatenated]. ImageNet initialisation plus eight noise- and filter-based copies per image (M03) is standard: its effect is mixed and not separated from the extra updates. The claim that AlexNet \"gave the best success rate\" (p. 199) does not hold: it rests on a 0.39-point lead picked from 18 test-set evaluations<!--calc-->. The augmentation gain favours augmentation in six of nine pairs, but with one run per cell and more updates per epoch its size is not established."
+}

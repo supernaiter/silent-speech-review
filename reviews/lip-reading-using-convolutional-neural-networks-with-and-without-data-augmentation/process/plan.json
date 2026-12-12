@@ -1,0 +1,52 @@
+{
+ "target": "w2944749979-turkishcnn",
+ "pid_aliases": [],
+ "changed": {
+  "M06": {
+   "what": "20 frames tiled into one 5x4 still image, classified by a three-layer CNN or a fine-tuned AlexNet or GoogLeNet",
+   "topics": [
+    {
+     "topic": "avletters-cuave-learned-visual-features",
+     "inclusion_rule": "Isolated-letter lip-reading decoders (video input, one letter class per clip) reporting a letter result, merged by real title, from the topic tables M12/letter-lipreading-test-split and M06/avletters-cuave-learned-visual-features plus every work the target cites; target first public 2019-04, prior before 2018-10. Labelled by frame sequence versus tiled single image and by whether features are hand-engineered or learned; result compared: video-only AVLetters accuracy with a repetition held out.",
+     "pattern": "published topic table candidates plus M12/letter-lipreading-test-split candidates",
+     "metric": "AVLetters accuracy, video only, third repetition held out"
+    }
+   ]
+  },
+  "M03": {
+   "what": "ImageNet initialisation plus eight noise- and filter-based copies of each training image",
+   "topics": [
+    {
+     "topic": "visual-front-end-external-pretraining",
+     "inclusion_rule": "Isolated-letter lip-reading decoders (video input, one letter class per clip) reporting a letter result, merged by real title, from the topic tables M12/letter-lipreading-test-split and M06/avletters-cuave-learned-visual-features plus every work the target cites; target first public 2019-04, prior before 2018-10. Labelled by external pre-training, external unlabelled corpora and training-data augmentation.",
+     "pattern": "same population",
+     "metric": "AVLetters accuracy with and without augmentation"
+    }
+   ]
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "18 configurations each run once and compared on the 260 test clips; no validation set",
+   "topics": [
+    {
+     "topic": "letter-lipreading-test-split",
+     "inclusion_rule": "Isolated-letter lip-reading decoders (video input, one letter class per clip) reporting a letter result, merged by real title, from the topic tables M12/letter-lipreading-test-split and M06/avletters-cuave-learned-visual-features plus every work the target cites; target first public 2019-04, prior before 2018-10. Labelled by stated split; run spread from studies that report one.",
+     "metric": "AVLetters accuracy spread over runs"
+    }
+   ]
+  }
+ },
+ "inherited": {
+  "M01": "AVLetters",
+  "M02": "letter class labels",
+  "M04": "voiced speech video",
+  "M05": "pre-extracted 60x80 lip regions supplied with AVLetters",
+  "M07": "argmax over 26 classes",
+  "M08": "letter class",
+  "M09": "none",
+  "M10": "none",
+  "M11": "corpus labels",
+  "M13": "none (offline)"
+ }
+}
