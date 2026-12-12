@@ -6861,6 +6861,7 @@
   "confirmed_in_text": true
  },
  "used_by": [
+  "davis-driver-s-audio-visual-speech-recognition",
   "two-heads-are-better-than-one-audio-visual-speech-error-correction-with-dual-hypotheses"
  ],
  "tally": {
@@ -6890,5 +6891,124 @@
   "unread": 0,
   "confirmed_unique": 321,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_davis-driver-s-audio-visual-speech-recognition": "The topic table's AVSR decoder population (its include decisions kept, versions merged by title), dated against 2022-09: prior before 2022-03, [concurrent] 2022-03 to 2023-03, [later] after; two prior entries without a recogniser excluded (the RUSAVIC corpus-design paper ieee-9364986-rusavic and the AV@CAR corpus doi-10.63317-26hq9jzng47p); the target excluded. Each prior study keeps the table's design label: use-time reliability estimate guides fusion, reliability named only in related work or as fixed weights, or no reliability estimate named. Boundary: context-driven weights (noise level, lighting, head angle, vehicle speed) count as use-time reliability weighting; fixed or oracle weights set from a known SNR do not.",
+ "dated_pattern_counts_davis-driver-s-audio-visual-speech-recognition": {
+  "cutoffs": "prior before 2022-03; [concurrent] 2022-03 to 2023-03; [later] after 2023-03",
+  "bins": {
+   "prior": 135,
+   "concurrent": 29,
+   "later": 157
+  },
+  "excluded_prior": {
+   "ieee-9364986-rusavic": "corpus design and recording app, no recogniser",
+   "doi-10.63317-26hq9jzng47p": "AV@CAR corpus description, no recogniser"
+  },
+  "design_labels_prior": {
+   "use-time reliability estimate guides fusion": 10,
+   "reliability named only in related work or as fixed weights": 5,
+   "no reliability estimate named": 120
+  },
+  "use_time_reliability_prior_pids": [
+   "isca-potamianos00c_icslp",
+   "isca-heckmann01_eurospeech",
+   "isca-heckmann02_icslp",
+   "isca-seymour07-mwsp",
+   "oa-W2257285929",
+   "doi-10.5772-6364",
+   "isca-abdelaziz14-streamw",
+   "arxiv-2007.14223",
+   "arxiv-2104.09482",
+   "arxiv-2109.04894"
+  ],
+  "design_labels_concurrent": {
+   "reliability-guided fusion": 2,
+   "no reliability estimate named": 27
+  },
+  "reliability_concurrent_pids": [
+   "doi-10.3390-s22155501",
+   "arxiv-2303.08536"
+  ],
+  "merged_versions": "isca-abdelaziz14-streamw and isca-abdelaziz14_interspeech counted once",
+  "target_label_in_table": "the topic table labels the target 'no reliability estimate named' because its wording ('weighting algorithm', 'rely more on') is outside the table's keyword set; this review labels it use-time context-driven weighting",
+  "outside_collection": "Ivanko et al. 2018 (J. Multimodal User Interfaces 12(4)), the target's ref. 12 and the source of its weighting algorithm, same group, prior"
+ },
+ "usual_approach_davis-driver-s-audio-visual-speech-recognition": {
+  "design": "no use-time reliability estimate in the fusion (120 of 135 prior AVSR decoders); use-time reliability-guided weighting in 10, from 2000 to 2021",
+  "n": 120,
+  "tier": "pattern match (unique studies, table labels)",
+  "population_unique": 135,
+  "pids": [
+   "isca-potamianos00c_icslp",
+   "isca-seymour07-mwsp",
+   "isca-abdelaziz14-streamw",
+   "arxiv-2109.04894"
+  ]
+ },
+ "state_of_the_art_davis-driver-s-audio-visual-speech-recognition": {
+  "pid": "doi:10.1109/ICASSP48485.2024.10448048",
+  "year": 2024,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "RUSAVIC 62-command test accuracy, cross-modal-attention audio-visual fusion (audio 95.61%, video 83.46%)",
+  "value": 98.65,
+  "unit": "% accuracy",
+  "note": "outside the comparison set, read at the project page results table; AVCRFormer (doi:10.1016/j.eswa.2024.124159) reports 98.87% with no stated split"
+ },
+ "read_fulltext_davis-driver-s-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2109.04894",
+   "role": "prior",
+   "loc": "Abstract; Sec. IV",
+   "quote": "a recurrent integration network is trained to fuse the state posteriors of multiple single-modality models, guided by a set of model-based and signal-based stream reliability measures."
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We investigate the use of single modality conﬁdence measures as a means of estimating adaptive, local weights"
+  },
+  {
+   "pid": "lrec22-rusavic",
+   "role": "prior",
+   "loc": "Sec. 5, Table 1",
+   "quote": "the recognition accuracy of 62 voice commands of drivers increased from 46.45% to 64.09% (or by 17.64%)"
+  },
+  {
+   "pid": "lrec22-ciavsr",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Wav2Vec2 4.06% 12.75% 3.48% 7.19%"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "role": "prior",
+   "loc": "Sec. VI",
+   "quote": "vehicle acceleration, noise level, and dangerous states detected by the driver monitoring system"
+  },
+  {
+   "pid": "w4386214025-ifmo",
+   "role": "sota",
+   "loc": "Abstract (English)",
+   "quote": "the result of voice recognition of the driver was 77.68 %, which was lower by 5.78 % than when using the second one the accuracy of which was 83.46 %"
+  },
+  {
+   "pid": "doi:10.1109/ICASSP48485.2024.10448048",
+   "role": "sota",
+   "loc": "Evaluation Results table",
+   "quote": "8 CMA-based fusion of 4 & 6 99.03 98.65"
+  }
+ ],
+ "known_item_recall_davis-driver-s-audio-visual-speech-recognition": {
+  "seeds": [
+   "isca-potamianos00c_icslp",
+   "arxiv-2109.04894",
+   "lrec22-ciavsr",
+   "arxiv-1811.05250",
+   "arxiv-2201.01763"
+  ],
+  "found": 5,
+  "recall": 1.0,
+  "note": "seeds: the two reliability-weighting priors read and the in-car and AVSR decoders the target cites or that share its task; all in the topic population"
  }
 }

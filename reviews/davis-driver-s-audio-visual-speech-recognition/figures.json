@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "RUSAVIC: 20 drivers speaking scripted commands in real driving"
+     ],
+     "field": "Recordings made for the study; in-car corpora also simulate noise [@dai2022ciavsr]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Own corpus from the group's earlier papers."
+    },
+    "M02": {
+     "choice": [
+      "Separate audio and video models, each trained on command labels"
+     ],
+     "field": "Command labels per modality",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No cross-modal training signal."
+    },
+    "M03": {
+     "choice": [
+      "Not stated"
+     ],
+     "field": "Training split and selection data stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No split, epochs or selection data."
+    },
+    "M04": {
+     "choice": [
+      "Driver speaks a command; Vosk voice detection cuts the utterance"
+     ],
+     "field": "Voice-activity or push-to-talk segmentation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Segmentation from audio only."
+    },
+    "M05": {
+     "choice": [
+      "Camera at 30 fps, 1280x720, plus 16 kHz microphone"
+     ],
+     "field": "One camera and one microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training corpus recorded at 60 fps, 1920x1080."
+    },
+    "M06": {
+     "choice": [
+      "3DResNet-18 + BiLSTM lip reader, separate ASR, utterance-level weighting by driving context"
+     ],
+     "field": "No use-time reliability estimate in the fusion, of 135 earlier recognisers",
+     "n": 135,
+     "matched": 120,
+     "verdict": "standard",
+     "note": "Context inputs given without mapping or result."
+    },
+    "M07": {
+     "choice": [
+      "Closed set of 62 commands"
+     ],
+     "field": "Closed command set for in-car tasks [@dai2022ciavsr]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fixed dictionary, selectable in settings."
+    },
+    "M08": {
+     "choice": [
+      "One of 62 commands, shown as text"
+     ],
+     "field": "Command label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Overlay of the last recognised phrase."
+    },
+    "M09": {
+     "choice": [
+      "Recognised phrase shown on screen; no confirmation described"
+     ],
+     "field": "Display of the result",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No commit step described."
+    },
+    "M10": {
+     "choice": [
+      "Not described"
+     ],
+     "field": "Rejection or undo for misrecognised commands",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Commands act on car systems."
+    },
+    "M11": {
+     "choice": [
+      "Scripted command text"
+     ],
+     "field": "Prompted text as reference",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Scripted corpus prompts."
+    },
+    "M12": {
+     "choice": [
+      "No accuracy, split or condition reported"
+     ],
+     "field": "Accuracy or error rate on held-out speakers [@dai2022ciavsr; @axyonov2023neural]",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Abstract's performance claim has no number."
+    },
+    "M13": {
+     "choice": [
+      "In-car app with GUI; hardware and latency not stated"
+     ],
+     "field": "Hardware and latency stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Real-time factor 0.183 reported later for lip reading alone [@axyonov2023neural]."
+    }
+   }
+  }
+ ]
+}

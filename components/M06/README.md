@@ -3467,7 +3467,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-time-resolved-modality-reliability.csv`](avsr-time-resolved-modality-reliability.csv) (7345 slot-filled, 349 pattern match, usual design in 217, 3 read in full)
 - Inclusion rule: Same AVSR decoder population as the M07 topic (target and non-decoders excluded), labelled by whether the system estimates the reliability of each stream over time at use time and uses it to guide fusion (confidence or reliability measures, reliability scores, dynamic stream weights driven by such measures), and whether that estimate is passed to an LLM as text. Boundary: fixed or oracle stream weights set from known SNR do not count; related-work mentions do not count; dated against 2025-10.
-- Used in: [Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses](../../reviews/two-heads-are-better-than-one-audio-visual-speech-error-correction-with-dual-hypotheses/)
+- Used in: [DAVIS: Driver's Audio-Visual Speech Recognition](../../reviews/davis-driver-s-audio-visual-speech-recognition/), [Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses](../../reviews/two-heads-are-better-than-one-audio-visual-speech-error-correction-with-dual-hypotheses/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
