@@ -1,0 +1,41 @@
+{
+ "target": "ieee-9777678-dmclr",
+ "first_public": "2022-05",
+ "prior_before": "2021-11",
+ "changed": {
+  "M06": [
+   {
+    "topic": "word-lipreading-temporal-backend",
+    "inclusion_rule": "Same LRW / LRW-1000 word-level decoder subset as the topic table's dated counts for a 2022-04 target (shared population of 610 lip-reading, VSR and AVSR decoders, 100 of them naming LRW or LRW-1000), re-dated against this target's first public month 2022-05: prior before 2021-11, [concurrent] 2021-11 to 2022-11, [later] after. The prior set is the same 42 studies, since no study of the subset is dated 2021-10. Classified by the temporal back end the main text names (keyword mentions, upper bound; a study can name several). Works the target cites on LRW or LRW-1000 are all in the prior set (LRW, LRW-1000, Chung et al. 2017, Stafylakis and Tzimiropoulos 2017, Wang 2019, Martinez et al. 2020, Zhang et al. 2020, Feng et al. 2020), except Li et al. 2021 (CE-TSM, online 2021-09), which has no source text in the collection and is unclassified; LipNet (GRID only) and pre-2016 works are outside the subset. The target itself is excluded from the counts.",
+    "design_field": "temporal back end named in the main text",
+    "metric": "LRW / LRW-1000 top-1 accuracy",
+    "better": "higher",
+    "reuse": "components/M06/word-lipreading-temporal-backend.json"
+   }
+  ],
+  "M12": [
+   {
+    "topic": "self-recorded-word-lipreading-test-separation",
+    "inclusion_rule": "Topic-table population restricted to studies first public before 2021-11 (target first public 2022-05; [concurrent] 2021-11 to 2022-11): 3 studies (Lu and Li 2019; Shashidhar and colleagues, two Research Square preprints of 2021). Jeon and Kim's two Sensors studies (2022-04 and 2022-10) are [concurrent]; later studies are excluded from the count. Labels as in the topic table: test set kept apart from training and tuning data / training and validation only, or train/test with no tuning set / not stated. The target, excluded in the topic table, is included under this key: it classifies 100 whole sentences as closed classes from video its authors recorded, which is a phrase classifier, not a transcriber. Works the target cites use public corpora (GRID, LRW, LRW-1000, OuluVS, AVLetters, CMLR) or are first public before 2016, and are excluded.",
+    "design_field": "data division passage",
+    "metric": "test accuracy",
+    "better": "higher",
+    "reuse": "components/M12/self-recorded-word-lipreading-test-separation.json"
+   }
+  ]
+ },
+ "incidental": {},
+ "inherited": {
+  "M01": "voiced Mandarin sentences recorded by the authors",
+  "M02": "prompted sentence labels",
+  "M03": "supervised training from scratch",
+  "M04": "voiced speech video",
+  "M05": "phone camera, frontal face, lip crop",
+  "M07": "closed set of 100 sentences; clips trimmed with audio timestamps",
+  "M08": "one of 100 sentence classes",
+  "M09": "not applicable (offline)",
+  "M10": "not applicable (offline)",
+  "M11": "prompted script as reference",
+  "M13": "offline evaluation, controlled recording"
+ }
+}
