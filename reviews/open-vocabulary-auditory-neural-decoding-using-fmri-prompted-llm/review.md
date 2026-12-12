@@ -1,0 +1,84 @@
+# Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM
+
+Xiaoyu Chen, Changde Du, Liu Che, Yizhe Wang, Huiguang He. arXiv preprint, 2024. [arXiv 2405.07840](https://arxiv.org/abs/2405.07840) · later version: ICASSP 2025, [DOI 10.1109/ICASSP49660.2025.10890142](https://doi.org/10.1109/ICASSP49660.2025.10890142)
+
+## Verdict
+
+When it appeared (arXiv, 2024-05), BP-GPT [[1]](#ref-1) was level with the one prior decoder of the same listening data and test story: METEOR 0.2082, 0.1976 and 0.2034 for subjects UTS01 to UTS03 against 0.1621, 0.1677 and 0.1703 for Tang et al., but BLEU-1 0.2159, 0.2111 and 0.2113 against 0.2331, 0.2426 and 0.2470 (Table 2) [[2]](#ref-2); today the [concurrent] BrainLLM with GPT-2-xl reports METEOR up to 0.2180 and BLEU-1 of 0.2497 to 0.2539 on the same story and subjects [[3]](#ref-3), ahead of BP-GPT in 5 of 6 subject-metric pairs<!--calc-->. Both changed components are standard: 2 of 6 earlier fMRI language decoders conditioned a pretrained language model on brain features (Appendix), and EEG decoders already used contrastive brain-to-language alignment [[4]](#ref-4), [[5]](#ref-5). The METEOR lead does not come from the fMRI prompt: under the word-rate stop rule that Tang et al. use, BP-GPT is below them on METEOR and BLEU-1 in all three subjects (Tables 2, 3), so the gain belongs to the TR-boundary stop tokens, a length rule. No brain-free reference shows how much of it comes from fMRI at all.
+
+## Against the field, component by component
+
+### M06 Processing: fMRI prefix prompt into a fine-tuned GPT-2
+
+**Usual approach:** 4 of the 6 earlier fMRI decoders of language stimuli with multi-word output use no generator conditioned on brain features: three retrieve fixed passages or sentences [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8) and Tang et al. score language-model candidates with an encoding model [[2]](#ref-2) (Appendix). Brain2Word steers GPT-2 with decoded words [[9]](#ref-9) and UniCoRN feeds an fMRI encoder into BART [[10]](#ref-10); BP-GPT uses a learned 30-token prefix for GPT-2 (Secs. 3.2.1, 4.2).
+
+**State of the art:** the [concurrent] BrainLLM, with the same input design, reports METEOR 0.2078, 0.2031 and 0.2180 with GPT-2-xl on the same story and subjects in its later version; with GPT-2 small it is within 0.0041 METEOR of BP-GPT in each subject<!--calc-->, and its authors call the two "more similar" at equal size [[3]](#ref-3).
+
+Against Tang et al., BP-GPT changes the decoder, the voxels (auditory cortex only, Sec. 4.2; Tang et al. use multiple cortical regions [[2]](#ref-2)) and the stop rule (TR-boundary `$` tokens, Sec. 3.4). The stop rule carries the result: it raises METEOR from 0.1451 to 0.2082 for UTS01 (Table 3, Table 4). The prefix is a variant of the BART design [[10]](#ref-10) and scores below the prior system under the comparator's stop rule: standard.
+
+### M02 Training-only supervision: contrastive pull towards a text-to-text prompt
+
+**Usual approach:** none of the 9 earlier fMRI language decoders trains with a contrastive brain-to-text term (Appendix); Brain2Word [[9]](#ref-9), Tang et al. [[2]](#ref-2) and UniCoRN [[10]](#ref-10) use regression, encoding-model likelihood or a generation loss. BP-GPT pulls the fMRI prompt towards the prompt of a BERT-to-GPT-2 text reconstructor, which it treats as "the optimal prompt" (Secs. 1, 3.2.2).
+
+**State of the art:** the design predates the paper in EEG: DeWave used "text-EEG contrastive alignment training" [[4]](#ref-4) and BELT "a contrastive learning step that provides natural language supervision" [[5]](#ref-5), both from 2023-09. No later decoder of this story ablates such a term; the paper's own gain is at most 0.0139 METEOR (UTS01, Table 3)<!--calc-->.
+
+The term raises all 18 cells of Table 3<!--calc-->, but with special tokens it adds only 0.0018 to 0.0139 METEOR while the text-to-text teacher reaches 0.2549 to 0.2627 (Table 1)<!--calc-->; the authors themselves report "a big gap" (Sec. 4.6.1). Using the teacher's prompt as the target is a variant of an existing design: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Passive story listening | Perceived speech | – | standard |
+| M02 Training-only supervision | Contrastive pull to text-to-text prompt | No brain-text contrastive term (fMRI) (9) | – | standard |
+| M03 Training and adaptation | Per subject, 3 subjects, two stages | Per-subject training | – | standard |
+| M04 Use-time action | Passive listening | Perceived speech | – | standard |
+| M05 Sensors | 3T fMRI, auditory-cortex voxels | fMRI, multiple regions | – | standard |
+| M06 Processing and decoding | fMRI prefix into fine-tuned GPT-2 | No brain-conditioned generator (4) | METEOR 0.2078-0.2180, same story, GPT-2-xl [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | GPT-2, size not stated | Pretrained language model | – | standard |
+| M08 Output | Text per 20 s window, TR stop tokens | Word sequence per window | – | standard |
+| M09 Confirmation | Offline | Offline | – | not applicable |
+| M10 Correction | Offline | Offline | – | not applicable |
+| M11 Reference construction | Forced-aligned transcripts, no punctuation | Stimulus transcript | – | standard |
+| M12 Evaluation | BLEU-1, METEOR, BERTScore; one test story | Language similarity with a brain-free floor | – | not reported |
+| M13 Device and cost | One A100 GPU, 30-token prompt | Offline GPU training | – | standard |
+
+## Where the claims outrun the evidence
+
+- The headline "improvement up to 4.61% on METEOR" (Abstract) does not survive a matched stop rule: with the word-rate model, BP-GPT is below Tang et al. by 0.017 to 0.021 METEOR and 0.028 to 0.048 BLEU-1 in every subject (Table 2, Table 3)<!--calc-->. With the tokens METEOR rises while BLEU-1 stays below, as expected if the tokens yield longer outputs (more recall, less precision); output lengths are not reported (Sec. 4.5, Sec. 4.6)<!--calc-->.
+- The Tang et al. row of Table 2 equals their own Table 1, scored on 20 s windows around every second [[2]](#ref-2); BP-GPT scores non-overlapping 20 s windows (Sec. 4.2), so the comparator was not re-scored.
+- No brain-free floor: Tang et al. report BLEU-1 0.1908 and METEOR 0.1323 for language-model sequences generated without brain data [[2]](#ref-2). BP-GPT's BLEU-1 is 0.020 to 0.025 above that floor, Tang et al.'s 0.042 to 0.056<!--calc-->; since the floors come from different language models, "feasible and effective" (Abstract) needs a floor from the same fine-tuned GPT-2 and stop rule.
+- Sec. 4.5 states BERTScore gains of 1.87% to 2.43%; Table 2 gives 0.0216 to 0.0243<!--calc-->.
+
+## What the field needs next
+
+- M12: score decoders of this story under both stop rules, with output lengths and a shuffled-fMRI floor from the same model.
+- M06: compare an fMRI prefix with BrainLLM's input embedding at equal GPT-2 size, voxels and windows, with repeated runs.
+- M02: replace the text-to-text teacher with a frozen language-model embedding as target, as in DeWave [[4]](#ref-4).
+
+## Questions for the authors
+
+- Were Tang et al.'s values re-scored on your windows or copied from their Table 1?
+- Which GPT-2 size and decoding search were used?
+- Which data selected the hyperparameters, and what is the spread over repeated runs?
+- What does the fine-tuned GPT-2 score with shuffled or zero fMRI prompts?
+
+## Appendix: literature search
+
+**M06 fmri-language-decoder-with-pretrained-language-model.** Inclusion rule: fMRI decoders of language stimuli (heard, read or imagined) with multi-word output (generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or passages); image- and video-evoked captioning, EEG, MEG and intracranial decoders, encoding-only studies, reviews and datasets excluded; versions merged; works the target cites screened by the same rule. Window: prior before 2023-11-13, [concurrent] 2023-11-13 to 2024-11-13, [later] after. Counts: 7,345 unique studies slot-filled for M06; 47 unique studies by keyword matches in the topic table, 14 included there; three decoders the target cites are outside the collection and added (Pereira et al. [[7]](#ref-7), Sun et al. [[8]](#ref-8), UniCoRN [[10]](#ref-10)). Prior population 6 (confirmed, unique studies): retrieval of fixed sentences or passages 3 [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8), encoding-model scoring of language-model candidates 1 [[2]](#ref-2), pretrained language model conditioned on brain features 2 [[9]](#ref-9), [[10]](#ref-10). [Concurrent] 6, among them BrainLLM [[3]](#ref-3); [later] 4. Read at the matching passage: Tang et al. (Table 1, Methods), Brain2Word (Introduction), UniCoRN (Abstract), BrainLLM (Suppl. Table 15, Suppl. B.7.1). Known-item recall 1.0 (2 of 2 cited fMRI decoders in the collection found).
+
+**M02 (topic table filed under M06) fmri-language-decoder-training-objective.** Inclusion rule: decoders of speech or language content from fMRI, alone or with EEG; visual-stimulus decoders, vocal-tract MRI, neuroscience analyses without a content decoder, reviews and commentaries excluded; versions merged; works the target cites added. Design compared: a training-only contrastive term pulling the brain representation towards a text or language-model representation, versus none. Counts: 95 unique studies by keyword matches in the topic table; 13 included there, 5 of them classification into fixed classes. Prior population at the target's date 9 (confirmed, unique studies; 8 dated, 1 with unresolved month): contrastive brain-to-text term 0 of 9. Cross-signal priors read at the matching passage: DeWave [[4]](#ref-4) and BELT [[5]](#ref-5) (Abstracts, EEG, 2023-09).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Chen, X., Du, C., Che, L., Wang, Y., He, H. “Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM.” *arXiv preprint*, 2024. arXiv:[2405.07840](https://arxiv.org/abs/2405.07840). arXiv v1 2024-05-13; a later version, BP-GPT: Auditory Neural Decoding Using fMRI-prompted LLM, appeared at ICASSP 2025 (doi:10.1109/ICASSP49660.2025.10890142) [wiki: arxiv-2405.07840](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2405.07840/article.md)
+2. <a id="ref-2"></a>Tang, J., LeBel, A., Jain, S., Huth, A. G. “Semantic reconstruction of continuous language from non-invasive brain recordings.” *Nature Neuroscience*, 2023, 26(5), 858–866. doi:[10.1038/s41593-023-01304-9](https://doi.org/10.1038/s41593-023-01304-9). bioRxiv 10.1101/2022.09.29.509744 [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/semantic-reconstruction-of-continuous-language-from-non-invasive-brain-recordings) [wiki: doi-10.1038-s41593-023-01304-9](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41593-023-01304-9/article.md) [wiki: doi-10.1101-2022.09.29.509744](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1101-2022.09.29.509744/article.md) [wiki: pmc-11304553-fmri-semrec](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11304553-fmri-semrec/article.md)
+3. <a id="ref-3"></a>Ye, Z., Ai, Q., Liu, Y., de Rijke, M., Zhang, M., Lioma, C., et al. “Generative language reconstruction from brain recordings.” *Communications Biology*, 2025, 8, 346. doi:[10.1038/s42003-025-07731-7](https://doi.org/10.1038/s42003-025-07731-7). arXiv:[2311.09889](https://arxiv.org/abs/2311.09889). BrainLLM; arXiv v1 2023-11-16; full-story values and the comparison with BP-GPT first in later versions [concurrent] [wiki: arxiv-2311.09889](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2311.09889/article.md)
+4. <a id="ref-4"></a>Duan, Y., Zhou, J., Wang, Z., Wang, Y., Lin, C. “DeWave: Discrete EEG Waves Encoding for Brain Dynamics to Text Translation.” *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*, 2023. arXiv:[2309.14030](https://arxiv.org/abs/2309.14030).
+5. <a id="ref-5"></a>Zhou, J., Duan, Y., Chang, Y., Wang, Y., Lin, C. “BELT: Bootstrapping Electroencephalography-to-Language Decoding and Zero-Shot Sentiment Classification by Natural Language Supervision.” *arXiv preprint*, 2023. arXiv:[2309.12056](https://arxiv.org/abs/2309.12056).
+6. <a id="ref-6"></a>Wehbe, L., Murphy, B., Talukdar, P., Fyshe, A., Ramdas, A., Mitchell, T. “Simultaneously Uncovering the Patterns of Brain Regions Involved in Different Story Reading Subprocesses.” *PLoS ONE*, 2014, 9(11), e112575. doi:[10.1371/journal.pone.0112575](https://doi.org/10.1371/journal.pone.0112575). [wiki: pmc-4245107-storyfmri](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-4245107-storyfmri/article.md)
+7. <a id="ref-7"></a>Pereira, F., Lou, B., Pritchett, B., Ritter, S., Gershman, S. J., Kanwisher, N., et al. “Toward a universal decoder of linguistic meaning from brain activation.” *Nature Communications*, 2018, 9, 963. doi:[10.1038/s41467-018-03068-4](https://doi.org/10.1038/s41467-018-03068-4).
+8. <a id="ref-8"></a>Sun, J., Wang, S., Zhang, J., Zong, C. “Towards Sentence-Level Brain Decoding with Distributed Representations.” *Proceedings of the AAAI Conference on Artificial Intelligence*, 2019, 33, 7047–7054. doi:[10.1609/aaai.v33i01.33017047](https://doi.org/10.1609/aaai.v33i01.33017047).
+9. <a id="ref-9"></a>Affolter, N., Egressy, B., Pascual, D., Wattenhofer, R. “Brain2Word: Decoding Brain Activity for Language Generation.” *arXiv preprint*, 2020. arXiv:[2009.04765](https://arxiv.org/abs/2009.04765). [wiki: arxiv-2009.04765](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2009.04765/article.md)
+10. <a id="ref-10"></a>Xi, N., Zhao, S., Wang, H., Liu, C., Qin, B., Liu, T. “UniCoRN: Unified Cognitive Signal ReconstructioN bridging cognitive signals and human language.” *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2023, 13277–13291. doi:[10.18653/v1/2023.acl-long.741](https://doi.org/10.18653/v1/2023.acl-long.741). arXiv:[2307.05355](https://arxiv.org/abs/2307.05355).

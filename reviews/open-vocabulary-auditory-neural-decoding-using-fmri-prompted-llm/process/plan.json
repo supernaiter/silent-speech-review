@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2405.07840",
+ "first_public": "2024-05",
+ "window": "prior before 2023-11-13; [concurrent] 2023-11-13 to 2024-11-13; [later] after 2024-11-13",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "passive story listening (public LeBel et al. recordings)",
+  "M03": "per-subject training on three subjects, two stages (text-to-text, then fMRI-to-text)",
+  "M04": "passive listening",
+  "M05": "3T fMRI, auditory-cortex voxels",
+  "M07": "GPT-2 as decoder; size not stated",
+  "M08": "word sequence per 20 s window",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "forced-aligned stimulus transcripts without punctuation",
+  "M13": "offline, one A100 GPU"
+ },
+ "setting": "fMRI decoders of language stimuli with multi-word output (population of the topic table on pretrained language models in fMRI decoders), versions merged, target-cited decoders added; cross-signal precedents checked for the contrastive term",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fmri-language-decoder-with-pretrained-language-model",
+   "reuse": "components/M06/fmri-language-decoder-with-pretrained-language-model.json",
+   "design_compared": "generative language model conditioned on fMRI features (prefix, encoder input, steering) vs retrieval of fixed sentences or encoding-model scoring of candidates",
+   "metric": "METEOR and BLEU-1 on Where There's Smoke, subjects 1-3",
+   "better": "higher",
+   "inclusion_rule": "as published, applied at the target's first public date, target-cited decoders added"
+  },
+  {
+   "slot": "M02",
+   "topic": "fmri-language-decoder-training-objective",
+   "reuse": "components/M06/fmri-language-decoder-training-objective.json",
+   "design_compared": "training-only contrastive term pulling the brain representation towards a text or language-model representation vs none",
+   "metric": "METEOR gain in the paper's ablation",
+   "better": "higher",
+   "inclusion_rule": "as published, applied at the target's first public date, target-cited decoders added; EEG and MEG brain-to-text decoders checked for cross-signal precedent"
+  }
+ ]
+}
