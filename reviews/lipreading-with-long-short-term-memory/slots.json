@@ -3,84 +3,84 @@
   "choice": [
    "GRID read sentences"
   ],
-  "field": "Read speech",
+  "field": "Corpus read speech",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "Six-slot GRID grammar.",
   "sota": "–"
  },
  "M02": {
   "choice": [
-   "GRID labels, alignments"
+   "GRID word labels and alignments"
   ],
   "field": "Corpus labels",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "No extra training target.",
   "sota": "–"
  },
  "M03": {
   "choice": [
-   "Per-speaker training"
+   "Per-speaker training, speakers 1-9 for tuning"
   ],
   "field": "Per-speaker training",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "No seeds stated.",
+  "note": "No seeds or repeats stated.",
   "sota": "–"
  },
  "M04": {
   "choice": [
    "Word clips cut from corpus alignments"
   ],
-  "field": "Both common: continuous decoding named",
-  "n": 159,
-  "matched": 65,
-  "matched_tier": "pattern match (unique studies)",
+  "field": "Pre-cut word clips",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Isolated input named in 41 of 159 (mentions).",
-  "sota": "[@chung2017lip] (2016): GRID sentence WER 3.0%, same split"
+  "note": "Boundaries given, not found.",
+  "sota": "–"
  },
  "M05": {
   "choice": [
    "40 x 40 gray mouth crop"
   ],
-  "field": "Camera video",
+  "field": "Camera mouth region",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "Audio unused.",
   "sota": "–"
  },
  "M06": {
   "choice": [
-   "FF + 2 LSTM layers, joint training"
+   "Feed-forward + 2 LSTM layers, trained jointly on pixels"
   ],
-  "field": "HMM named (mentions included)",
-  "n": 159,
-  "matched": 113,
-  "matched_tier": "pattern match (unique studies)",
+  "field": "HMM-family decoder on hand-crafted features",
+  "n": 117,
+  "matched": 83,
+  "matched_tier": "confirmed (design labels per study, unique studies)",
   "verdict": "ahead",
-  "note": "Joint recurrent + pixel front end not in read priors; pixel-input MS-TDNN 1994.",
-  "sota": "[@ahn2024syncvsr] (2024): LRW top-1 93.2%"
+  "note": "No earlier recurrent decoder on pixels.",
+  "sota": "–"
  },
  "M07": {
   "choice": [
-   "None, 51-way softmax"
+   "None; 51-way softmax per clip"
   ],
-  "field": "No LM",
+  "field": "No language model",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "No grammar at test.",
+  "note": "Grammar use at test not stated.",
   "sota": "–"
  },
  "M08": {
@@ -92,7 +92,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "Word accuracy only.",
   "sota": "–"
  },
  "M09": {
@@ -104,7 +104,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
-  "note": "Offline.",
+  "note": "Offline study.",
   "sota": "–"
  },
  "M10": {
@@ -116,7 +116,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
-  "note": "Offline.",
+  "note": "Offline study.",
   "sota": "–"
  },
  "M11": {
@@ -128,20 +128,20 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "No sentence scoring.",
   "sota": "–"
  },
  "M12": {
   "choice": [
-   "Per-speaker split, SDs, t-test"
+   "Per-speaker split, 10 evaluation speakers, SDs, t-test"
   ],
-  "field": "Both common: speaker-independent named",
-  "n": 159,
-  "matched": 52,
-  "matched_tier": "pattern match (unique studies)",
+  "field": "Per-speaker splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Speaker-dependent named in 37 of 159 (mentions).",
-  "sota": "[@chung2017lip] (2016): GRID WER 3.0% on this split"
+  "note": "Speakers held out from tuning only.",
+  "sota": "–"
  },
  "M13": {
   "choice": [
@@ -152,7 +152,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
-  "note": "Offline.",
+  "note": "No latency reported.",
   "sota": "–"
  }
 }
