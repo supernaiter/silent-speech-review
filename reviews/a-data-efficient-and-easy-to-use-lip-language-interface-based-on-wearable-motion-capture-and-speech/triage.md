@@ -1,0 +1,15 @@
+# Triage of the independent evaluation
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Willett 2021 (Fig. 1 legend / Methods: recorded data "cut apart and rearranged into new sequences of characters to make synthetic sentences") and Moses 2021 ("We fitted this model to neural data collected during the isolated-word task"; median WER 25.6%) confirmed in their texts. A synonym search (splice, stitch, cut-and-rearrange, artificial or synthetic sentences; 78 texts, 54 relevant) finds no body-worn precedent. | Verdict (standing narrowed to "spliced from isolated word recordings", ahead within body-worn sensing); M03 section; standing basis; M03 audit (read entries, synonym search, boundary); Appendix |
+| 2 | accept in part | Target voiced trials confirmed (Methods; Results). The population is redefined as "intended for silent use", stating explicitly that the target is included although voiced; M04 now rests on the three read priors that score silent trials (Deng 2014, Meltzner 2018, Chen 2023), not on the inclusion rule. No count of speaking condition across the 33 is given; the Janke 2010 mode-mismatch argument was not added. | M04 section; Appendix inclusion rule; audit boundary |
+| 3 | accept in part | Wang 2014 (60 mouthed phrases, closed-set) and Chen 2023 CTC decoder ("sent to the CTC decoder") confirmed. M06 usual approach now splits closed-set phrase classification from open-set sequence decoding; the verdict is labelled behind open-vocabulary decoders. No per-study count is given. Retraining point added, but the claim that a new sentence needs no recording is rejected: the segmentation is fitted per word within each recorded sentence (Methods). | M06 section; slots M06 field; M06 audit |
+| 4 | accept | Wang 2014: "96.67% to 100% of the mouthed phrases were correctly recognized"; "each phrase has at least two samples for training". | Verdict standing comparators; claims-outrun bullet on Fig. 4H; standing prior_best |
+| 5 | accept | Luo 2020 Sec. 4.1: augmentation "with 10 different scaling factor". | M03 usual approach |
+| 6 | accept | Target was cited as its own state of the art. | M03 State of the art line; slots M03 sota set to "–" |
+| 7 | accept | Satterlee's statement concerns plain concatenation; the target's 25.1% without segmentation agrees. | M03 State of the art line |
+| 8 | accept | Movie statement is in Results; interference test (below 0.23° while head pitch −25.60° to 19.33°) confirmed in Results. | M04 location; M05 evidence sentence |
+| 9 | accept | "Relying on a limited training word corpus from users" (Introduction). | Verdict last sentence; claims-outrun bullet 1 |
+| 10 | accept | Chen 2023: silently read phrases, CTC decoding, 15 subjects, 33 phrases. Split details were not added for length. | Verdict; M06 State of the art; standing prior_best |
+| 11 | accept in part | Luo 2020 handheld phone ("People don't need to wear any sensors") and 29-word vocabulary confirmed; inclusion rule widened to handheld sensors and Luo noted as handheld; Meltzner's unseen-word test credited. | M06 section; Appendix |
