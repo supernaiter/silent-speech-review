@@ -287,6 +287,66 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural-signal decoders (EEG, MEG, intracranial) that start from a checkpoint pretrained on large neural corpora (the 40-study neural foundation-model population) and, during supervised fine-tuning, add a training-only self-supervised loss (signal-transformation prediction, reconstruction, contrastive or pretext targets) to the task loss. Boundary: pretraining objectives used only before fine-tuning are excluded; use-time updates are M03; versions of one study count once; full-text pattern hits are an upper bound.
 - Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
+## avse-visual-embedding-training-target
+
+- Table: [`avse-visual-embedding-training-target.csv`](avse-visual-embedding-training-target.csv) (0 slot-filled, 80 pattern match, usual design in 30, 6 read in full)
+- Inclusion rule: Population: AV speech enhancement, separation and target-speaker extraction systems (audio plus lip or face video in, speech out) first public before 2021-04: index rows whose title, output or processing record names speech enhancement, separation, extraction or denoising with a camera, plus abstracts of camera papers with two or more such terms; versions merged by title. Dated against the target (arXiv:2009.09561 v1, 2020-09): prior before 2020-03, [concurrent] 2020-03 to 2021-03. 37 prior, 14 [concurrent], 29 excluded (perception, recognition with text output, surveys, localisation, detection). Cited by the target but outside the collection: Girin et al. 1995 and 2001, Fisher et al. 2001, Goecke et al. 2002, Hershey and Casey 2002, Gabbay et al. 2018 (Seeing through noise), Ideli et al. 2019 (prior, word-level front end per the target), Wang et al. 2020 and Iuzzolino and Koishida 2020 ([concurrent]). Each prior study labelled by what trains its visual representation: hand-crafted features with no learned speech-unit target; a front end learned only through the enhancement loss; a pre-trained face-recognition embedding; a front end pre-trained on word-level lip reading; one pre-trained on frame-level phone targets; one pre-trained on articulatory or viseme classes. Boundary: landmarks used only to crop the mouth do not count; an optional pre-trained front end counts as pre-trained.
+- Used in: [Correlating Subword Articulation with Lip Shapes for Embedding Aware Audio-Visual Speech Enhancement](../../reviews/correlating-subword-articulation-with-lip-shapes-for-embedding-aware-audio-visual-speech-enhancement/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Audio-visual speech enhancement with AVCDCN |  |  |
+| Audio-visual speech sources separation: exploiting audio-visual coherence |  |  |
+| Further experiments on audio-visual speech source separation |  |  |
+| Audiovisual speech enhancement based on the association between speech envelope and video features |  |  |
+| Audiovisual speech source separation: a regularization method based on visual voice activity detection |  |  |
+| Noisy audio speech enhancement using Wiener filters derived from visual speech |  |  |
+| Effective visually-derived Wiener filtering for audio-visual speech processing |  |  |
+| Enhancing audio speech using visual speech features |  |  |
+| Bimodal coherence based scale ambiguity cancellation for target speech extraction and enhancement |  |  |
+| Inventory-based audio-visual speech enhancement |  |  |
+| Using twin-HMM-based audio-visual speech enhancement as a front-end for robust AVSR |  |  |
+| Speaker separation using visual speech features and single-channel audio |  |  |
+| Speaker separation using visually-derived binary masks |  |  |
+| Using audio and visual information for single channel speaker separation |  |  |
+| Introducing the turbo-twin-HMM for audio-visual speech enhancement |  |  |
+| Using visual speech information in masking methods for audio speaker separation |  |  |
+| Audio-visual speech enhancement using multimodal deep convolutional neural networks |  |  |
+| Visual speech enhancement |  |  |
+| Looking to listen at the cocktail party |  |  |
+| The conversation: deep audio-visual speech enhancement |  |  |
+| DNN driven speaker independent audio-visual mask estimation for speech separation |  |  |
+| Lip-reading driven deep learning approach for speech enhancement |  |  |
+| Contextual audio-visual switching for speech enhancement in real-world environments |  |  |
+| Face landmark-based speaker-independent audio-visual speech enhancement in multi-talker environments |  |  |
+| On training targets and objective functions for deep-learning-based AVSE |  |  |
+| Effects of Lombard reflex on deep-learning-based AVSE |  |  |
+| Time domain audio visual speech separation |  |  |
+| An analysis of speech enhancement and recognition losses in limited resources multi-talker single channel AV ASR |  |  |
+| Deep-learning-based AVSE in presence of Lombard effect |  |  |
+| My lips are concealed: audio-visual speech enhancement through obstructions |  |  |
+| Audio-visual speech enhancement using conditional variational auto-encoders |  |  |
+| Audio-visual speech separation and dereverberation with a two-stage multimodal network |  |  |
+| Multimodal SpeakerBeam: single channel target speech extraction with audio-visual speaker clues |  |  |
+| Evaluating audiovisual source separation in the context of video conferencing |  |  |
+| Robust unsupervised AVSE using a mixture of variational autoencoders |  |  |
+| Audio-visual target speaker enhancement on multi-talker environment using event-driven cameras |  |  |
+| Mixture of inference networks for VAE-based audio-visual speech enhancement |  |  |
+| FaceFilter: audio-visual speech separation using still images |  |  |
+| Lite audio-visual speech enhancement |  |  |
+| CSLNSpeech: speech separation with Chinese sign language |  |  |
+| Deep variational generative models for audio-visual speech separation |  |  |
+| Improved lite audio-visual speech enhancement |  |  |
+| Listen, watch and understand at the cocktail party: audio-visual-contextual speech separation |  |  |
+| Visual speech in real noisy environments (VISION) |  |  |
+| An empirical study of visual features for DNN based AVSE in multi-talker environments |  |  |
+| Audio-visual speech separation with adversarially disentangled visual representation |  |  |
+| VisualVoice: audio-visual speech separation with cross-modal consistency |  |  |
+| Multi-layer feature fusion convolutional network for AVSE |  |  |
+| Soft-threshold attention based AVSE network |  |  |
+| Switching variational auto-encoders for noise-agnostic AVSE |  |  |
+| Audio-visual speech separation using cross-modal correspondence loss |  |  |
+
 ## avsr-silent-visible-speaker-supervision
 
 - Table: [`avsr-silent-visible-speaker-supervision.csv`](avsr-silent-visible-speaker-supervision.csv) (31 slot-filled, 349 pattern match, usual design in 181, 4 read in full)

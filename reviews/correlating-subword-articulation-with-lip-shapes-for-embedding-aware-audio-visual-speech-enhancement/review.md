@@ -4,7 +4,7 @@ Hang Chen, Jun Du, Yu Hu, Li-Rong Dai, Bao-Cai Yin, Chin-Hui Lee. Neural Network
 
 ## Verdict
 
-The headline has no shared measure: no earlier or later work reports on the paper's own TCD-TIMIT test (two unseen speakers, three unseen NOISEX-92 noises); against the paper's re-implementation of the usual word-level lip-reading embedding, the audio-visual embedding raises PESQ at -5 dB from 2.16 to 2.29 and STOI from 66.26% to 68.96% [[1]](#ref-1). Both changed components are standard. The articulation-place target for the visual embedding (M02) extends Wu et al.'s finding that coarser phone classes beat words [[2]](#ref-2), and gains 0.03 to 0.07 PESQ over phones from one run each<!--calc-->. Fusing audio and video inside a phonetically supervised model before the enhancer (M06) was the design of twin-HMM enhancement [[3]](#ref-3); the neural version beats plain concatenation of the same embeddings by 0.02 to 0.08 PESQ<!--calc-->. The strongest overreach is the early-fusion conclusion (§4.5): its middle-fusion controls use separately trained embeddings, so fusion stage is confounded with joint place-supervised training.
+The headline has no shared measure: no earlier or later work reports on the paper's own TCD-TIMIT test (two unseen speakers, three unseen NOISEX-92 noises); against the paper's re-implementation of the usual word-level lip-reading embedding, the audio-visual embedding raises PESQ at -5 dB from 2.16 to 2.29 and STOI from 66.26% to 68.96% [[1]](#ref-1). Both changed components are standard. The articulation-place target for the visual embedding (M02) extends Wu et al.'s finding that phone targets beat words and context-independent phones beat context-dependent ones [[2]](#ref-2), and gains 0.03 to 0.07 PESQ over phones from one run each<!--calc-->. Fusing audio and video inside a phonetically supervised model before the enhancer (M06) was the design of twin-HMM enhancement [[3]](#ref-3); the neural version beats plain concatenation of the same embeddings by 0.02 to 0.08 PESQ<!--calc-->. The strongest overreach is the early-fusion conclusion (§4.5), whose middle-fusion controls use separately trained embeddings.
 
 ## Against the field, component by component
 
@@ -12,9 +12,9 @@ The headline has no shared measure: no earlier or later work reports on the pape
 
 **Usual approach:** 30 of 37 earlier audio-visual enhancement or separation systems put no speech-unit target on the visual stream, using hand-crafted lip features or a front end learned through the enhancement loss [[4]](#ref-4), [[5]](#ref-5); 4 pre-train on word-level lip reading [[6]](#ref-6), 2 use face recognition [[7]](#ref-7) and 1 frame-level phones [[2]](#ref-2) (Appendix). The paper trains on 10 articulation-place classes mapped from phones (§2.4).
 
-**State of the art:** No later work reports on this test set; by 2023 the field had moved to self-supervised audio-visual embeddings, with partially fine-tuned AV-HuBERT features reaching 1.40 PESQ on Mandarin speakers at -1 to -10 dB, a test this paper does not share [[8]](#ref-8).
+**State of the art:** None on this test set; by 2023 [later] self-supervised AV-HuBERT embeddings reached 1.40 PESQ on Mandarin speakers at -1 to -10 dB, a test this paper does not share [[8]](#ref-8).
 
-None of the 37 earlier systems trains its visual front end on articulatory classes (Appendix); the idea has two precedents. In lip reading, Saenko et al. trained lip-image classifiers on articulatory features "always visible in the image" [[9]](#ref-9); the paper's places also include velar and glottal classes (Table 1). In separation, Wu et al. found CI-phone targets better than words (9.41 against 8.25 dB Si-SNR, three-speaker LRS2) and than context-dependent phones [[2]](#ref-2). The clean comparison here is phone against place on the same data: 2.14 against 2.21 PESQ at -5 dB (Table 2). Over the word embedding the gain is 0.01 to 0.05 PESQ<!--calc-->, STOI at 15 dB favours words (§4.3), and the authors concede the LRW extractor sees far more data (§4.3), so label and training domain change together. Verdict: standard.
+None of the 37 earlier systems trains its visual front end on articulatory classes (Appendix); the idea has precedents. The place inventory itself comes from the senior author's earlier audio attribute detectors (refs. 48-49 of the target, Table 1). In lip reading, Saenko et al. trained lip-image classifiers only on lip features, chosen because the lips are "always visible in the image" [[9]](#ref-9); the paper's places include velar and glottal classes (Table 1). In separation, Wu et al. found CI-phone targets better than words (9.41 against 8.25 dB Si-SNR, three-speaker LRS2) and than context-dependent phones, with words on LRW and phones on LRS2, so the same domain confound [[2]](#ref-2). Phone against place on the same data: 2.14 against 2.21 PESQ at -5 dB (Table 2). Over the word embedding the gain is 0.01 to 0.05 PESQ<!--calc-->, STOI at 15 dB favours words (§4.3), and the authors concede the LRW extractor sees far more data (§4.3), so label and training domain change together. Verdict: standard.
 
 ### M06 Processing: where audio and video are fused
 
@@ -36,22 +36,22 @@ Fusing both streams in a speech-unit model before enhancement is the twin-HMM de
 | M06 Processing and decoding | Audio and lip streams fused in a place-supervised extractor before a 1-D convolutional enhancer | Concatenation inside the enhancement network (16) | – | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Ratio mask on the noisy magnitude spectrum | Masks or spectra | – | standard |
-| M09 Confirmation | None | Confirmation | – | not applicable |
-| M10 Correction | None | Correction | – | not applicable |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Clean close-talk TCD-TIMIT recordings | Clean source recordings | – | standard |
 | M12 Evaluation | PESQ and STOI, 2 unseen test speakers, 3 unseen noises, 5 SNRs | PESQ and STOI on simulated mixtures | – | standard |
-| M13 Device and cost | Not stated | Not stated | – | standard |
+| M13 Device and cost | Not stated | Not stated | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Early against middle fusion (§4.5, Fig. 8): every Middle-i model uses extractors "trained independently" (§3.4), whereas MEASE's fused representation is trained on place labels, so the figure does not isolate the fusion stage.
-- Complementarity by place (§4.4, Table 4): at 5 dB the visual embedding leads in Labial, Mid and High by 0.05, 0.01 and 0.03 PESQ, the audio one in the other 6 of 9 classes, by up to 0.23 in Dental (2.21 against 1.98)<!--calc-->. Leads this small, from one run each and two test speakers, show no place-specific pattern.
+- Early against middle fusion (§4.5, Fig. 8): every Middle-i model uses extractors "trained independently" and one shared-weight stack for both embeddings (§3.4, Eqs. 23-24), whereas MEASE's fused representation is trained on place labels, so the figure does not isolate the fusion stage.
+- Complementarity by place (§4.4, Table 4): at 5 dB the visual embedding leads in Labial, Mid and High by 0.05, 0.01 and 0.03 PESQ and the audio one in the other 6 of 9 classes, by up to 0.23 in Dental (2.21 against 1.98)<!--calc-->; Labial, Mid and High favour video at 0 dB too (1.81 against 1.75 in Labial). The direction recurs, but leads of 0.01 to 0.08 from one run each and two test speakers need repeated runs or a significance test<!--calc-->.
 - The premise that place correlates with lip shape rests on one speaker's lip images (Fig. 2); no extractor accuracy is reported (§2-4).
 - "No additional data" (§1) holds, but the place extractor shares the enhancer's speakers and sentences while the word baseline uses LRW; the language-independence argument (§2.4) is untested.
 
 ## What the field needs next
 
-- M02: word, phone and place extractors trained on the same data, with frame accuracy reported, to separate label granularity from domain.
+- M02: word, phone and place extractors trained on the same data, with frame accuracy.
 - M06: a middle-fusion control with the same joint place-supervised training.
 - M12: more test speakers and repeated runs, so that differences of 0.01 to 0.05 PESQ can be judged.
 

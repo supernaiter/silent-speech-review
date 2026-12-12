@@ -327,6 +327,66 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Temporal Multimodal Learning in Audiovisual Speech Recognition |  |  |
 | Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition |  |  |
 
+## avse-audio-visual-fusion-stage
+
+- Table: [`avse-audio-visual-fusion-stage.csv`](avse-audio-visual-fusion-stage.csv) (37 slot-filled, 80 pattern match, usual design in 16, 4 read in full)
+- Inclusion rule: Population: the same 37 prior AV enhancement or separation systems as M02/avse-visual-embedding-training-target. Each labelled by where audio and video are combined: a statistical audio-visual model or a visual-to-audio mapping; a speech-unit recogniser that fuses both streams and whose decisions drive the enhancement; concatenation or attention inside the enhancement or separation network; a visually conditioned variational generative model. Boundary: fusing two embeddings that were each trained separately and then concatenated in the network counts as inside the network, whatever the layer.
+- Used in: [Correlating Subword Articulation with Lip Shapes for Embedding Aware Audio-Visual Speech Enhancement](../../reviews/correlating-subword-articulation-with-lip-shapes-for-embedding-aware-audio-visual-speech-enhancement/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Audio-visual speech enhancement with AVCDCN |  |  |
+| Audio-visual speech sources separation: exploiting audio-visual coherence |  |  |
+| Further experiments on audio-visual speech source separation |  |  |
+| Audiovisual speech enhancement based on the association between speech envelope and video features |  |  |
+| Audiovisual speech source separation: a regularization method based on visual voice activity detection |  |  |
+| Noisy audio speech enhancement using Wiener filters derived from visual speech |  |  |
+| Effective visually-derived Wiener filtering for audio-visual speech processing |  |  |
+| Enhancing audio speech using visual speech features |  |  |
+| Bimodal coherence based scale ambiguity cancellation for target speech extraction and enhancement |  |  |
+| Inventory-based audio-visual speech enhancement |  |  |
+| Using twin-HMM-based audio-visual speech enhancement as a front-end for robust AVSR |  |  |
+| Speaker separation using visual speech features and single-channel audio |  |  |
+| Speaker separation using visually-derived binary masks |  |  |
+| Using audio and visual information for single channel speaker separation |  |  |
+| Introducing the turbo-twin-HMM for audio-visual speech enhancement |  |  |
+| Using visual speech information in masking methods for audio speaker separation |  |  |
+| Audio-visual speech enhancement using multimodal deep convolutional neural networks |  |  |
+| Visual speech enhancement |  |  |
+| Looking to listen at the cocktail party |  |  |
+| The conversation: deep audio-visual speech enhancement |  |  |
+| DNN driven speaker independent audio-visual mask estimation for speech separation |  |  |
+| Lip-reading driven deep learning approach for speech enhancement |  |  |
+| Contextual audio-visual switching for speech enhancement in real-world environments |  |  |
+| Face landmark-based speaker-independent audio-visual speech enhancement in multi-talker environments |  |  |
+| On training targets and objective functions for deep-learning-based AVSE |  |  |
+| Effects of Lombard reflex on deep-learning-based AVSE |  |  |
+| Time domain audio visual speech separation |  |  |
+| An analysis of speech enhancement and recognition losses in limited resources multi-talker single channel AV ASR |  |  |
+| Deep-learning-based AVSE in presence of Lombard effect |  |  |
+| My lips are concealed: audio-visual speech enhancement through obstructions |  |  |
+| Audio-visual speech enhancement using conditional variational auto-encoders |  |  |
+| Audio-visual speech separation and dereverberation with a two-stage multimodal network |  |  |
+| Multimodal SpeakerBeam: single channel target speech extraction with audio-visual speaker clues |  |  |
+| Evaluating audiovisual source separation in the context of video conferencing |  |  |
+| Robust unsupervised AVSE using a mixture of variational autoencoders |  |  |
+| Audio-visual target speaker enhancement on multi-talker environment using event-driven cameras |  |  |
+| Mixture of inference networks for VAE-based audio-visual speech enhancement |  |  |
+| FaceFilter: audio-visual speech separation using still images |  |  |
+| Lite audio-visual speech enhancement |  |  |
+| CSLNSpeech: speech separation with Chinese sign language |  |  |
+| Deep variational generative models for audio-visual speech separation |  |  |
+| Improved lite audio-visual speech enhancement |  |  |
+| Listen, watch and understand at the cocktail party: audio-visual-contextual speech separation |  |  |
+| Visual speech in real noisy environments (VISION) |  |  |
+| An empirical study of visual features for DNN based AVSE in multi-talker environments |  |  |
+| Audio-visual speech separation with adversarially disentangled visual representation |  |  |
+| VisualVoice: audio-visual speech separation with cross-modal consistency |  |  |
+| Multi-layer feature fusion convolutional network for AVSE |  |  |
+| Soft-threshold attention based AVSE network |  |  |
+| Switching variational auto-encoders for noise-agnostic AVSE |  |  |
+| Audio-visual speech separation using cross-modal correspondence loss |  |  |
+
 ## avsr-acoustic-condition-conditioning
 
 - Table: [`avsr-acoustic-condition-conditioning.csv`](avsr-acoustic-condition-conditioning.csv) (0 confirmed, 0 candidates read, 0 unread)
