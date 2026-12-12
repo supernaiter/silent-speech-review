@@ -1,0 +1,42 @@
+{
+ "slug": "visual-words-for-automatic-lip-reading",
+ "pid": "arxiv-1409.6689",
+ "first_public": "2009-12",
+ "window": "prior before 2009-06; [concurrent] 2009-06 to 2010-06; [later] after 2010-06 (thesis dated December 2009; arXiv v1 2014-09)",
+ "scope_note": "Visual-only isolated-word lip reading on an own 30-word, 26-speaker corpus; one re-dated population of machine lip-reading recognisers for all audited slots.",
+ "changed": {
+  "M08": "whole-word 'visual words' instead of viseme sequences",
+  "M06": "eight hand-crafted features, weighted score fusion, DTW or interpolation, weighted nearest neighbour"
+ },
+ "incidental": {
+  "M07": "'language model' rule that discards predictions outside the test word's category"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "isolated-word-lipreading-recognition-unit",
+   "reuse": null,
+   "inclusion_rule": "machine lip-reading recognisers of the re-dated M06 pre-LRW population plus keyword additions and cited decoders, labelled by word unit (whole-word, sub-word, not stated, no word recogniser) and by use-time vocabulary constraint",
+   "metric": "word accuracy on matched corpora"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-visual-front-end-pre-lrw",
+   "reuse": "components/M06/word-lipreading-visual-front-end-pre-lrw.json",
+   "inclusion_rule": "same population, labelled by the classifier that scores a test word",
+   "metric": "word accuracy"
+  }
+ ],
+ "other_slots": {
+  "M01": "Words spoken aloud: 30 English words, 5 repetitions, 2 sessions, 26 speakers",
+  "M02": "Word labels; word boundaries from the audio track",
+  "M03": "No trained model; stored examples, feature weights from single-feature accuracies on 10 subjects of the same database",
+  "M04": "Normal speech aloud, isolated words",
+  "M05": "HD camera on a stand, frontal face, colour lip localisation",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "Word boundaries detected on audio, edited manually",
+  "M12": "Speaker-dependent leave-one-word-out, cross-session, leave-one-speaker-out; best k per subject",
+  "M13": "Offline PC software"
+ }
+}
