@@ -683,6 +683,7 @@
  "used_by": [
   "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition",
   "a-single-self-supervised-model-for-many-speech-modalities-enables-zero-shot-modality-transfer",
+  "opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment",
   "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
  ],
  "tally": {
@@ -1026,5 +1027,148 @@
    "isca-huang09b-cdt"
   ],
   "outcome": "0 of 30 use an audio-only corpus in recognizer training or decode video with a head trained on audio transcripts; broad terms (audio-only, unlabelled audio, speech corpus, zero-shot, single model, modality dropout) read at each passage"
+ },
+ "inclusion_rule_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": "Lip-reading, VSR and AVSR decoders of the stated population, classified by how the text decoder that reads video is trained: on labelled (or ASR-labelled) video of the test modality, or on transcribed audio alone and then applied to visual or audio-visual input without labelled video (zero-shot modality transfer). Boundary: audio used only as a pre-training target, distillation teacher, labeller or auxiliary loss while the recognizer is still trained on video counts as labelled-video training; zero-shot keyword spotting of unseen words is not modality transfer; versions of one study count once.",
+ "dated_counts_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "cutoffs": "first public relative to the target (2023-06, arXiv v1 2023-06-10): prior before 2022-12, [concurrent] 2022-12 to 2023-12, [later] after 2023-12; month from the arXiv id, else the year of any version (2022 and 2023 without a month: date unresolved); versions grouped by study key; target excluded",
+  "population": "the 739-study VSR/AVSR keyword population of this collection (lip video or audio-visual input, text output with WER, CER or accuracy), with surveys, reviews and neuroscience or perception studies removed by title (18 studies), giving 721 unique studies: prior 334 (211 with source text, 123 without), [concurrent] 55, [later] 274, date unresolved 58; plus 2 prior decoders outside the keyword population (u-HuBERT, arxiv-2207.07036, found by a whole-collection search; Zhang et al. 2019, cvf-zhang19-stfcsl, cited by the target): prior population 336",
+  "population_unique": 721,
+  "prior_population": 336,
+  "design_regex": "zero[- ]shot within 60 characters of modality, lip reading, visual speech, VSR or video; modality transfer or generalisation near zero-shot; fine-tuned or trained on (labelled) audio within 80 characters of visual, video or lip input, test or inference (main text, reference list removed)",
+  "keyword_matches": {
+   "prior": 2,
+   "concurrent": 7,
+   "later": 22,
+   "date_unresolved": 0
+  },
+  "prior_decisions": {
+   "arxiv-2201.02184": "exclude: transferability of pre-trained features to lip reading after fine-tuning on labelled video",
+   "ecva-stafylakis18-zerokws": "exclude: zero-shot keyword spotting of unseen words",
+   "arxiv-2207.07036": "include: decoder fine-tuned on labelled audio only (LRS3 433 h, or LibriSpeech), applied to visual and audio-visual input zero-shot; encoder freezing swept (24 frozen layers: 30.60% visual WER); found outside the keyword population (2022-07)"
+  },
+  "cited_by_target": {
+   "arxiv-1809.02108": "include: labelled-video sentence lip reader and AVSR (Afouras et al. 2018a), cited",
+   "arxiv-1809.00496": "exclude: LRS3 dataset description, cited",
+   "arxiv-1911.12747": "include: lip reader trained on ASR-transcribed unlabelled video, no ground-truth video labels (58.2% LRS2); needs target-domain video, cited",
+   "arxiv-1611.01599": "include: LipNet, labelled video, cited",
+   "arxiv-2303.05309": "[concurrent] same group (MixSpeech), labelled video, cited",
+   "arxiv-2204.01725": "include: labelled video with an audio memory used in training, cited",
+   "arxiv-2106.09171": "include: LiRA, audio targets in self-supervised pre-training, labelled video fine-tuning, cited",
+   "arxiv-2202.13084": "include: labelled video, external LM, ten runs (25.5% LRS2 best), in the reference list but absent from Table 2",
+   "arxiv-1911.04890": "include: RNN-T AVSR on labelled video, cited",
+   "arxiv-1810.00108": "include: hybrid CTC/attention AVSR, labelled video, cited",
+   "arxiv-2110.07603": "include: VTP, labelled video, frozen visual backbone in stage two, cited",
+   "cvf-ren21-master-kd": "include: distillation from ASR teacher into labelled-video lip reader (no source text), cited",
+   "arxiv-2109.09536": "include: labelled video at scale, cited",
+   "arxiv-2201.02184": "include: AV-HuBERT, labelled video fine-tuning; keyword match is a transferability statement, not audio-only training",
+   "arxiv-1611.05358": "include: WLAS, labelled video, cited",
+   "arxiv-2001.01656": "include: AVSR of overlapped LRS2 speech, labelled audio-visual data, cited",
+   "cvf-zhang19-stfcsl": "include: labelled video, cited; outside the keyword population",
+   "arxiv-1911.11502": "include: distillation from speech recognizers into labelled-video lip reader, cited"
+  },
+  "whole_collection_search": "the same wording over all source texts of the collection (main text): prior designs beyond the population none; later designs: AudioVSR (same group, 2024) and Zero-AVSR (2025)",
+  "whole_collection_prior_hits": {
+   "arxiv-2207.07036": "include (zero-shot modality transfer)",
+   "ecva-stafylakis18-zerokws | arxiv-1807.08469": "exclude: unseen keywords",
+   "arxiv-1901.10139": "exclude: unseen word classes generated by GANs",
+   "arxiv-2009.01225": "exclude: zero-shot keyword spotting",
+   "arxiv-2201.02184": "exclude: labelled-video fine-tuning",
+   "isca-rouditchenko21b-multiling": "exclude: video retrieval, no recognizer"
+  }
+ },
+ "usual_approach_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "design": "recognizer trained or fine-tuned on labelled (or ASR-labelled) video of the test modality; zero-shot audio-to-visual transfer in 1 prior design (u-HuBERT)",
+  "n": 212,
+  "tier": "pattern match",
+  "population_unique": 213,
+  "pids": [
+   "arxiv-2201.02184",
+   "arxiv-2202.13084",
+   "arxiv-1911.12747",
+   "arxiv-2207.07036"
+  ],
+  "note": "213 prior decoders checked at the method level (211 keyword-population studies with source text plus u-HuBERT and Zhang et al. 2019); 2 keyword matches decided at the passage as labelled-video designs; u-HuBERT has the zero-shot design; 123 further prior studies without source text are unclassified (population 336)"
+ },
+ "state_of_the_art_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "pid": "arxiv-2207.07036",
+  "year": 2022,
+  "timing": "prior",
+  "metric": "zero-shot visual WER after audio-only fine-tuning, LRS3 test, all 24 encoder layers frozen (433 h labelled LRS3 audio); 39.4% with LibriSpeech labels only; zero-shot on LRS2: the target's 36.0%, not beaten by the [later] AudioVSR 37.6% (acl-2024emnlp858-audiovsr)",
+  "value": 30.6,
+  "unit": "% WER",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": [
+  {
+   "pid": "arxiv-2306.06410",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "To the best of our knowledge, OpenSR is the first to achieve zero-shot lip-reading, which fully considers the modality transfer."
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "App. B.1, Table 11",
+   "quote": "achieves the best result when all the layers are frozen (30.60% compared to 35.68%"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "LRS3+VC2-En LibriSpeech A 4.5 8.9 4.8 27.6 39.4"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "our method achieves similar performance on LRS2 (58.2%)"
+  },
+  {
+   "pid": "acl-2024emnlp858-audiovsr",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "433 224 37.6"
+  }
+ ],
+ "tally_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "population_unique": 721,
+  "prior_population": 336,
+  "keyword_matches_prior": 2,
+  "usual_approach": {
+   "design": "recognizer trained or fine-tuned on labelled (or ASR-labelled) video of the test modality; zero-shot audio-to-visual transfer in 1 prior design (u-HuBERT)",
+   "n": 212,
+   "tier": "pattern match",
+   "population_unique": 213,
+   "pids": [
+    "arxiv-2201.02184",
+    "arxiv-2202.13084",
+    "arxiv-1911.12747",
+    "arxiv-2207.07036"
+   ],
+   "note": "213 prior decoders checked at the method level (211 keyword-population studies with source text plus u-HuBERT and Zhang et al. 2019); 2 keyword matches decided at the passage as labelled-video designs; u-HuBERT has the zero-shot design; 123 further prior studies without source text are unclassified (population 336)"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2207.07036",
+   "year": 2022,
+   "timing": "prior",
+   "metric": "zero-shot visual WER after audio-only fine-tuning, LRS3 test, all 24 encoder layers frozen (433 h labelled LRS3 audio); 39.4% with LibriSpeech labels only; zero-shot on LRS2: the target's 36.0%, not beaten by the [later] AudioVSR 37.6% (acl-2024emnlp858-audiovsr)",
+   "value": 30.6,
+   "unit": "% WER",
+   "confirmed_in_text": true
+  },
+  "read_prior": [
+   "arxiv-2207.07036",
+   "arxiv-1911.12747"
+  ],
+  "known_item_recall": 0.94
+ },
+ "known_item_recall_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "seeds": 17,
+  "found": 16,
+  "recall": 0.94,
+  "missed": [
+   "cvf-zhang19-stfcsl"
+  ],
+  "seed_set": "decoders in the target's reference list that are in the collection (LRS3 dataset paper excluded)"
  }
 }

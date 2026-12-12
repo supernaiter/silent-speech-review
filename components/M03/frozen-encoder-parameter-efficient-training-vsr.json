@@ -10436,6 +10436,7 @@
   "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition",
   "from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
+  "opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment",
   "speech-recognition-models-are-strong-lip-readers",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
  ],
@@ -11225,5 +11226,109 @@
    "arxiv-2602.19316",
    "arxiv-2411.02256"
   ]
+ },
+ "inclusion_rule_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": "Published rule (the VSR/AVSR population classified by the training regime its text names), dated against 2023-06 with surveys and neuroscience studies removed; adds the regime of training only small added parameters (prompts, padding, cluster or modality embeddings, adapters) inside an otherwise frozen lip reader. Boundary: a frozen front end feeding a trained encoder-decoder is a frozen-encoder regime, not added-parameter tuning; staged freezing for the first steps counts as full fine-tuning; versions once by study key.",
+ "dated_counts_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "cutoffs": "first public relative to the target (2023-06, arXiv v1 2023-06-10): prior before 2022-12, [concurrent] 2022-12 to 2023-12, [later] after 2023-12; month from the arXiv id, else the year of any version (2022 and 2023 without a month: date unresolved); versions grouped by study key; target excluded",
+  "population": "the 739-study VSR/AVSR keyword population of this collection (lip video or audio-visual input, text output with WER, CER or accuracy), with surveys, reviews and neuroscience or perception studies removed by title (18 studies), giving 721 unique studies: prior 334 (211 with source text, 123 without), [concurrent] 55, [later] 274, date unresolved 58; plus 2 prior decoders outside the keyword population (u-HuBERT, arxiv-2207.07036, found by a whole-collection search; Zhang et al. 2019, cvf-zhang19-stfcsl, cited by the target): prior population 336",
+  "population_unique": 721,
+  "prior_population": 336,
+  "design_regex": "the published regexes adapter_or_prompt and frozen_encoder (main text, reference list removed)",
+  "keyword_matches": {
+   "prior": {
+    "adapter_or_prompt": 0,
+    "frozen_encoder": 7
+   },
+   "concurrent": {
+    "adapter_or_prompt": 5,
+    "frozen_encoder": 8
+   },
+   "later": {
+    "adapter_or_prompt": 46,
+    "frozen_encoder": 50
+   }
+  },
+  "prior_decisions": {
+   "arxiv-2008.02516": "frozen pre-trained visual front end, rest trained",
+   "arxiv-2106.09171": "frozen encoder for linear-probe evaluation",
+   "arxiv-2110.07603": "frozen visual backbone, encoder-decoder trained",
+   "arxiv-2209.01768": "frozen visual front end",
+   "arxiv-2211.02133": "frozen pre-trained audio and visual encoders while fine-tuning the fusion recognizer",
+   "arxiv-2205.14295": "encoder frozen for the first k steps, then full fine-tuning",
+   "arxiv-2003.05709": "decoder of an auxiliary deformation-flow network frozen; recognizer trained end to end",
+   "arxiv-2208.04498": "added-parameter tuning: speaker-specific input padding learned into a frozen pre-trained lip reader, sentence (GRID) and word (LRW) level; outside the keyword pattern, found while checking the target's adaptation claim (2022-08)",
+   "arxiv-2207.07036": "frozen encoder layers swept during audio-only fine-tuning (decided at the passage, outside the keyword pattern)"
+  },
+  "concurrent_note": "Kim et al., prompt tuning for speaker-adaptive VSR (arxiv-2302.08102, 2023-02), same group as user-dependent padding: [concurrent]",
+  "whole_collection_note": "prior added-parameter tuning outside the keyword population: user-dependent padding (arxiv-2208.04498)"
+ },
+ "usual_approach_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "design": "full fine-tuning; adapters or prompt tuning in 0 of 213 checked prior decoders; frozen pre-trained front end, encoder or encoder layers in 6 (5 decided keyword matches plus the u-HuBERT freezing sweep); added parameters in a frozen lip reader in 1 (user-dependent padding)",
+  "n": 206,
+  "tier": "pattern match",
+  "population_unique": 213,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2201.02184",
+   "arxiv-2110.07603",
+   "arxiv-2208.04498"
+  ],
+  "note": "213 prior decoders checked at the method level; 6 frozen-encoder designs, 1 added-parameter design; 206 others train end to end or fine-tune fully (keyword absence, upper bound); 123 prior studies without source text unclassified; [concurrent] prompt tuning for speaker-adaptive lip reading (arxiv-2302.08102)"
+ },
+ "state_of_the_art_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "metric": "no other study reports lip reading after tuning on LRS2 common-word video; the target's own Table 4 gives Cluster Prompt 32.7% WER at TF>100 with 9.84 M tunable parameters against full fine-tuning 34.5% with 477.33 M",
+  "value": null,
+  "unit": "% WER",
+  "timing": "none"
+ },
+ "read_fulltext_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": [
+  {
+   "pid": "arxiv-2208.04498",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the proposed method does not need 1) any additional layers, 2) to modify the learned weights of the pre-trained model"
+  },
+  {
+   "pid": "arxiv-2306.06410",
+   "role": "target",
+   "loc": "Table 4",
+   "quote": "+Cluster prompt 9.84(× 0.02) 32.7 32.1 30.8 30.5"
+  }
+ ],
+ "tally_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "population_unique": 721,
+  "prior_population": 336,
+  "usual_approach": {
+   "design": "full fine-tuning; adapters or prompt tuning in 0 of 213 checked prior decoders; frozen pre-trained front end, encoder or encoder layers in 6 (5 decided keyword matches plus the u-HuBERT freezing sweep); added parameters in a frozen lip reader in 1 (user-dependent padding)",
+   "n": 206,
+   "tier": "pattern match",
+   "population_unique": 213,
+   "pids": [
+    "arxiv-2202.13084",
+    "arxiv-2201.02184",
+    "arxiv-2110.07603",
+    "arxiv-2208.04498"
+   ],
+   "note": "213 prior decoders checked at the method level; 6 frozen-encoder designs, 1 added-parameter design; 206 others train end to end or fine-tune fully (keyword absence, upper bound); 123 prior studies without source text unclassified; [concurrent] prompt tuning for speaker-adaptive lip reading (arxiv-2302.08102)"
+  },
+  "state_of_the_art": {
+   "metric": "no other study reports lip reading after tuning on LRS2 common-word video; the target's own Table 4 gives Cluster Prompt 32.7% WER at TF>100 with 9.84 M tunable parameters against full fine-tuning 34.5% with 477.33 M",
+   "value": null,
+   "unit": "% WER",
+   "timing": "none"
+  },
+  "read_prior": [
+   "arxiv-2208.04498"
+  ],
+  "known_item_recall": 0.94
+ },
+ "known_item_recall_opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment": {
+  "seeds": 17,
+  "found": 16,
+  "recall": 0.94,
+  "missed": [
+   "cvf-zhang19-stfcsl"
+  ],
+  "seed_set": "decoders in the target's reference list that are in the collection (LRS3 dataset paper excluded)"
  }
 }

@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRS2 broadcast sentences, 224 h; common-word subsets"
+     ],
+     "field": "Recorded or broadcast corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark corpus; LRS3 left out because its video was in pre-training."
+    },
+    "M02": {
+     "choice": [
+      "Audio as pre-training target (AV-HuBERT checkpoint)"
+     ],
+     "field": "Audio-visual self-supervised pre-training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pre-trained AV-HuBERT checkpoint taken over unchanged [@shi2022learning]."
+    },
+    "M03": {
+     "choice": [
+      "Decoder trained on labelled audio over a frozen encoder; zero-shot, prompt-tuned or fine-tuned on video"
+     ],
+     "field": "Recognizer trained or fine-tuned on labelled video",
+     "n": 213,
+     "matched": 212,
+     "verdict": "standard",
+     "note": "Zero-shot transfer from audio-only fine-tuning with frozen encoder layers already in u-HuBERT [@hsu2022uhubert]; prompts in a frozen lip reader follow user-dependent padding [@kim2022speaker]; no later zero-shot LRS2 result without labelled video."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, offline"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Mouth crop video plus microphone audio"
+     ],
+     "field": "Mouth-region video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "AV-HuBERT preprocessing."
+    },
+    "M06": {
+     "choice": [
+      "AV-HuBERT encoder with Transformer decoder"
+     ],
+     "field": "Pre-trained Transformer encoder-decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same decoder configuration as AV-HuBERT."
+    },
+    "M07": {
+     "choice": [
+      "Not stated"
+     ],
+     "field": "External language model or none",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No language model, beam or lexicon setting given."
+    },
+    "M08": {
+     "choice": [
+      "Text transcript"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "LRS2 test WER, one run per system"
+     ],
+     "field": "One WER per system on the benchmark test set",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The lip-reading lead over Ma et al. [@ma2022visual] is barely beyond their run spread, and the [concurrent] RAVEn is better at the same label budget [@haliassos2023jointly]; audio-visual trails Pan et al. [@pan2022leveraging]."
+    },
+    "M13": {
+     "choice": [
+      "Tunable parameters reported; one GPU for decoder training"
+     ],
+     "field": "Parameter count",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Parameter saving is the supported benefit of Cluster Prompt."
+    }
+   }
+  }
+ ]
+}
