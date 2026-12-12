@@ -1,0 +1,31 @@
+{
+ "target": "arxiv-2007.14223",
+ "first_public": "2020-07",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRS2 broadcast speech (Afouras et al. 2018 lineage)",
+  "M02": "forced-alignment state targets (Kaldi hybrid)",
+  "M03": "Kaldi AMI recipe, nnet2 DNN-HMM per stream",
+  "M04": "overt speech, offline",
+  "M05": "single-channel audio; mouth region and OpenFace shape parameters",
+  "M07": "Kaldi decoding graph",
+  "M08": "words",
+  "M09": "none",
+  "M10": "none",
+  "M11": "LRS2 transcripts; MUSAN noise",
+  "M12": "WER per SNR",
+  "M13": "no cost figures"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-posterior-level-fusion-network",
+   "inclusion_rule": "Audio-visual speech recognizers that output words, characters or phones and report an error rate, merged by real title, plus every audio-visual recognizer the target cites, dated against 2020-07; one fusion label per study. Design under test: time-varying stream weights predicted by a trained network from model- and signal-based reliability measures, applied to per-stream DNN-HMM state posteriors on a large-vocabulary task. Boundary: perception studies, corpora, visual-only and enhancement-only systems excluded; fixed, tuned or oracle weights count as fixed or tuned stream weighting.",
+   "metric": "WER on the LRS2 test set, clean and under added noise",
+   "reuse": "components/M06/avsr-posterior-level-fusion-network.json, append-only with slug-suffixed keys"
+  }
+ ]
+}
