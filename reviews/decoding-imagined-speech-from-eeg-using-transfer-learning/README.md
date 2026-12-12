@@ -151,7 +151,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Decoding Imagined Speech and Computer Control using Brain Waves](../decoding-imagined-speech-and-computer-control-using-brain-waves/) (2021). Below an earlier deep-network result on the same EEG data on all four tasks, with folds that split each trial; the computer control replayed recorded trials instead of running online.
 - [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/) (2021). Metric-learning decoder and word addition are standard: the authors' 2020 Siamese+k-NN did the former, cited work the latter; the spectral input's own effect is unquantified.
 - [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). No matched benchmark: beats a weakened re-run of a BLSTM-WORLD system on an unshared three-speaker EMA split; its neural vocoder and speech-latent target predate it; no listener intelligibility test.
-- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting is a new text-entry action, shown in one participant; label timing and decoder are standard and untested against alternatives.
+- [Exploratory methods for high-performance EEG speech decoding](../exploratory-methods-for-high-performance-eeg-speech-decoding/) (2021). No shared benchmark: 70-100% on four heard consonants is the best of three conditions without a chance test; TMS-assisted recording and DDA features are new, but neither is shown to help.
 
 ---
 
