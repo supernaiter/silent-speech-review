@@ -7117,6 +7117,7 @@
  "used_by": [
   "analysis-of-lip-reading-of-assamese-digits-using-deep-learning",
   "dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition",
+  "indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re",
   "lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures",
   "using-lip-reading-recognition-to-predict-daily-mandarin-conversation"
  ],
@@ -7262,5 +7263,153 @@
    "loc": "Sec. 3.2",
    "quote": "The out-of-order dataset was randomly divided into 80% training dataset and 20% test dataset."
   }
- ]
+ ],
+ "inclusion_rule_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": "Two populations. (1) Topic-table population restricted to studies first public 2016-01 to 2023-09 (prior to the target, first public 2024-04; [concurrent] 2023-10 to 2024-10): 7 studies with source text, labels as in the topic table (test set kept apart from training and tuning data / training and validation division only, or train/test with no tuning set / not stated); the two Turkish studies labelled in the M06 topic from a description are unclassified here. (2) MIRACL-VC1 word classifiers: every study in the collection whose main text names MIRACL-VC1 (whole-collection keyword scan), plus every MIRACL-VC1 classifier the target cites (refs. 7, 31, 47-52) and those that read papers describe (Parekh et al. 2018, SignKeyNet 2025), decided as word-classification decoder on MIRACL-VC1 / excluded, first public before 2023-10 counted as earlier, and labelled by test division (speaker-dependent, speaker-independent, not stated). Boundary: authentication systems, surveys and studies that only cite the corpus are excluded; versions merged.",
+ "usual_approach_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": {
+  "design": "no test set kept apart from training and tuning data, or division not stated",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "doi-10.21203-rs.3.rs-173380-v1",
+   "doi-10.21203-rs.3.rs-177220-v1",
+   "doi-10.3390-acoustics5010020",
+   "doi-10.3390-app9081599",
+   "doi-10.3390-s22082938",
+   "doi-10.3390-s22207738",
+   "w4386214025-ifmo"
+  ],
+  "note": "7 of 7 earlier studies with source text: training/validation or train/test only 2, not stated 5; test set kept apart 0."
+ },
+ "target_label_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": {
+  "label": "test set kept apart (10% test beside 10% validation; checkpoint on validation accuracy in the public notebook)",
+  "independence": "within-speaker: every speaker in every portion (Sec. 3.2); MIRACL-VC1 division not stated"
+ },
+ "miracl_population_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": {
+  "scan": "main-text keyword 'MIRACL' over the whole collection: 24 entries",
+  "include": {
+   "arxiv-1805.12371": "prior (2018-05): CAE+LSTM; speaker-dependent 98% (8 of 10 repetitions per word and speaker in training) and leave-one-speaker-out 63.22% (mean of 15) (one of 11 earlier MIRACL-VC1 word classifiers; the other 10 lack source text in the collection)",
+   "acisc-6479124-inlip": "target: 90.67%, division not stated",
+   "pmc-12749688-multistream": "[later] (2025): SignKeyNet 85% (83.6% mean of five runs in another table); division not stated"
+  },
+  "exclude": {
+   "arxiv-2305.00552": "password authentication",
+   "arxiv-2012.02515": "password authentication",
+   "arxiv-2110.07879; arxiv-2306.08314; ieee-9522117-alrsurvey; doi-10.1007-s00521-024-10456-z": "surveys",
+   "arxiv-1611.01599; arxiv-1301.4558; arxiv-2402.11520; w2944749979-turkishcnn; w4400733400-turkish24; w4405706429-turkishcnnlstm": "cite the corpus only",
+   "doi-10.1007-s10162-013-0382-3; doi-10.1016-j.celrep.2024.114924; doi-10.1101-2024.03.16.585337; doi-10.15760-etd.1475; pmc-12037164-eyetrack; pmc-12037164-silentgaze; pmc-12037164-silenttrack; pmc-7901898-bmiblind; pmc-8383317-surfaceelectrode2p": "not lip-reading decoders (perception, neural recording); keyword hit is an unrelated string or citation"
+  },
+  "prior_speaker_dependent_best": {
+   "pid": "arxiv-1805.12371",
+   "value": 98,
+   "unit": "% test accuracy"
+  },
+  "earlier_classifiers": {
+   "arxiv-1805.12371": {
+    "who": "Parekh et al. 2018-05",
+    "source": "own text",
+    "division": "speaker-dependent 98%; leave-one-speaker-out 63.22%"
+   },
+   "doi-10.1007-s11042-015-2774-3": {
+    "who": "Rekik et al. 2016 (target ref. 31; online 2015-07)",
+    "source": "described in Parekh et al. 2018",
+    "division": "speaker-dependent 93.4%; speaker-independent 62.1%; image and depth data"
+   },
+   "Garg et al. 2016 (Stanford CS231n report)": {
+    "source": "described in Parekh et al. 2018",
+    "division": "speaker-independent 56%"
+   },
+   "Gutierrez and Robert 2017 (target ref. 47)": {
+    "source": "target Table 6",
+    "division": "not described; 59%"
+   },
+   "Sindhura et al. 2018 (target ref. 48)": {
+    "source": "target Table 6",
+    "division": "not described; 86.6%"
+   },
+   "Hashmi et al. 2018 (target ref. 49)": {
+    "source": "target Table 6",
+    "division": "not described; 52.9%"
+   },
+   "Kumar and William 2022 (target ref. 50)": {
+    "source": "target Table 6",
+    "division": "modified MIRACL-VC1; 94% and 96%; excluded from the matched comparison"
+   },
+   "doi-10.56042-jsir.v81i06.53898": {
+    "who": "Srilakshmi and K 2022-06",
+    "source": "described in SignKeyNet 2025",
+    "division": "not described; 91.13%"
+   },
+   "Shashidhar et al. 2023 (target ref. 52)": {
+    "source": "target Table 6",
+    "division": "not described; 66% and 85%; month unresolved"
+   },
+   "Nemani et al. 2023 (target ref. 51)": {
+    "source": "target Table 6",
+    "division": "speaker-independent by its title; 70.2%; month unresolved"
+   },
+   "Rekik et al. 2014 (target ref. 7)": {
+    "source": "no read source gives its result",
+    "division": "unclassified"
+   }
+  },
+  "earlier_n": 11,
+  "earlier_with_source_text": 1,
+  "labels": {
+   "speaker-dependent result given": 2,
+   "speaker-independent only": 2,
+   "division not described": 5,
+   "modified corpus": 1,
+   "unclassified": 1
+  }
+ },
+ "state_of_the_art_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": {
+  "pid": "arxiv-1805.12371",
+  "year": 2018,
+  "metric": "MIRACL-VC1 ten-word classification, speaker-dependent division (8 of 10 repetitions per word and speaker in training); highest of 11 earlier MIRACL-VC1 word classifiers (next: 93.4% speaker-dependent, Rekik et al. 2016, image and depth; 91.13%, Srilakshmi and K 2022, division not described); 63.22% leave-one-speaker-out",
+  "value": 98,
+  "unit": "% test accuracy",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "recall_check_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": {
+  "method": "whole-collection main-text keyword scan for MIRACL",
+  "hits": 24,
+  "added": 2,
+  "note": "added: arxiv-1805.12371 (prior) and pmc-12749688-multistream ([later]); the rest decided as excluded above; the 10 earlier classifiers without source text are taken from the target's Table 6 and references, Parekh et al. 2018 and SignKeyNet 2025"
+ },
+ "read_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": [
+  {
+   "pid": "acisc-6479124-inlip",
+   "role": "target",
+   "loc": "Sec. 3.2; Sec. 4; Tables 3-6"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "role": "prior",
+   "loc": "Sec. 3.1; Sec. 5.3.2",
+   "quote": "On MSD dataset CAE + LSTM got a test set\nclassiﬁcation accuracy of 98%"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "role": "sota",
+   "loc": "Sec. 5.3.2",
+   "quote": "On MSD dataset CAE + LSTM got a test set\nclassiﬁcation accuracy of 98%"
+  },
+  {
+   "pid": "pmc-12749688-multistream",
+   "role": "later",
+   "loc": "Conclusion",
+   "quote": "achieving an accuracy of 85%, a WER of 12%"
+  }
+ ],
+ "known_item_recall_indonesian-lip-reading-detection-and-recognition-based-on-lip-shape-using-face-mesh-and-long-term-re": {
+  "seeds": "MIRACL-VC1 word classifier known before the scan: Parekh et al. 2018",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "pids": [
+   "arxiv-1805.12371"
+  ]
+ }
 }
