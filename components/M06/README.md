@@ -7377,6 +7377,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Language, text or semantic decoding studies whose ledger names a non-invasive recording (fMRI/BOLD, fNIRS, MEG or scalp EEG): decoding words, sentences, stories or meaning from perceived, read, imagined or produced language. Boundary: encoding-only or activation-mapping studies and reviews are matched by the ledger pattern but are not deciding priors; versions of one study count once. The design compared is the decoding search: forward encoding-model scoring of candidate word sequences, direct classification, contrastive retrieval of candidates, or sequence-to-sequence generation.
 - Used in: [Semantic reconstruction of continuous language from non-invasive brain recordings](../../reviews/semantic-reconstruction-of-continuous-language-from-non-invasive-brain-recordings/)
 
+## noninvasive-perceived-language-item-classifier-input
+
+- Table: [`noninvasive-perceived-language-item-classifier-input.csv`](noninvasive-perceived-language-item-classifier-input.csv) (7345 slot-filled, 136 pattern match, usual design in 7, 8 read in full)
+- Inclusion rule: Classifiers that assign scalp EEG or MEG responses to one of a closed set of perceived (heard or seen) or silently read language items (letters, phonemes, vowels, words, sentences). Target first public 2018-02 (Frontiers in Neuroscience, 7 February 2018): prior before 2017-08; [concurrent] 2017-08 to 2018-08; [later] after 2018-08. Boundary: imagined or produced speech and imagined characters without a presented item, auditory attention and envelope tracking without item classes, ERP or entrainment analyses without a classifier, invasive and animal recordings, reviews and tools are excluded; versions count once; decoders cited by the target and absent from the collection are added with a cite: id. Design compared: the classifier input, phase pattern versus amplitude time course versus spectral features.
+- Used in: [Decoding English Alphabet Letters Using EEG Phase Information](../../reviews/decoding-english-alphabet-letters-using-eeg-phase-information/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain wave recognition of words | 1997 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using Single-Trial Electrophysiological Data | 2013 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses | 2017 |  |
+| Phase patterns of neuronal responses reliably discriminate speech in human auditory cortex | 2007 |  |
+| Discrimination of speech stimuli based on neuronal response phase patterns depends on acoustics but not comprehension | 2010 |  |
+| Using phase to recognize English phonemes and their distinctive features in the brain | 2012 |  |
+| Decoding word and category-specific spatiotemporal representations from MEG and EEG | 2010 |  |
+| Brain-wave recognition of sentences | 1998 |  |
+| Single-trial classification of MEG recordings | 2007 |  |
+
 ## noninvasive-perceived-word-decoder-architecture
 
 - Table: [`noninvasive-perceived-word-decoder-architecture.csv`](noninvasive-perceived-word-decoder-architecture.csv) (7345 slot-filled, 503 pattern match, usual design in 11, 7 read in full)

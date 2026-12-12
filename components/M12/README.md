@@ -2334,6 +2334,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
 | Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
 
+## perceived-language-item-decoder-selection-data
+
+- Table: [`perceived-language-item-decoder-selection-data.csv`](perceived-language-item-decoder-selection-data.csv) (6960 slot-filled, 136 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Classifiers that assign scalp EEG or MEG responses to one of a closed set of perceived (heard or seen) or silently read language items (letters, phonemes, vowels, words, sentences). Target first public 2018-02 (Frontiers in Neuroscience, 7 February 2018): prior before 2017-08; [concurrent] 2017-08 to 2018-08; [later] after 2018-08. Boundary: imagined or produced speech and imagined characters without a presented item, auditory attention and envelope tracking without item classes, ERP or entrainment analyses without a classifier, invasive and animal recordings, reviews and tools are excluded; versions count once; decoders cited by the target and absent from the collection are added with a cite: id. Design compared: whether the reported accuracy is chosen on the evaluated data (best channel, band, window or subject picked by its own score) or with settings fixed in advance or inside training data.
+- Used in: [Decoding English Alphabet Letters Using EEG Phase Information](../../reviews/decoding-english-alphabet-letters-using-eeg-phase-information/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain wave recognition of words | 1997 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using Single-Trial Electrophysiological Data | 2013 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses | 2017 |  |
+| Phase patterns of neuronal responses reliably discriminate speech in human auditory cortex | 2007 |  |
+| Discrimination of speech stimuli based on neuronal response phase patterns depends on acoustics but not comprehension | 2010 |  |
+| Using phase to recognize English phonemes and their distinctive features in the brain | 2012 |  |
+| Decoding word and category-specific spatiotemporal representations from MEG and EEG | 2010 |  |
+| Brain-wave recognition of sentences | 1998 |  |
+| Single-trial classification of MEG recordings | 2007 |  |
+
 ## perceived-speech-noninvasive-class-definition-and-test-partition
 
 - Table: [`perceived-speech-noninvasive-class-definition-and-test-partition.csv`](perceived-speech-noninvasive-class-definition-and-test-partition.csv) (6960 slot-filled, 581 pattern match, usual design in 9, 5 read in full)
