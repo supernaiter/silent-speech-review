@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech in instructional and egocentric video"
+     ],
+     "field": "Voiced speech corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "How2 training; VisSpeech and Ego4D test."
+    },
+    "M02": {
+     "choice": [
+      "User-uploaded How2 transcripts"
+     ],
+     "field": "Transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No extra supervision."
+    },
+    "M03": {
+     "choice": [
+      "OWSM v3.1 (180k h) fully fine-tuned on 300 h How2"
+     ],
+     "field": "Full fine-tuning of a pretrained recogniser",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Backbone carries the VisSpeech gain over the 5% AVFormer."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline recordings."
+    },
+    "M05": {
+     "choice": [
+      "Microphone; 4 full-frame CLIP-Large frames per clip"
+     ],
+     "field": "Lip crops or full frames",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Visual tokens as in AVFormer."
+    },
+    "M06": {
+     "choice": [
+      "8 routed FFN experts (top-4) over concatenated visual and speech tokens in the encoder"
+     ],
+     "field": "Dense recogniser, no expert layers",
+     "n": 194,
+     "matched": 194,
+     "verdict": "ahead",
+     "note": "No earlier expert-layer recogniser; gain 0.3-2.7 points, not capacity-matched."
+    },
+    "M07": {
+     "choice": [
+      "Not stated"
+     ],
+     "field": "Beam search, optional LM",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Beam, CTC weight and LM not given."
+    },
+    "M08": {
+     "choice": [
+      "English text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "WER."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Confirmation",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Correction",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "How2, VisSpeech and Ego4D references"
+     ],
+     "field": "Benchmark transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Ego4D clip segmentation unstated."
+    },
+    "M12": {
+     "choice": [
+      "One run per system"
+     ],
+     "field": "One run per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No run spread; Table 1 protocol mixing discussed in the text."
+    },
+    "M13": {
+     "choice": [
+      "4 V100 or 4 A100 GPUs for training"
+     ],
+     "field": "Offline model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Code promised, not released at publication."
+    }
+   }
+  }
+ ]
+}

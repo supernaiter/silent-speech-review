@@ -991,7 +991,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-mixture-of-experts-capacity.csv`](avsr-mixture-of-experts-capacity.csv) (319 slot-filled, 349 pattern match, usual design in 242, 4 read in full)
 - Inclusion rule: AVSR and lip-reading decoders whose study record names audio-visual speech recognition (349 unique studies matched by pattern on the study record; the target, non-decoders and duplicate records excluded; 321 included: 245 prior, 48 [concurrent], 23 [later], 5 date unresolved); each labelled by whether the recogniser contains a routed mixture-of-experts layer (sparse experts selected per token) and whether experts are grouped by modality. Mentions in related work do not count.
-- Used in: [Scalable Frameworks for Real-World Audio-Visual Speech Recognition](../../reviews/scalable-frameworks-for-real-world-audio-visual-speech-recognition/)
+- Used in: [Robust Audiovisual Speech Recognition Models with Mixture-of-Experts](../../reviews/robust-audiovisual-speech-recognition-models-with-mixture-of-experts/), [Scalable Frameworks for Real-World Audio-Visual Speech Recognition](../../reviews/scalable-frameworks-for-real-world-audio-visual-speech-recognition/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
