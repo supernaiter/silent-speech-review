@@ -1,0 +1,49 @@
+{
+ "target": "cea-4613773-sgrulip",
+ "first_public": "2024-06",
+ "slots": {
+  "changed": {
+   "M06": "spiking temporal backend: signed spiking GRU with reset gate (SpikGRU2+) on a spiking ResNet-18",
+   "M03": "training augmentation for event frames: spatial masks, zoom, several time masks; spike-loss fine-tuning"
+  },
+  "incidental": {
+   "M12": "DVS-Lip benchmark protocol: one accuracy per configuration, settings compared on the test speakers"
+  },
+  "inherited": {
+   "M01": "DVS-Lip recordings (MSTP lineage)",
+   "M02": "word labels only",
+   "M04": "spoken words recorded by event camera",
+   "M05": "DAVIS event camera, DVS-Lip (MSTP 2022)",
+   "M07": "closed 100-word softmax",
+   "M08": "word class",
+   "M09": "offline",
+   "M10": "offline",
+   "M11": "dataset word labels",
+   "M13": "operation and energy estimates (group's own energy model)"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "spiking-neural-network-decoder",
+   "reuse": "components/M06/spiking-neural-network-decoder.json (append, slug-suffixed keys)",
+   "inclusion_rule": "spiking decoders of speech from any signal; temporal unit and spike sign classified",
+   "metric": "top-1 word accuracy on DVS-Lip for the spiking comparison"
+  },
+  {
+   "slot": "M03",
+   "topic": "event-lip-reading-training-augmentation",
+   "reuse": "new: no topic table covers augmentation for event-camera speech decoders (the M03 LRW table is RGB word-level)",
+   "inclusion_rule": "event-camera speech decoders classified by named training augmentation",
+   "pattern": "same as components/M05/event-camera-lip-reading",
+   "metric": "top-1 word accuracy on DVS-Lip"
+  },
+  {
+   "slot": "M12",
+   "topic": "dvs-lip-benchmark",
+   "reuse": "components/M12/dvs-lip-benchmark.json (append, slug-suffixed keys)",
+   "inclusion_rule": "DVS-Lip studies classified by measure and protocol",
+   "metric": "top-1 word accuracy"
+  }
+ ]
+}
