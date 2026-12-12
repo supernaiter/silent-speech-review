@@ -9817,6 +9817,60 @@
    "loc": "Sec. 4",
    "quote": "and fine-tuning on TED-LRS3. For the decoder, we use RNN-T, a",
    "by": "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer"
+  },
+  {
+   "pid": "arxiv-1805.02924",
+   "role": "prior",
+   "loc": "Sec. 4.1; Sec. 5.1; Table 3",
+   "quote": "our best SD viseme accuracy is 46.61% with Eigenlips",
+   "timing": "prior",
+   "note": "best earlier speaker-dependent TCD-TIMIT viseme accuracy; no dictionary or language model",
+   "by": "can-dnns-learn-to-lipread-full-sentences"
+  },
+  {
+   "pid": "arxiv-1805.11688",
+   "role": "prior",
+   "loc": "Sec. 5; Sec. 6",
+   "quote": "The accuracy on the entire set of volunteers (31.59%) is 3% below the one obtained in [4].",
+   "timing": "prior",
+   "note": "same group; DCT + HMM on the same split; bigram adds up to 3 points for DCT",
+   "by": "can-dnns-learn-to-lipread-full-sentences"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "The attention vectors are used to select the appropriate period of the input visual and audio sequences.",
+   "timing": "prior",
+   "note": "the only prior attention encoder-decoder; softmax attention, no CTC term",
+   "by": "can-dnns-learn-to-lipread-full-sentences"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "it is trained end-to-end using CTC",
+   "timing": "prior",
+   "note": "CTC only, no attention decoder",
+   "by": "can-dnns-learn-to-lipread-full-sentences"
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "By cascading CTC with attention, it partially eliminates the defect of the conditional independence",
+   "timing": "concurrent",
+   "note": "[concurrent] joint CTC and attention",
+   "by": "can-dnns-learn-to-lipread-full-sentences"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "In this paper, we use the recently proposed hybrid CTC/attention architecture for audio-visual recognition of speech in-the-wild.",
+   "timing": "concurrent",
+   "note": "[concurrent] hybrid CTC/attention",
+   "by": "can-dnns-learn-to-lipread-full-sentences"
   }
  ],
  "known_item_recall": {
@@ -9935,6 +9989,7 @@
  "used_by": [
   "audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset",
   "audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture",
+  "can-dnns-learn-to-lipread-full-sentences",
   "deep-lip-reading-a-comparison-of-models-and-an-online-application",
   "large-scale-visual-speech-recognition",
   "lcanet-end-to-end-lipreading-with-cascaded-attention-ctc",
@@ -12127,5 +12182,670 @@
  "verdict_multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer": {
   "M06": "standard",
   "rule": "design new in this population (0 of 7 prior systems that train a neural transducer also train it jointly with CTC), but the added CTC loss gains 0.2 points (AV and A) and 1.8 points (V) on LRS3-only training, one run per setting; not supported well enough to call ahead"
+ },
+ "inclusion_rule_can-dnns-learn-to-lipread-full-sentences": "Sentence-level lip-reading, VSR and AVSR decoders of the 633-study population of this topic table (versions merged by real title), plus the decoders the target cites that the population misses (Thangthai, Bear and Harvey 2017; the TCD-TIMIT corpus paper), dated against the target's first public version (arXiv:1805.11685 v1, 2018-05): prior before 2017-11, [concurrent] 2017-11 to 2018-11, [later] after 2018-11; year-only 2017 items dated by venue month. Each prior decoder is labelled by its sequence model: HMM family (GMM-HMM, coupled or multi-stream HMM, hybrid ANN/DNN-HMM, dynamic Bayesian network); neural model trained with CTC; attention encoder-decoder; joint CTC and attention; monotonic attention. Boundary: human perception or neuroscience studies, phonetic analyses without a decoder, reviews, corpus papers without a decoder of their own, enhancement, separation, synchronisation and keyword spotting, and isolated-word or phrase classifiers are excluded.",
+ "dated_counts_can-dnns-learn-to-lipread-full-sentences": {
+  "cutoff": "2018-05 (target first public, arXiv v1); prior before 2017-11; [concurrent] 2017-11 to 2018-11; [later] after 2018-11",
+  "population_unique": 633,
+  "keyword_population_status": {
+   "prior": 78,
+   "concurrent": 17,
+   "date_unresolved": 12,
+   "later": 526
+  },
+  "prior_decoders": 48,
+  "prior_design_labels": {
+   "HMM family (GMM-HMM, coupled or multi-stream HMM, hybrid ANN/DNN-HMM, dynamic Bayesian network)": 44,
+   "neural model trained with CTC": 3,
+   "attention encoder-decoder": 1,
+   "joint CTC and attention": 0,
+   "monotonic attention": 0
+  },
+  "prior": [
+   {
+    "pid": "arxiv-1609.01932",
+    "title": "A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "arxiv-1611.01599",
+    "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+    "design": "neural sequence model trained with CTC"
+   },
+   {
+    "pid": "arxiv-1611.02879",
+    "title": "Audio Visual Speech Recognition using Deep Recurrent Neural Networks (2016)",
+    "design": "neural sequence model trained with CTC"
+   },
+   {
+    "pid": "arxiv-1611.05358",
+    "title": "Lip Reading Sentences in the Wild",
+    "design": "attention encoder-decoder (sequence-to-sequence)"
+   },
+   {
+    "pid": "arxiv-1611.06986",
+    "title": "",
+    "design": "neural sequence model trained with CTC"
+   },
+   {
+    "pid": "arxiv-1704.08035",
+    "title": "Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading (ICCV 2011 stud",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "arxiv-1710.07161",
+    "title": "Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "arxiv-1710.07168",
+    "title": "Combining Multiple Views for Visual Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "conf-icphs2011-cai-visual-speech-recognition",
+    "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "doi-10.1016-j.imavis.2016.03.003",
+    "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "doi-10.1109-icip.2014.7025274",
+    "title": "Resolution Limits on Visual Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "doi-10.1109-tcyb.2013.2250954",
+    "title": "Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "doi-10.5220-0003731903220329",
+    "title": "Phoneme-to-Viseme Mapping for Visual Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-abdelaziz14_interspeech",
+    "title": "Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition Usin",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-chao16-spktarget",
+    "title": "Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-cisar04_interspeech",
+    "title": "3D lip-tracking for audio-visual speech recognition in real applications",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-cisar07-comb",
+    "title": "Development and Testing of New Combined Visual Speech Parameterization",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-dean07-mshmm",
+    "title": "Weighting and Normalisation of Synchronous HMMs for Audio-Visual Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-dupont98_icslp",
+    "title": "Using the multi-stream approach for continuous audio-visual speech recognition: experiment",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-gan07-af",
+    "title": "An Audio-Visual Speech Recognition Framework based on Articulatory Features",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-heckmann00_icslp",
+    "title": "Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recogniti",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-heckmann01-annhmm",
+    "title": "A hybrid ANN/HMM audio-visual speech recognition system",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-heckmann01_eurospeech",
+    "title": "Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-V",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-huang09b_combineddt",
+    "title": "Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognitio",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-hueber07_interspeech",
+    "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and L",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-hueber08b_phonerec",
+    "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interfac",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-karpov10",
+    "title": "",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-kolossa09_avsp",
+    "title": "",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-kolossa10-manychmm",
+    "title": "Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-lan09_avsp",
+    "title": "",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-lucey07-poseinv",
+    "title": "An Extended Pose-Invariant Lipreading System",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-lucey08-poseinv",
+    "title": "Continuous Pose-Invariant Lipreading",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-lucey08_avsp",
+    "title": "Patch-based analysis of visual speech from multiple views",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-marcheret04_interspeech",
+    "title": "Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-martinez04_interspeech",
+    "title": "Speech recognition using motion based lipreading",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-miao16-opendomain",
+    "title": "Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-ninomiya15-dbnf",
+    "title": "Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-potamianos01_eurospeech",
+    "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-wiggers02_icslp",
+    "title": "Medium vocabulary continuous audio-visual speech recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-yoshida10-twolayer",
+    "title": "Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Reco",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "openaccess_avsp_talle99",
+    "title": "AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "rs-19574628-saenko",
+    "title": "Multistream Articulatory Feature-Based Models for Visual Speech Recognition",
+    "design": "articulatory-feature dynamic Bayesian network (HMM family)"
+   },
+   {
+    "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+    "title": "Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recogn",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-abdelaziz17-turboav",
+    "title": "Turbo Decoders for Audio-visual Continuous Speech Recognition",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-tamura17_avsp",
+    "title": "",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "isca-thangthai17_interspeech",
+    "title": "Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "arxiv-1805.11688",
+    "title": "Towards Lipreading Sentences with Active Appearance Models",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   },
+   {
+    "pid": "arxiv-1805.02924",
+    "title": "Comparing phonemes and visemes with DNN-based lipreading",
+    "design": "HMM decoding (GMM-HMM, coupled or multi-stream HMM, or hybrid ANN/DNN-HMM)"
+   }
+  ],
+  "concurrent_decoders": 12,
+  "concurrent": [
+   {
+    "pid": "arxiv-1802.05521",
+    "title": "Deep Learning for Lip Reading using Audio-Visual Information for Urdu Language",
+    "design": "attention encoder-decoder and CTC named; word-level LRW and sentence experiments"
+   },
+   {
+    "pid": "arxiv-1803.04840",
+    "title": "Resource aware design of a deep convolutional-recurrent neural network for speech recognit",
+    "design": "CTC (TCD-TIMIT and others)"
+   },
+   {
+    "pid": "arxiv-1803.04988",
+    "title": "LCANet: End-to-End Lipreading with Cascaded Attention-CTC",
+    "design": "cascaded attention-CTC decoder (joint CTC and attention)"
+   },
+   {
+    "pid": "arxiv-1806.06053",
+    "title": "Deep Lip Reading: a comparison of models and an online application",
+    "design": "CTC and attention seq2seq trained separately and compared"
+   },
+   {
+    "pid": "arxiv-1807.05162",
+    "title": "Large-Scale Visual Speech Recognition",
+    "design": "CTC (phoneme) with WFST decoding"
+   },
+   {
+    "pid": "arxiv-1809.02108",
+    "title": "Deep Audio-Visual Speech Recognition",
+    "design": "CTC and attention seq2seq trained separately and compared"
+   },
+   {
+    "pid": "arxiv-1810.00108",
+    "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+    "design": "hybrid CTC/attention, joint training and decoding"
+   },
+   {
+    "pid": "arxiv-1810.06178",
+    "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+    "design": "CTC"
+   },
+   {
+    "pid": "arxiv-1811.05250",
+    "title": "Modality Attention for End-to-End Audio-visual Speech Recognition",
+    "design": "attention encoder-decoder (audio-visual)"
+   },
+   {
+    "pid": "isca-sari18-avicar",
+    "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+    "design": "HMM (Interspeech 2018)"
+   },
+   {
+    "pid": "isca-su18b-crossdomain",
+    "title": "Semi-supervised Cross-domain Visual Feature Learning for Audio-Visual Broadcast Speech Tra",
+    "design": "neural (Interspeech 2018)"
+   },
+   {
+    "pid": "isca-thangthai18-largevocab",
+    "title": "Building large-vocabulary speaker-independent lipreading systems",
+    "design": "HMM / DNN-HMM (Interspeech 2018)"
+   }
+  ],
+  "concurrent_with_joint_ctc_attention": [
+   "arxiv-1803.04988",
+   "arxiv-1810.00108"
+  ],
+  "concurrent_with_monotonic_attention": [],
+  "excluded": [
+   {
+    "pid": "arxiv-1704.08028",
+    "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Fe",
+    "reason": "dataset or database"
+   },
+   {
+    "pid": "arxiv-1709.00443",
+    "title": "End-to-End Multi-View Lipreading (Petridis & Pantic BMVC 2017)",
+    "reason": "phrase classifier (OuluVS2 ten phrases), no sentence decoder"
+   },
+   {
+    "pid": "arxiv-1710.01292",
+    "title": "Visual speech recognition: aligning terminologies for better understanding (mini review)",
+    "reason": "review report or chapter"
+   },
+   {
+    "pid": "doi-10.1037-pag0000094",
+    "title": "Lipreading and Audiovisual Speech Recognition across the Adult Lifespan: Implications for ",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.1044-1092-4388-2009-08-0137",
+    "title": "Lipreading, Processing Speed, and Working Memory in Younger and Older Adults",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.1044-1092-4388-2012-12-0039",
+    "title": "Speechreading Development in Deaf and Hearing Children: Introducing a New Test of Child Sp",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.1044-2015_jslhr-h-14-0360",
+    "title": "Effects of Context Type on Lipreading and Listening Performance and Implications for Sente",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.1109-icassp.2016.7472852",
+    "title": "Lipreading with Long Short-Term Memory",
+    "reason": "isolated-word classifier (GRID words), no sentence decoder"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0114439",
+    "title": "Nonnative Audiovisual Speech Perception in Noise: Dissociable Effects of the Speaker and L",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.1523-jneurosci.1950-09.2010",
+    "title": "Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2016.00679",
+    "title": "Visual Cortical Entrainment to Motion and Categorical Speech Features during Silent Liprea",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.3758-s13423-014-0774-3",
+    "title": "The self-advantage in visual speech processing enhances audiovisual speech recognition in ",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "doi-10.5772-36466",
+    "title": "Automatic Visual Speech Recognition",
+    "reason": "review report or chapter"
+   },
+   {
+    "pid": "doi-10.7888-juoeh.26.215",
+    "title": "Intermodal Timing Cues for Audio-Visual Speech Recognition",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "ioa-23430-lipread-f0",
+    "title": "",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "isca-abdelaziz13_interspeech",
+    "title": "Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visua",
+    "reason": "enhancement separation sync or keyword spotting"
+   },
+   {
+    "pid": "isca-gagne98_avsp",
+    "title": "Evaluation of a Visual-FM System to Enhance Speechreading",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "isca-huang09b_interspeech",
+    "title": "",
+    "reason": "version duplicate of isca-huang09b_combineddt"
+   },
+   {
+    "pid": "isca-kolossa12_avenh",
+    "title": "Inventory-Based Audio-Visual Speech Enhancement",
+    "reason": "enhancement separation sync or keyword spotting"
+   },
+   {
+    "pid": "isca-mahajan14b-elderlyav",
+    "title": "Does elderly speech recognition in noise benefit from spectral and visual cues?",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "isca-ouni07_avsp",
+    "title": "Arabic Pharyngeals in Visual Speech",
+    "reason": "phonetic or confusion analysis without decoder"
+   },
+   {
+    "pid": "isca-sakamoto07-timexp",
+    "title": "Effect of speed difference between time-expanded speech and talker's moving image on word ",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "isca-siciliano03_avsp",
+    "title": "Lipreadability of a Synthetic Talking Face in Normal Hearing and Hearing-Impaired Listener",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "isca-xue05_avsp",
+    "title": "Consonant confusion structure based on machine classification of visual features in contin",
+    "reason": "phonetic or confusion analysis without decoder"
+   },
+   {
+    "pid": "oa-W2884698322",
+    "title": "An Investigation of Involuntary Eye Blinks During Lipreading",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "oa-W3099202502",
+    "title": "Audio-visual speech recognition (JSALT 2000 summer workshop final report)",
+    "reason": "review report or chapter"
+   },
+   {
+    "pid": "pmc-2645675-lipbayes",
+    "title": "Lip-reading aids word recognition most in moderate noise: a Bayesian explanation using hig",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-3810281-talkerxmod",
+    "title": "Experience with a talker can transfer across modalities to facilitate",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-3837007-silentconn",
+    "title": "Effective Cerebral Connectivity during Silent Speech Reading Revealed by Functional Magnet",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-4303247-noawarn",
+    "title": "Lip reading without awareness",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-4900800-lipmeg",
+    "title": "Lip movements entrain the observers’ low-frequency brain oscillations to facilitate speech",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-5193434-avasynch",
+    "title": "Impact of Audio-Visual Asynchrony on Lip-Reading Effects -Neuromagnetic",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-5225113-visentrain",
+    "title": "Visual Cortical Entrainment to Motion and Categorical Speech Features",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-5703212-crossmask",
+    "title": "Cross-modal Informational Masking of Lipreading by Babble",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-5736322-lipreadchildren",
+    "title": "Lipreading in School-age Children: The Roles of Age, Hearing Status, and Cognitive Ability",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-pmc3155585",
+    "title": "Some normative data on lip-reading skills",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "aaai-29926-vishallu",
+    "title": "Visual Hallucination Elevates Speech Recognition",
+    "reason": "later: AAAI-24"
+   },
+   {
+    "pid": "doi-10.54105-ijdm.a1632.04010524",
+    "title": "",
+    "reason": "later: IJDM vol. 4 no. 1 (2024)"
+   },
+   {
+    "pid": "isca-abdelaziz17b_interspeech",
+    "title": "NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition",
+    "reason": "dataset or database"
+   },
+   {
+    "pid": "isca-narwekar17_prav",
+    "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+    "reason": "dataset or database"
+   },
+   {
+    "pid": "isca-wand17_dalip",
+    "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+    "reason": "isolated-word classifier (GRID words), no sentence decoder"
+   },
+   {
+    "pid": "pmc-4910521-lifespan",
+    "title": "Lipreading and Audiovisual Speech Recognition across the Adult Lifespan",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-5350153-vspitg",
+    "title": "Activation and Functional Connectivity of the Left Inferior Temporal Gyrus during Visual S",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "pmc-5371603-lipmanual",
+    "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from De",
+    "reason": "perception or neuroscience or human study"
+   },
+   {
+    "pid": "arxiv-1804.04121",
+    "title": "",
+    "reason": "enhancement separation sync or keyword spotting"
+   },
+   {
+    "pid": "arxiv-1805.02934",
+    "title": "Phoneme-to-viseme mappings: the good, the bad, and the ugly",
+    "reason": "[concurrent] phoneme-to-viseme mapping comparison with HMM recognisers (Speech Communication, 2017-12)"
+   },
+   {
+    "pid": "arxiv-1805.11685",
+    "title": "Can DNNs Learn to Lipread Full Sentences?",
+    "reason": "target"
+   },
+   {
+    "pid": "arxiv-1807-08469-zeroshotkws",
+    "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+    "reason": "enhancement separation sync or keyword spotting"
+   },
+   {
+    "pid": "arxiv-1809.00496",
+    "title": "LRS3-TED: a large-scale dataset for visual speech recognition",
+    "reason": "dataset or database"
+   },
+   {
+    "pid": "arxiv-1809.08001",
+    "title": "Perfect match: Improved cross-modal embeddings for audio-visual synchronisation",
+    "reason": "enhancement separation sync or keyword spotting"
+   },
+   {
+    "pid": "arxiv-1810.06990",
+    "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+    "reason": "dataset or database"
+   },
+   {
+    "pid": "doi-10.1109-tmm.2015.2407694",
+    "title": "TCD-TIMIT: An Audio-Visual Corpus of Continuous Speech",
+    "reason": "corpus paper (TCD-TIMIT, cited by the target as [1]; no source text in the collection)"
+   }
+  ],
+  "added_outside_keyword_population": {
+   "arxiv-1805.02924": "cited by the target as [4]; BMVC 2017 workshop (September), dated prior"
+  },
+  "tier": "pattern match population (main text, reference lists removed), each prior study given one design label"
+ },
+ "usual_approach_can-dnns-learn-to-lipread-full-sentences": {
+  "design": "HMM-family sequence decoding (including hybrid DNN-HMM)",
+  "n": 44,
+  "tier": "pattern match (unique studies, one design label per study)",
+  "population_unique": 48,
+  "pids": [
+   "isca-thangthai17_interspeech",
+   "arxiv-1805.02924",
+   "arxiv-1805.11688",
+   "arxiv-1710.07161",
+   "isca-potamianos01_eurospeech"
+  ],
+  "note": "44 of 48 prior sentence-level decoders use HMM-family decoding; 3 train a neural model with CTC (arxiv-1611.01599, arxiv-1611.02879, arxiv-1611.06986); 1 uses an attention encoder-decoder (arxiv-1611.05358); none combines CTC with attention or uses monotonic attention"
+ },
+ "state_of_the_art_can-dnns-learn-to-lipread-full-sentences": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 visual-only WER, hybrid CTC/attention (USR 2.0 Huge)",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "matched_condition": "TCD-TIMIT speaker-dependent 12-viseme accuracy: no later study in the population reports it; the target (66.27%) remains the latest value; later TCD-TIMIT studies report character error rates (arxiv-2004.08250) or viseme error rates under other training data (arxiv-2207.11094)",
+  "prior_best_matched": {
+   "pid": "arxiv-1805.02924",
+   "value": 46.61,
+   "unit": "% viseme accuracy",
+   "condition": "speaker dependent, Eigenlips + CD-DNN-HMM, no dictionary or language model"
+  }
+ },
+ "recall_check_can-dnns-learn-to-lipread-full-sentences": {
+  "scope": "every study in the collection with text, first public before 2017-11, whose main text names lip reading, visual speech recognition, speechreading or audio-visual speech recognition",
+  "scanned": 804,
+  "regex": {
+   "monotonic": "monotonic(ally)? attention|hard monotonic|online (and )?monotonic",
+   "joint_ctc_att": "joint ctc|hybrid ctc|ctc[- /]attention|attention[- /]ctc|ctc[- ]seq2seq|joint ctc[- ]sequence"
+  },
+  "hits": {
+   "monotonic": [],
+   "joint_ctc_att": [
+    "arxiv-1710.11201"
+   ]
+  },
+  "decisions": {
+   "arxiv-1710.11201": "mention only: reference-list citation of an audio ASR paper; no lip-reading decoder with a joint objective",
+   "arxiv-1611.05358": "proposes a monotonic constraint and an online decoder as future work (Sec. 8, wording \"monotonicity\", outside the regex); no implementation"
+  },
+  "real_hits": 0,
+  "matching_passages_read": true
+ },
+ "known_item_recall_can-dnns-learn-to-lipread-full-sentences": {
+  "seeds": [
+   "arxiv-1611.01599",
+   "arxiv-1611.05358",
+   "arxiv-1805.11688",
+   "isca-thangthai17_interspeech",
+   "arxiv-1805.02924"
+  ],
+  "seed_rule": "sentence-level decoders cited by the target and present in the collection",
+  "found": 4,
+  "recall": 0.8,
+  "missed": [
+   "arxiv-1805.02924"
+  ]
+ },
+ "verdict_can-dnns-learn-to-lipread-full-sentences": {
+  "slot": "M06",
+  "verdict": "standard",
+  "basis": "highest reported speaker-dependent TCD-TIMIT viseme accuracy (66.27% vs 46.61%), but the comparator scores 13 Neti units on its 1,736-utterance list while the paper uses its own 12-class map with SA sentences removed; the attention encoder-decoder already existed (arxiv-1611.05358); monotonic attention and the joint CTC term, absent from the 48 prior decoders, raised no accuracy"
  }
 }
