@@ -1,0 +1,12 @@
+{
+ "short": "No matched earlier result; its F0 error was later halved with 12 times more data. First recurrent EMA-to-speech mapping with excitation predicted from EMA; equal naturalness unproven.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "EMA-to-speech on MNGU0, one male speaker: mel-cepstral distortion, power, voicing and F0 errors of features predicted from EMA alone",
+  "paper": "MCD 3.09 dB, F0 RMSE 22.76 Hz, voicing error 20.29%, power RMSE 0.560, with 100 training and 20 test utterances [@liu2016articulatory]",
+  "prior_best": null,
+  "today": "F0 RMSE 10.49 Hz and voicing error 10.32% with a bidirectional LSTM on the standard MNGU0 split, 1208 training sentences [@taguchi2018articulatory] (later); EMA-to-speech intelligibility 18.5% listener WER with recorded F0 [@wu2022deep] (later)",
+  "basis": "No earlier study reported these errors on the target's 100-utterance subset, and earlier EMA decoders copied F0 from the recording, so no prior value shares the measure."
+ },
+ "position": "No earlier study reported spectral or excitation errors on this paper's 100-utterance MNGU0 training subset, so its 3.09 dB mel-cepstral distortion and 22.76 Hz F0 error [@liu2016articulatory] share no measure with prior work; today a bidirectional LSTM reaches 10.49 Hz F0 error and 10.32% voicing error on the standard MNGU0 split against this paper's 22.76 Hz and 20.29%, but with 1208 rather than 100 training sentences [@taguchi2018articulatory]. Two components are ahead by design: none of 32 earlier decoders that synthesize speech from a measured non-acoustic signal uses a recurrent mapping (M06), and none predicts F0 from EMA or feeds predicted spectra into the excitation predictor (M08, Appendix). The cascade is the weaker contribution: it helps the frame-wise network most and the LSTM's F0 hardly at all (Tables 4-5). The strongest overreach is the claim that predicted excitation is as natural as the recorded one, which rests on a non-significant preference test (p = 0.0735, Table 6), and all EMA comes from normal reading, so silent use (Sec. 1) is untested."
+}
