@@ -1,0 +1,12 @@
+{
+ "short": "One-shot lip reading for an ALS patient reached 83.2% top-5 on 200 words, with no shared benchmark; one-shot and generated-clip enrolment predate it, and some test labels came from model output.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "one-shot recognition of a speech-impaired user's own word vocabulary from lip video (200 words mouthed by one ALS patient, one real clip per word), top-5 and top-1 accuracy",
+  "paper": "83.2% top-5, 68.1% top-1 (LRwP backbone, Variational Encoders with augmentation, Table 2)",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier or later study reports this patient set or protocol; the nearest earlier one-shot lip-reading figure is 43.8% top-1 error on 150 unseen LRW words [@stafylakis2018embeddings] and the nearest later one 81.7% one-shot on 30 silent commands from healthy users [@su2023liplearner], both on other words, speakers and protocols."
+ },
+ "position": "The headline, 83.2% top-5 and 68.1% top-1 on 200 words mouthed by one ALS patient with one real clip per word [@sen2021oneshot], shares no measure with earlier work: the nearest earlier one-shot lip-reading result is a 43.8% top-1 error on 150 LRW words held out of training [@stafylakis2018embeddings], and the nearest later one is 81.7% one-shot accuracy on 30 silent commands from healthy users [@su2023liplearner], each on other words, speakers and protocols. The training recipe (M03) is standard: lip clips generated from text-to-speech audio for words with no recorded example [@kumar2020harnessing] and one-shot enrolment of unseen words [@stafylakis2018embeddings] both predate it and neither is cited, so the claim to be the first to propose one-shot lipreading (Sec. 1) does not hold. What is new, generating the clips over the user's own unlabelled footage and the Variational Encoders loss, is never isolated against those priors. The generated clips carry most of the measured gain (five-speaker top-1 from 33.0% to 42.6%), while the Variational Encoders add 2.8 top-1 points over plain classification once augmentation is on, lose on two of five speakers and rest on one run each (Table 2)<!--calc-->. The abstract's \"comparable methods\" at 62.6% are the authors' own baseline without generated data, and 120 of the 320 patient test clips were labelled by a helper picking among words that a deployed model displayed (Sec. 3), a procedure that favours the top-5 metric it reports."
+}
