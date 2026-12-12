@@ -1,0 +1,45 @@
+{
+ "target": "pmc-5906041-kennedy",
+ "all_pids": [
+  "pmc-5906041-kennedy",
+  "doi-10.1109-tnsre.2018.2808425"
+ ],
+ "first_public": "2018-02",
+ "window": "prior before 2017-08; concurrent 2017-08 to 2018-08; later after 2018-08",
+ "changed": [
+  "M06",
+  "M09"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "cued limb motor imagery calibration, stimuli in the group's feedback modality",
+  "M02": "cue-locked calibration trials",
+  "M03": "Kalman filter refit each session (lineage: Guenther et al. 2009)",
+  "M04": "limb motor imagery mapped to three vowels",
+  "M05": "64-channel active scalp EEG at 256 Hz",
+  "M07": "none",
+  "M08": "two-formant vowel audio and formant-plane cursor",
+  "M10": "none",
+  "M11": "target vowel centres, regions from an external vowel corpus",
+  "M12": "trial-level mixed models, groups of 5, 6 and 5",
+  "M13": "lab, healthy adults new to BCIs"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "causal-closed-loop-speech-synthesis",
+   "reuse": "components/M06/causal-closed-loop-speech-synthesis.json (append slug-suffixed keys only)",
+   "inclusion_rule": "Studies that synthesize speech acoustics from a non-acoustic signal online, in real time, with the audio played back to the user, plus offline studies simulating causal frame-level inference; excluded: offline acausal reconstruction, text decoding read out by text-to-speech, acoustic input; versions once. Boundary: hand-gesture synthesizers (no physiological signal) are named as deciding priors outside the rule; studies the target cites outside the collection are screened by the same rule.",
+   "design_compared": "signal that drives the loop (intracortical, articulography, surface EMG, scalp EEG)",
+   "metric": "vowel hit rate or accuracy; listener WER for later systems"
+  },
+  {
+   "slot": "M09",
+   "topic": "closed-loop-synthesis-feedback-modality",
+   "inclusion_rule": "Same closed-loop synthesis population (prior before 2017-08); designs: auditory only, auditory plus cursor, comparison of feedback conditions, visual-only arm. Boundary: non-speech continuous-control BCIs with sound feedback are named precedents outside the population.",
+   "pattern": "synthesizer terms with real-time, closed-loop, online or feedback terms in the study record; main-text feedback-modality terms",
+   "design_compared": "feedback modality arms",
+   "metric": "percentage of vowel targets reached by group"
+  }
+ ]
+}
