@@ -1516,7 +1516,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lipreading-feature-comparison-protocol.csv`](lipreading-feature-comparison-protocol.csv) (7345 slot-filled, 975 pattern match, usual design in 3, 0 read in full)
 - Inclusion rule: The same population of 138 earlier lip-reading decoders, labelled by whether the study's own experiment compares two or more visual feature types inside one recognizer on one training and test split. Boundary: comparisons that set the study's numbers beside other papers' results do not count; comparisons only cited in related work do not count. Keyword matches for a feature comparison (33 of 138) are an upper bound; the three studies named are checked.
-- Used in: [A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms](../../reviews/a-three-dimensional-approach-to-visual-speech-recognition-using-discrete-cosine-transforms/)
+- Used in: [A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms](../../reviews/a-three-dimensional-approach-to-visual-speech-recognition-using-discrete-cosine-transforms/), [Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition](../../reviews/recognition-of-isolated-words-using-zernike-and-mfcc-features-for-audio-visual-speech-recognition/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
