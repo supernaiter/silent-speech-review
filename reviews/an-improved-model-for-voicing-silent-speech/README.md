@@ -137,12 +137,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
+- [A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient](../a-novel-silent-speech-recognition-approach-based-on-parallel-inception-convolutional-neural-network/) (2022). New best on its own 101-class corpus (90.76% vs the group's 88.44% of 2021), but PICNN and MFSC were already in that paper, the speech is voiced and the pooled split is not cross-subject.
 - [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/) (2022). Duration-regulated seq2seq with toneme loss voices silent Mandarin EMG; gains rest on the auxiliary loss, not the architecture, and prompt grouping in the utterance split is unreported.
 - [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest is behind per-speaker sEMG evaluation.
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer extends a 2016 DTW recipe; the open corpus scored by WER became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
 - [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
 - [Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network](../multiclass-classification-of-imagined-speech-eeg-using-noise-assisted-multivariate-empirical-mode-de/) (2023). No matched comparison: 73.09% on five imagined vowels plus rest has no rival on its data; its multivariate EMD and multi-scale CNN came earlier, and no control isolates either gain.
-- [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/) (2024). Standard throughout: the LLM merge of ten seeded EMG decoders follows acoustic N-best LLM correction; crossCon and LibriSpeech gains are validation-only. Headline 12.2% is a selected ensemble.
 
 ---
 

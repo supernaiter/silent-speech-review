@@ -1,0 +1,12 @@
+{
+ "short": "New best on its own 101-class corpus (90.76% vs the group's 88.44% of 2021), but PICNN and MFSC were already in that paper, the speech is voiced and the pooled split is not cross-subject.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "closed-set classification of about 100 Mandarin daily-demand phrases from six facial and neck surface-EMG channels, PICNN with MFSC",
+  "paper": "90.76% accuracy, 101 classes (100 phrases in a low voice plus a rest class), 28 subjects pooled, one shuffled 80/20 split",
+  "prior_best": "88.44% for PICNN with MFSC on the same group's 100-class daily-demand corpus [@wu2021picnn]",
+  "today": "no later result on this pooled 100-class low-voice condition; per-subject results on other vocabularies reach 95.2% on 96 words with EMG and IMU [@shafiq2024fusion]",
+  "basis": "Same pipeline and corpus design from the same group; the 2021 subject count and split are not stated in its abstract. Other groups' results (92.64% on 110 silent ASL-list words, one LDA model, tenfold cross-validation [@wang2021allweather]) differ in language, articulation mode, speaker pooling and protocol and are context only."
+ },
+ "position": "At publication the paper's 90.76% on 101 classes (low-voiced Mandarin phrases plus a rest class, 28 subjects pooled, one shuffled 80/20 split) [@wu2022picnn] was a new best on its own task, 2.32 points above the 88.44% the same group reported in 2021 for PICNN with MFSC on a 100-class daily-demand corpus [@wu2021picnn] (subject count and split unstated); later figures such as 95.2% on 96 words [@shafiq2024fusion] use per-subject models. The decoder (M06) is standard: PICNN, log MFSC on sEMG and the 100-class corpus were all in that 2021 paper [@wu2021picnn]. MFSC beats MFCC by 6.4 to 8.4 points in every network, PICNN beats Inception by 0.96 points on one split. The authors state the pooled shuffle (Sec. 4.3, Sec. 5.2) but call it cross-subject, though every test subject is in training; fine-tuning on four new subjects (M03), standard since 2008 [@wand2008speakeradaptive], is shown only in Fig. 6. Nor is it silent speech: subjects speak in a low voice (Sec. 2.2)."
+}
