@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check that every notes.json quote occurs in its paper's source text (whitespace/case/hyphenation normalized).
-Usage: verify_quotes.py notes.json [--wiki WIKI] [--code-dir DIR] [--drop]   (--wiki defaults to $WIKI_DIR)
+Usage: verify_quotes.py notes.json --wiki WIKI [--code-dir DIR] [--drop]
 Entries from figures/PDF-only or code are checked against --code-dir files when loc looks like a path; else reported as 'unchecked'.
 Exit 1 if any checkable quote is missing. --drop writes notes.json without the failing entries (backup notes.json.bak)."""
 import argparse, json, re, os, glob, shutil, sys
@@ -9,7 +9,7 @@ def norm(s):
     s = re.sub(r'[‐-―−]', '-', s)
     s = re.sub(r'[‘’“”"\'`]', '', s)
     return re.sub(r'\s+', ' ', s).strip().lower()
-ap = argparse.ArgumentParser(); ap.add_argument('notes'); ap.add_argument('--wiki', default=os.environ.get('WIKI_DIR'), required=not os.environ.get('WIKI_DIR'), help='wiki clone (default: $WIKI_DIR)')
+ap = argparse.ArgumentParser(); ap.add_argument('notes'); ap.add_argument('--wiki', required=True)
 ap.add_argument('--code-dir'); ap.add_argument('--drop', action='store_true'); a = ap.parse_args()
 n = json.load(open(a.notes)); cache = {}; bad = []; unchecked = 0; ok = 0
 code = ''

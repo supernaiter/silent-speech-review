@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Make a compact copy of a review for the evaluator model (a separate model from the writer).
+"""Make a compact copy of a review for the evaluator (ChatGPT chat).
 
 usage: compact_for_chat.py REVIEW.md OUT.md [--claims claims.md] [--short]
 
-Default: the whole review incl. Questions and Appendix, the References list, then the full claim table (claims
-not cut). In an audit of 971 evaluator fixes, 13 of the 81 wrong ones came from claim rows pointing at removed
-sections and 28 from cut claims or quotes. --short restores the old copy (no Questions/Appendix, claims cut to
-12 words).
+Default (Opus evaluation copy, 2026-11-23): the whole review incl. Questions and Appendix, the References list,
+then the full claim table (claims not cut). 13 of 81 wrong evaluator fixes came from claim rows pointing at the
+removed sections, 28 from cut claims/quotes. --short restores the old chat copy (no Questions/Appendix, claims
+cut to 12 words).
 Strips anchors, [[n]](#ref-n) -> [n], drops [review] and wiki links, unwraps other links.
 """
 import re, sys
