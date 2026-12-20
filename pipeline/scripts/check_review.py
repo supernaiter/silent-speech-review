@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical quality gates for a component review (English format, see pipeline/SKILL.md step 5). Exit 1 on FAIL.
+"""Mechanical quality gates for a component review (English format, review-format.md 2026-11-14). Exit 1 on FAIL.
 
   check_review.py --md SLUG.md --json SLUG.json --slots SLUG.slots.json --bib SLUG.bib --notes notes.json \
       [--audit T1.audit.json T2.audit.json ...] [--verdict verdict.json] [--wiki WIKI] \
@@ -75,7 +75,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for x in ('--md', '--json', '--slots', '--bib'):
         p.add_argument(x, required=True)
-    p.add_argument('--audit', nargs='*', default=[]); p.add_argument('--wiki', default=os.environ.get('WIKI_DIR'), help='wiki clone (default: $WIKI_DIR)')
+    p.add_argument('--audit', nargs='*', default=[]); p.add_argument('--wiki')
     p.add_argument('--min-chars', type=int, default=2500); p.add_argument('--max-chars', type=int, default=7000)
     p.add_argument('--notes', required=True, help='notes.json from the reader')
     p.add_argument('--verdict'); p.add_argument('--max-read', type=int, default=8)
@@ -110,7 +110,7 @@ def main():
             fails.append('exactly one bibliographic line must follow the title before the first heading (found %d non-empty lines)' % len(rest))
         if rest:
             b = rest[0][1]
-            if not re.search(r'\b(?:19|20)\d\d\b', b) or not re.search(r'doi\.org/|arxiv\.org/abs/', b):
+            if not re.search(r'\b(?:19|20)\d\d\b', b) or not re.search(r'doi\.org/|arxiv\.org/abs/|isca-archive\.org/|proceedings\.mlr\.press/|icml\.cc/|aclanthology\.org/|urn\.fi/|hdl\.handle\.net/|hal\.science/|hal\.archives-ouvertes\.fr/', b):
                 fails.append('line %d: bibliographic line needs a year and a DOI or arXiv link' % (rest[0][0] + 1))
     if re.search(r'\*\*\s*Status\s*\*\*|^\s*Status\s*:', md, re.M | re.I):
         fails.append('a Status line is present (not allowed)')
@@ -272,7 +272,7 @@ def main():
     refpids = set()
     for r in J.get('references', []):
         x = r.get('pid')
-        refpids.update(x if isinstance(x, list) else [x] if x else [])
+        refpids.update(x if isinstance(x, list) else [y.strip() for y in x.split(';') if y.strip()] if x else [])
     def ledger_counts(au):
         c = au.get('counts') or {}
         ua = au.get('usual_approach') or {}
@@ -433,7 +433,7 @@ def main():
     if nchar < a.min_chars or nchar > a.max_chars:
         fails.append('body (first heading to Appendix) is %d characters (allowed %d-%d)' % (nchar, a.min_chars, a.max_chars))
 
-    # --- overreach (audit of 971 evaluator fixes: 60 overreach + 52 absence/novelty fixes): absolute wording needs a
+    # --- overreach (2026-11-23 triage mining: 60 overreach + 52 absence/novelty fixes): absolute wording needs a
     # citation, a paper location, an Appendix number or "(inference)" in the same sentence
     for i, l in enumerate(lines[:ref_i]):
         if i <= first_h2 - 1 or (ti2 is not None and ti2 <= i < tj2) or l.startswith('#') or l.startswith('|'):

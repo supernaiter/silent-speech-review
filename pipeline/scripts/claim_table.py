@@ -9,8 +9,8 @@ Columns: No | Section | Claim | Cited ref | Location | Notes entry | Quote
 - Cited ref: [n] with the short citation from SLUG.refs.json.
 - Location: section / Table / Fig. / Eq. / p. given in the sentence.
 - Notes entry, Quote: pre-filled with candidate notes.json entries whose numbers match the claim's numbers
-  (marked "?"); the claim-table pass (reader model) confirms or corrects each mapping from notes.json only.
-The filled table goes to the evaluator model with the compact review (compact_for_chat.py --claims).
+  (marked "?"); the claim-table pass (sonnet) confirms or corrects each mapping from notes.json only.
+The filled table goes to the evaluator (ChatGPT with the compact review, or the sonnet fallback alone).
 """
 import argparse, json, re
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a one-line-per-paper index of the wiki (run once per wiki commit), or print slot fill rates.
 
-  wiki_index.py build [--wiki WIKI] --out index.jsonl    # --wiki defaults to $WIKI_DIR; also writes index.jsonl.meta.json (commit SHA, counts)
+  wiki_index.py build --wiki WIKI --out index.jsonl      # also writes index.jsonl.meta.json (commit SHA, counts)
   wiki_index.py fill  --index index.jsonl                # M01-M13 fill rates, folders and unique papers
 
 Each row: id, key (version-dedup key), title, year, doi, arxiv, modalities, has_text,
@@ -113,7 +113,7 @@ def fill(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
-    b = sub.add_parser('build'); b.add_argument('--wiki', default=os.environ.get('WIKI_DIR'), required=not os.environ.get('WIKI_DIR'), help='wiki clone (default: $WIKI_DIR)'); b.add_argument('--out', required=True)
+    b = sub.add_parser('build'); b.add_argument('--wiki', required=True); b.add_argument('--out', required=True)
     f = sub.add_parser('fill'); f.add_argument('--index', required=True)
     a = p.parse_args()
     build(a) if a.cmd == 'build' else fill(a)

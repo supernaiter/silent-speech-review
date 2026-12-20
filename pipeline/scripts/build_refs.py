@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Number the citations of a draft and build the reference list, the .bib and the references JSON.
 
-  build_refs.py --draft draft.md --refs refs.json --slug SLUG --out-dir DIR --target-date YYYY-MM \
+  build_refs.py --draft draft.md --refs refs.json --slug SLUG --out-dir DIR --target-date 2026-02-06 \
       [--wiki WIKI] [--reviews-jsonl silent-speech-review/data/reviews.jsonl] \
       [--wiki-url URL_PREFIX] [--review-url URL_PREFIX]
 
@@ -110,7 +110,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for x in ('--draft', '--refs', '--slug', '--out-dir', '--target-date'):
         p.add_argument(x, required=True)
-    p.add_argument('--wiki', default=os.environ.get('WIKI_DIR'), help='wiki clone (default: $WIKI_DIR)'); p.add_argument('--reviews-jsonl')
+    p.add_argument('--wiki'); p.add_argument('--reviews-jsonl')
     p.add_argument('--wiki-url', default=WIKI_URL); p.add_argument('--review-url', default=REVIEW_URL)
     a = p.parse_args()
     refs = {r['key']: r for r in json.load(open(a.refs))}
