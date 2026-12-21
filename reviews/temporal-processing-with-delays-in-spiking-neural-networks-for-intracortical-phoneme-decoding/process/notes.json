@@ -1,0 +1,377 @@
+{
+ "target": {
+  "pid": "arxiv-2612.23091",
+  "title": "Temporal Processing with Delays in Spiking Neural Networks for Intracortical Phoneme Decoding",
+  "first_public": "2026-12-14",
+  "authors": [
+   "Wisniewska, Aleksandra",
+   "Kim, Jun-Young",
+   "Lee, Seo-Hyun",
+   "Lee, Seong-Whan"
+  ],
+  "venue": "arXiv",
+  "version": "v1"
+ },
+ "entries": [
+  {
+   "id": "p1",
+   "paper": "openreview-aMneDSPCzZ",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "The official abstract reports lower PER under three parameter budgets with fixed delays.",
+   "quote": "fixed delays consistently improve phoneme error rate",
+   "loc": "Abstract",
+   "value": null,
+   "unit": null,
+   "condition": "Single fixed delay per directed connection"
+  },
+  {
+   "id": "p2",
+   "paper": "openreview-aMneDSPCzZ",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Prior work analyzed phoneme probabilities around estimated boundaries and suggested reduced local uncertainty with delays.",
+   "quote": "reduces local uncertainty around phoneme transitions",
+   "loc": "Abstract",
+   "value": null,
+   "unit": null,
+   "condition": "Estimated phoneme boundaries"
+  },
+  {
+   "id": "t1",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Three attempted-speech datasets contain intracortical recordings from T12, T15, and T17.",
+   "quote": "",
+   "loc": "II.A",
+   "value": [
+    24,
+    45,
+    9
+   ],
+   "unit": "recording sessions",
+   "condition": "T12, T15, T17 respectively",
+   "quote_sha1": "be3647c691840015b689f6c4c910962bea3ef7a3"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "number",
+   "slot": "M05",
+   "text": "Threshold crossings and spike-band power are extracted in 20-ms bins, yielding 512-dimensional feature vectors.",
+   "quote": "",
+   "loc": "II.A",
+   "value": {
+    "bin": 20,
+    "dimensions": 512
+   },
+   "unit": "ms and features",
+   "condition": "Preprocessing follows original dataset studies",
+   "quote_sha1": "b937df3add9329e702d099454f15a5ed6336e5ad"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Residual LIF spiking blocks process temporally patched inputs. Enabled delays are fixed per connection and sampled uniformly from a predefined set.",
+   "quote": "each connection a fixed delay sampled uniformly",
+   "loc": "II.B",
+   "value": null,
+   "unit": null,
+   "condition": "Delay-enabled SNN"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M02",
+   "text": "The phoneme readout is trained with CTC using sequence labels without frame-wise annotations.",
+   "quote": "",
+   "loc": "I. Introduction",
+   "value": null,
+   "unit": null,
+   "condition": "Weak sequence supervision",
+   "quote_sha1": "598139d7951e1060f0c04e77a2de156393c04f15"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Maximum lag in T12/T15/T17 was 6/7/4 steps. T15 reused the earlier 2M configuration. T12 and T17 were tuned independently with Optuna.",
+   "quote": "",
+   "loc": "II.B, Table I",
+   "value": {
+    "T12": 6,
+    "T15": 7,
+    "T17": 4
+   },
+   "unit": "steps",
+   "condition": "Validation PER lag ablation; T15 uses prior hyperparameters",
+   "quote_sha1": "a780566dc1015f046a61a592a29421e80c512d33"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Five-fold evaluation partitions trials within sessions at 3:1:1 for training, validation, and testing. PER pools sessions per participant and fold.",
+   "quote": "five-fold, session-stratified evaluation, partitioning trials within each session",
+   "loc": "II.C",
+   "value": 5,
+   "unit": "folds",
+   "condition": "Rotating test partition; session-specific affine transformations"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "T12 mean PER is 0.3129 with delays and 0.3749 without delays, a 16.5% relative reduction.",
+   "quote": "0.3129, compared with 0.3749 without delays",
+   "loc": "III, Table II",
+   "value": {
+    "delay_mean": 0.3129,
+    "delay_sd": 0.0129,
+    "no_delay_mean": 0.3749,
+    "no_delay_sd": 0.001,
+    "relative_reduction": 16.5
+   },
+   "unit": "PER fraction and percent reduction",
+   "condition": "T12, 24 sessions, mean ± SD across five folds"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "T15 mean PER is 0.1235 with delays and 0.1700 without delays, a 27.4% relative reduction.",
+   "quote": "PER decreases from 0.1700 to 0.1235",
+   "loc": "III. Results and Discussion, Table II",
+   "value": {
+    "delay_mean": 0.1235,
+    "delay_sd": 0.0037,
+    "no_delay_mean": 0.17,
+    "no_delay_sd": 0.0047,
+    "relative_reduction": 27.4
+   },
+   "unit": "PER fraction and percent reduction",
+   "condition": "T15, 45 sessions, mean ± SD across five folds"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "T17 mean PER is 0.6570 with delays and 0.7290 without delays, a 9.9% relative reduction.",
+   "quote": "PER decreases from 0.1700 to 0.1235, while on T17, it decreases from 0.7290 to 0.6570",
+   "loc": "III. Results and Discussion, Table II",
+   "value": {
+    "delay_mean": 0.657,
+    "delay_sd": 0.0044,
+    "no_delay_mean": 0.729,
+    "no_delay_sd": 0.002,
+    "relative_reduction": 9.9
+   },
+   "unit": "PER fraction and percent reduction",
+   "condition": "T17, 9 sessions, mean ± SD across five folds"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "History probes use ridge regression on frozen representations before the first and after the final block. Incremental held-out R² compares a recent-two-frame baseline with a probe also using hidden representations.",
+   "quote": "A baseline probe uses the two most recent neural frames",
+   "loc": "II.C, Fig. 3A",
+   "value": 80,
+   "unit": "ms lag increments",
+   "condition": "Identical trial-disjoint test samples across models; trial-level bootstrap 95% CIs"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Delayed SNN representations show greater recoverability of past neural activity across participants. Peak lag and decline vary across datasets.",
+   "quote": "greater recoverability of past neural activity across all three participants",
+   "loc": "III.A, Fig. 3A",
+   "value": null,
+   "unit": "incremental R²",
+   "condition": "Frozen linear history probes"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Phoneme probe alignment uses each model's transcript-conditioned CTC forward–backward posterior emission centers. Linear probes predict identity from final-block representations. Phoneme probes use five session-disjoint folds.",
+   "quote": "aligned to its model-specific emission center",
+   "loc": "II.C, Fig. 3B",
+   "value": {
+    "start": -800,
+    "end": 400,
+    "step": 80
+   },
+   "unit": "ms relative to estimated emission",
+   "condition": "Five-fold session-disjoint probe cross-validation; equal averaging across phonemes and sessions"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Delayed models show higher mean pre-emission phoneme decoding accuracy for all three participants. T17 exhibits greater variability.",
+   "quote": "higher for SNNs with delays for all three participants",
+   "loc": "III.B, Fig. 3B",
+   "value": null,
+   "unit": "phoneme decoding accuracy",
+   "condition": "Model-specific estimated CTC emission times"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Delay and no-delay configurations share an underlying architecture and comparable parameter budgets, but validation-selected patch sizes and LIF time constants can differ. Mechanistic interpretations remain hypotheses.",
+   "quote": "while allowing differences in hyperparameters selected through validation",
+   "loc": "II.B and Table I",
+   "value": 1.6,
+   "unit": "million parameters",
+   "condition": "Table I counts exclude session-specific transformations"
+  },
+  {
+   "id": "b1",
+   "paper": "arxiv-2511.21740",
+   "role": "prior",
+   "slot": "M06",
+   "kind": "claim",
+   "text": "Validation phoneme error rates for BIT-All are 14.39% and 7.12%.",
+   "loc": "Table 4, attempted speech, T12 and T15",
+   "quote": "BIT-All 14.39% 7.12%"
+  },
+  {
+   "id": "b2",
+   "paper": "arxiv-2511.21740",
+   "role": "prior",
+   "slot": "M06",
+   "kind": "claim",
+   "text": "Transformer uses cross-species pretraining.",
+   "loc": "Neural encoder baselines, BIT-All",
+   "quote": "Transformer pretrained on human + monkey data"
+  },
+  {
+   "id": "g1",
+   "paper": "arxiv-2406.11568",
+   "role": "prior",
+   "slot": "M06",
+   "kind": "claim",
+   "text": "Five-layer gated recurrent unit feature extractor.",
+   "loc": "Section 3.2",
+   "quote": "5-layer GRU network"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "The authors explicitly adopt the architecture from reference 14.",
+   "quote": "We adopt a previously proposed SNN architecture",
+   "loc": "II.B, citing reference 14"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "Fold means and spread.",
+   "quote": "Results report the mean ± SD across folds",
+   "loc": "II.C"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "T12 baseline patch 200 ms.",
+   "quote": "T12 No delay 1.6 10/200 4/80 5.229 0",
+   "loc": "Table I, patch, stride and membrane time constant"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "T12 delayed patch 80 ms.",
+   "quote": "Delay 1.6 4/80 4/80 1.216 0–6/480",
+   "loc": "Table I, T12 delayed row"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "T15 settings inherited.",
+   "quote": "For T15, we adopt the hyperparameters reported",
+   "loc": "II.B, T15, reference 14"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "The representation is frozen.",
+   "quote": "probes to reconstruct past neural activity from frozen SNN representations",
+   "loc": "II.C"
+  },
+  {
+   "id": "b3",
+   "paper": "arxiv-2511.21740",
+   "role": "prior",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "Both attempted speech columns are validation results.",
+   "quote": "The metrics shown are the validation PER",
+   "loc": "Table 4 caption"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2612.23091",
+   "role": "target",
+   "slot": "M06",
+   "kind": "condition",
+   "text": "The transcript informs each center.",
+   "quote": "estimated from transcript-conditioned CTC forward–backward posteriors",
+   "loc": "II.C"
+  }
+ ],
+ "questions": [
+  "How much of the earlier neural signal remains readable in the current decoder state, and when can a linear probe read out phoneme identity relative to each model's own CTC emission?",
+  "Train paired delay and no-delay models with matched patch size, stride, LIF time constant, capacity and training budget across multiple seeds. Evaluate on held-out sessions using a shared independently specified alignment reference. Compare pre-reference phoneme accuracy and incremental history ΔR² using identical samples, trial- or session-level uncertainty estimates and corrected time-resolved comparisons. Test their association across held-out sessions while accounting for participant and baseline decoding difficulty."
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
