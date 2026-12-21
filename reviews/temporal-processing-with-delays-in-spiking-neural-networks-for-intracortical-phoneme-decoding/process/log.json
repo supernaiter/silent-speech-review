@@ -1,13 +1,13 @@
 {
  "slug": "temporal-processing-with-delays-in-spiking-neural-networks-for-intracortical-phoneme-decoding",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
    "by": "reader (language model)",
    "output": "notes.json",
    "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
-   "finished": "2026-12-21T03:05:47+00:00"
+   "finished": "2026-12-21T03:09:06+00:00"
   },
   {
    "step": "plan",
@@ -21,7 +21,7 @@
    "by": "script",
    "output": "topic tables under components/",
    "what": "ledger search per topic: population, usual approach, candidate state of the art",
-   "finished": "2026-12-21T03:06:47+00:00"
+   "finished": "2026-12-21T03:09:06+00:00"
   },
   {
    "step": "draft",
@@ -29,17 +29,36 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-21T03:06:53+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-21T03:08:09+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "21 checks grouped into five recommendations.",
+   "applied": 5,
+   "total": 5,
+   "finished": "2026-12-21T03:10:26+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 27 found, 0 missing, 0 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-intracortical-attempted-speech-phoneme-encoder": "ok",
+  "topic counts M06-spiking-neural-network-decoder": "ok"
+ },
  "inputs": {
-  "notes_sha256": "ced8cd061d1f24c6d6319f5181b1adf1e5808d985d3aa787ea6e20c159c663a9",
+  "notes_sha256": "392a06168cd9c8efd8cb696ece7b74f0e34a5f5bee0938e950ccb51f0b513363",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
   "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
   "method": "pipeline/SKILL.md"
  },
  "body_chars": {
   "draft": 7387,
-  "final": null
+  "final": 7592
  }
 }
