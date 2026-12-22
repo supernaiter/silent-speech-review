@@ -3,25 +3,25 @@ Eunyeong Ko, Ha-Na Jo and Seung-Han Kim · arXiv, 2026 · [arXiv:2612.21597](htt
 
 ## Verdict
 
-At publication and today, the strongest matched result is an internal reversal on T15 validation data. With three-bit weights the spiking encoder beats the compact gated recurrent unit (GRU) on phoneme error, 18.78% versus 19.35%, after trailing 17.70% to 15.24% at full precision [[1]](#ref-1). An external implant ranking remains open because the energy model uses 32-bit operations [[1]](#ref-1). The useful design question is where to spend scarce bits. Holding the input rank fixed and quantizing different parts of the network points to the recurrent layers as the place to test higher precision first [[1]](#ref-1).
+At publication the large benchmark gated recurrent unit (GRU) led the proposed encoder on T15 validation word error, 7.13% to 10.11% at full precision [[1]](#ref-1). With three-bit weights the spiking encoder beats the compact GRU on phoneme error, 18.78% versus 19.35%, after trailing 17.70% to 15.24% at full precision [[1]](#ref-1). Today the external three-bit accuracy ranking remains open, and the 32-bit energy model gives no implant ranking [[1]](#ref-1). The useful design question is where to spend scarce bits. Holding the input rank fixed and quantizing different parts of the network locates most of the loss downstream of the projection [[1]](#ref-1). Testing individual recurrent operations at higher precision would narrow the cause.
 
 ## Against the field, component by component
 
 ### M06 Processing and decoding
 
-**Usual approach:** Three studies in the broader spiking comparison used visual or audiovisual speech, including Liu and colleagues [[2]](#ref-2). In intracortical speech, BrainWhisperer uses low-rank corrections to handle day-to-day change [[3]](#ref-3). Ko and colleagues compress the input patch itself [[1]](#ref-1).
-**State of the art:** The concurrent 2026 delayed spiking encoder reports a T15 phoneme error rate of 0.1235 across rotating within-session folds [[4]](#ref-4). That protocol cannot rank a decoder on the fixed validation partition used here [[1]](#ref-1).
+**Usual approach:** The benchmark feeds neural patches to stacked GRU layers [[1]](#ref-1). The three visual or audiovisual spiking studies exemplified by Liu and colleagues address a different input [[2]](#ref-2). In intracortical speech, BrainWhisperer uses low-rank corrections to handle day-to-day change [[3]](#ref-3). Ko and colleagues compress the input patch itself [[1]](#ref-1).
+**State of the art:** The concurrent 2026 delayed spiking encoder reports a T15 phoneme error rate of 0.1235 across rotating within-session folds [[4]](#ref-4). A direct comparison requires the same split and quantization settings. Ko and colleagues use a fixed validation partition [[1]](#ref-1).
 
-The ingredients are standard. The revealing comparison is between the compact GRU and the spiking model that share a rank-128 projection [[1]](#ref-1). Quantizing the layers after that projection accounts for 3.8 of the GRU's 4.1 points of extra phoneme error and 0.8 of the spiking model's 1.1 points [[1]](#ref-1). The shared compression step is a poor explanation for the difference.
+Factoring a matrix and carrying state across frames are established techniques. What changes the design decision here is their performance under quantization. The revealing comparison is between the compact GRU and the spiking model that share a rank-128 projection [[1]](#ref-1). Quantizing the layers after that projection accounts for 3.8 of the GRU's 4.1 points of extra phoneme error and 0.8 of the spiking model's 1.1 points [[1]](#ref-1). The shared compression step is a poor explanation for the difference.
 
 All three seeds favor the spiking model at three bits on phoneme error [[1]](#ref-1). The order survives language-model rescoring, with word error of 11.23% versus 12.31% [[1]](#ref-1). The initial reversal precedes language-model rescoring.
 
 ### M13 Device and cost
 
-**Usual approach:** Of 64 studies screened for inference or adaptation cost, 22 reported memory or operation counts. Liu and colleagues explicitly put memory access outside their audiovisual energy estimate [[2]](#ref-2). The same boundary matters here [[1]](#ref-1).
-**State of the art:** In 2024 Card and colleagues demonstrated online intracortical speech decoding [[5]](#ref-5). The present comparison still lacks a measured energy cost for producing a word on an implant [[1]](#ref-1).
+**Usual approach:** The target estimates energy from arithmetic operations [[1]](#ref-1). In a broader cost comparison, 22 of 64 studies reported memory or operation counts. Liu and colleagues explicitly put memory access outside their audiovisual energy estimate [[2]](#ref-2). The same boundary matters here [[1]](#ref-1).
+**State of the art:** In 2024 Card and colleagues achieved 2.5% word error in online decoding using external computers [[5]](#ref-5). That clinical result sets a system-level reference. The 2026 encoder comparison measures accuracy offline and leaves energy per delivered word open [[1]](#ref-1).
 
-The standard arithmetic estimate changes meaning with the reference. At full precision the large GRU costs an estimated 149.5 microjoules per frame and yields 7.13% word error [[1]](#ref-1). Against the compact GRU the proposed encoder costs more, 6.5 versus 5.6 microjoules, and makes more word errors, 10.11% versus 9.19% [[1]](#ref-1). The case for choosing spikes appears at the precision where those energy figures cease to describe the computation.
+The standard arithmetic estimate changes meaning with the reference. At full precision the large GRU costs an estimated 149.5 microjoules per frame and yields 7.13% word error [[1]](#ref-1). Against the compact GRU the proposed encoder costs more, 6.5 versus 5.6 microjoules, and makes more word errors, 10.11% versus 9.19% [[1]](#ref-1). At three bits, spikes lose less accuracy from a worse starting point. Without measured energy at that precision, the reversal supports robustness alone.
 
 ## The 13 components
 
@@ -32,20 +32,20 @@ The standard arithmetic estimate changes meaning with the reference. At full pre
 | M03 Training and adaptation | Day-specific input map | – | – | standard |
 | M04 Use-time action | Offline replay | – | – | standard |
 | M05 Sensors | Intracortical arrays | – | – | standard |
-| M06 Processing and decoding | Factored input and recurrent spikes | Visual or audiovisual spiking systems (3) | Compact GRU wins at full precision [[1]](#ref-1) | standard |
+| M06 Processing and decoding | Factored input and recurrent spikes | Benchmark stacked GRU. Related visual spiking studies (3) | Large GRU, 7.13% full-precision word error [[1]](#ref-1) | standard |
 | M07 Lexicon and LM | Trigram and rescoring | – | – | standard |
 | M08 Output | Phonemes and words | – | – | standard |
 | M09 Confirmation | – | – | – | not applicable |
 | M10 Correction | – | – | – | not applicable |
 | M11 Reference construction | Benchmark transcripts | – | – | standard |
 | M12 Evaluation | Validation partition | – | – | standard |
-| M13 Device and cost | Operation counts per frame | Memory or operation counts (22) | No matched on-device ranking | standard |
+| M13 Device and cost | Operation counts per frame | Studies reporting memory or operation counts (22) | No matched on-device ranking | standard |
 
 ## Where the claims outrun the evidence
 
-Section III-D separates the cost estimate from quantized accuracy and excludes data movement and leakage [[1]](#ref-1). Pairing the three-bit accuracy with the full-precision energy estimate would give a fictitious operating point. States retain eight bits, and the day-specific layer remains at full precision [[1]](#ref-1).
+The authors explicitly separate the cost estimate from quantized accuracy and exclude data movement and leakage in Section III-D [[1]](#ref-1). Pairing the three-bit accuracy with the full-precision energy estimate would give a fictitious operating point. States retain eight bits, and the day-specific layer remains at full precision [[1]](#ref-1).
 
-The validation partition also guided the choice of rank and recurrence [[1]](#ref-1). Agreement across seeds addresses training variability on those sentences. It leaves open whether the ordering survives a new recording session.
+The authors also report using validation data to choose rank and recurrence [[1]](#ref-1). Agreement across seeds addresses training variability on those sentences. It leaves open whether the ordering survives a new recording session.
 
 ## What the field needs next
 

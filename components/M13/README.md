@@ -659,7 +659,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`use-time-adaptation-cost.csv`](use-time-adaptation-cost.csv) (6075 slot-filled, 64 pattern match, usual design in 22, 2 read in full)
 - Inclusion rule: Speech-related or neural-signal decoders (any modality) whose text ties test-time or online adaptation, or inference, to latency, runtime, memory, compute, power or wearability. Boundary: training-only cost is excluded; privacy or edge-suitability claims without a measurement count as pattern matches only; versions count once.
-- Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
+- Used in: [Low-Rank Recurrent Spiking Encoder for Implantable Speech Brain-Computer Interfaces](../../reviews/low-rank-recurrent-spiking-encoder-for-implantable-speech-brain-computer-interfaces/), [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
 ## voiceless-patient-silent-speech-use
 
