@@ -1,13 +1,13 @@
 {
  "slug": "barycentric-prototype-learning-for-multilingual-eeg-speech-decoding",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
    "by": "reader (language model)",
    "output": "notes.json",
    "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
-   "finished": "2026-12-22T10:59:16+00:00"
+   "finished": "2026-12-22T11:00:50+00:00"
   },
   {
    "step": "plan",
@@ -21,7 +21,7 @@
    "by": "script",
    "output": "topic tables under components/",
    "what": "ledger search per topic: population, usual approach, candidate state of the art",
-   "finished": "2026-12-22T10:59:16+00:00"
+   "finished": "2026-12-22T11:01:11+00:00"
   },
   {
    "step": "draft",
@@ -29,17 +29,35 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-22T10:59:19+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-22T11:00:15+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "20 checks grouped into five recommendations.",
+   "applied": 5,
+   "total": 5,
+   "finished": "2026-12-22T11:01:12+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 46 found, 0 missing, 0 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-language-conditioned-neural-foundation-decoder": "ok"
+ },
  "inputs": {
-  "notes_sha256": "9453b46d822c0fe6f2dc80a74520d05d388f91ddc25cd8ea918d0a8840eada9c",
+  "notes_sha256": "92f89140a21fa78fab60f0155f8d6c8168353b83466a6677fd57e28c60b4118c",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
   "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
   "method": "pipeline/SKILL.md"
  },
  "body_chars": {
   "draft": 7290,
-  "final": null
+  "final": 7553
  }
 }
