@@ -1,0 +1,35 @@
+{
+ "pid": "arxiv-2612.33839",
+ "classification": {
+  "M01": "inherited",
+  "M02": "inherited",
+  "M03": "inherited",
+  "M04": "inherited",
+  "M05": "inherited",
+  "M06": "changed",
+  "M07": "inherited",
+  "M08": "inherited",
+  "M09": "inherited",
+  "M10": "inherited",
+  "M11": "inherited",
+  "M12": "inherited",
+  "M13": "inherited"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "language-conditioned-neural-foundation-decoder",
+   "inclusion_rule": "Speech or language decoders from EEG, MEG or intracranial recordings that start from a checkpoint pretrained on large neural corpora (a neural foundation model), classified by how the class or text output is produced: a per-task head, a pretrained language model that generates text, or an instruction-conditioned query transformer that matches neural embeddings to text embeddings of class names. Boundary: speech-audio or video foundation models, reviews, surveys, data platforms and decoders trained from scratch are excluded; versions of one study count once; studies first public from 2026-02 on are concurrent or later and are not counted as prior.",
+   "pattern": "(?i)(foundation model|LaBraM|EEGMamba|CBraMod|EEGPT|\\bBIOT\\b|BENDR|NeuroLM|large brain (language )?model|brain foundation|pre-?train(ed|ing)? (on|with|across) [^|]{0,60}(EEG|MEG|sEEG|iEEG|ECoG|neural|brain) (data|recordings|corpora|hours))|LEAF|language-aligned|instruction[- ]tun|Q-?Former",
+   "design_field": "M06",
+   "metric_pattern": "balanced accuracy only when evaluation protocols match",
+   "basis": "Reuse same-wiki-commit historical published aggregate. Its cutoff is 2026-02, so it does not count all studies prior to this target. Later prior studies are checked separately.",
+   "comparison": "Compare graph-derived metadata prototypes with text-label prototypes and task-specific heads. No matched target-free speech LODO result established."
+  }
+ ],
+ "rationale": "The graph changes output parameterization. Label metadata is part of that classifier; no separate decoding language model is fitted. LODO evaluation uses an established held-out-dataset protocol.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": []
+}
