@@ -472,6 +472,108 @@
    "role": "prior",
    "loc": "Sec. 1.1",
    "quote": "we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 4.2",
+   "quote": "We evaluate two silent views"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 4.3",
+   "quote": "We divide the 20 messages"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 4.3",
+   "quote": "Eight are in Chinese"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 4.3",
+   "quote": "The two speech recordings show"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Table 2",
+   "quote": "Lower face, near None"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Appendix A",
+   "quote": "For the speech task"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 4.4",
+   "quote": "with no examples, prefixes"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 4.5",
+   "quote": "each Chinese character or English word"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Appendix B",
+   "quote": "ignore case, and remove apostrophes"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Table 5",
+   "quote": "Both views (20 cm and 2–3 m) are silent."
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Table 5",
+   "quote": "2.74% at 20 cm and 1.58%"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 5.3",
+   "quote": "with three messages in common"
+  },
+  {
+   "pid": "arxiv-2612.35017",
+   "role": "target",
+   "loc": "Section 8",
+   "quote": "scale the dataset across more participants"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Section 2.1",
+   "quote": "we are interested in training models in English"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Section 2.3",
+   "quote": "The temporal back-end, which follows"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Impact of the size of additional training data"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Tables 3 and 4",
+   "quote": "WER (%) of our audio-only"
   }
  ],
  "state_of_the_art": {
@@ -484,7 +586,8 @@
  },
  "used_by": [
   "a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit",
-  "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua"
+  "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua",
+  "motionleak-assessing-motion-based-privacy-leakage-in-the-age-of-multimodal-large-language-models"
  ],
  "tally": {
   "slot_filled_unique": 6960,
@@ -506,7 +609,8 @@
   },
   "read": 1,
   "read_prior": [
-   "doi-10.1038-s42256-022-00550-z"
+   "doi-10.1038-s42256-022-00550-z",
+   "arxiv-2303.14307"
   ],
   "unread": 0,
   "confirmed_unique": 9,
@@ -620,5 +724,14 @@
   "M12": "standard",
   "yardstick": "usual approach",
   "rule": "one run each with no spread, as in 24 of 30 prior studies with source text; the from-scratch LRW-AR baseline (70.76) is below all five systems of one earlier study on the same split (78.60 to 85.85; Daou et al., read), a confound that undoes only the authors' statement that the gap to 85.85 isolates the cost of script-agnostic transfer, not the within-pipeline 9.01-point WER gain; one earlier paper does not meet the three-paper condition for behind"
- }
+ },
+ "reuse": {
+  "source": "components/M12/multilingual-lipreading-run-spread-and-baselines.json",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "note": "Published aggregate counts describe the named topic population. No new population counts inferred from the partial snapshot."
+ },
+ "comparison": {
+  "question": "Does changing the view change the number of messages with overlap?"
+ },
+ "matched_comparison": "MotionLeak evaluates three general-purpose MLLMs zero-shot on 20 assigned messages per silent viewing condition, with Mandarin, English, and mixed-language material. Auto-AVSR trains dedicated visual-only speech recognizers using labeled datasets and audio-generated training labels, reporting WER on English LRS2 and LRS3. MotionLeak reports normalized character/word edit similarity, exact match, and partial disclosure. Differences in training, languages, datasets, recording conditions, and metrics prevent direct performance ranking."
 }
