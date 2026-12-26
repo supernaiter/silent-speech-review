@@ -10164,7 +10164,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`pretrained-speech-model-in-brain-to-text-benchmark-decoder.csv`](pretrained-speech-model-in-brain-to-text-benchmark-decoder.csv) (7345 slot-filled, 19 pattern match, usual design in 7, 7 read in full)
 - Inclusion rule: Sentence text decoders from intracortical attempted-speech recordings of participants T12 (Willett 2023, Brain-to-Text '24) or T15 (Card 2024, Brain-to-Text '25), any decoder design, online or offline. Excluded: voice synthesis or cursor control from the same recordings, handwriting BCIs, inner-speech-only decoders, reviews, and studies matched only by full text that do not use these recordings. Versions of one study count once. Design compared: whether the decoder reuses a model pretrained on speech audio (an ASR encoder, or an ASR encoder-decoder that generates text), a pretrained text language model as decoder, or only networks trained from scratch on neural data with an external n-gram or WFST language model. Novelty check: full-text pattern for Whisper, wav2vec 2.0 or HuBERT used with neural signals, any signal.
-- Used in: [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](../../reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/)
+- Used in: [Adapting Pretrained ASR Models for Brain-to-Text Decoding](../../reviews/adapting-pretrained-asr-models-for-brain-to-text-decoding/), [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](../../reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
