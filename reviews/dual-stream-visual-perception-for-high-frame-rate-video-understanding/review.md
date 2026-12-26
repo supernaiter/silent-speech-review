@@ -3,18 +3,18 @@ Yixuan Li, Guangzhi Sun, Zhonghao Zhai and Chao Zhang · arXiv, 2026 · [arXiv:2
 
 ## Verdict
 
-At publication and today, the full system trails its own motion-free variant on LRS2 validation, with 38.5% versus 35.9% word error [[1]](#ref-1). Auto-AVSR reported 14.6% on its LRS2 benchmark, so the external ranking remains open [[2]](#ref-2). The contribution to lipreading is a way to test which parts of a general video decoder help recover speech. Adding sparse scene information to a fast visual stream improves transcription, yet adding general motion features to lip features makes it worse in the reported comparison. A designer choosing inputs for a speech interface would have good reason to keep the lip pathway and test the cost of the motion pathway separately.
+At publication and today, the 38.5% word error rate on LRS2 validation has no direct ranking against Auto-AVSR’s 14.6% under a separate recognition protocol [[1]](#ref-1), [[2]](#ref-2). Li and colleagues report a lower error rate of 35.9% when they remove the general motion encoder and retain the lip encoder [[1]](#ref-1). The useful result for lipreading is that a system built for several video tasks can give up speech accuracy to retain action recognition. The experiment leaves open whether motion itself hurts transcription or whether the way the two representations share a limited sequence of tokens costs the decoder useful detail.
 
 ## Against the field, component by component
 
 ### M06 Processing and decoding
 
-**Usual approach:** In a historical sample of 266 sentence-level visual and audiovisual speech recognizers, 262 had no recorded model compression stage. That count covers distillation and pruning. Li and colleagues economize on the sequence presented to the language model by merging frame pairs [[1]](#ref-1). A shorter sequence can leave the number of parameters unchanged.
-**State of the art:** The relevant 2025 precedent is F-16, which compressed video tokens within each second by combining neighboring features [[3]](#ref-3). The new experiment asks what survives that kind of compression when the output must preserve the words a person spoke. Auto-AVSR provides a dedicated visual recognition comparison, with training labels extended through automatic transcription [[2]](#ref-2). Neither study holds the language model and training data fixed against the new design.
+**Usual approach:** A historical survey of 445 visual and audiovisual recognizers identified two language-model decoders. One removed redundant features according to content and the other used a fixed projection rate. Li and colleagues fix the grouping at two frames per token for the fast pathway [[1]](#ref-1). This choice gives a brief mouth closure the same share of the sequence as an equally long pause.
+**State of the art:** The design precedent from 2025 is F-16, which compressed video tokens within each second by combining neighboring features [[3]](#ref-3). The new experiment asks what survives that kind of compression when the output must preserve the words a person spoke. Auto-AVSR used automatic transcription to extend its training labels [[2]](#ref-2). It also supplies the lip encoder in the new experiment [[1]](#ref-1). A comparison with the original recognizer therefore mixes changes in training with changes in how the decoder uses a related visual representation. Neither study holds the language model and training data fixed against the new design.
 
-Two decisions are easy to conflate. The first is how often the decoder sees the mouth. The fast stream samples at 25 frames per second [[1]](#ref-1). With eight frames merged, word error reaches 44.9%, compared with 38.5% for pairs [[1]](#ref-1). This supports keeping finer temporal detail under the tested conditions. It leaves open whether the gain comes from resolving short gestures or simply giving the decoder more tokens.
+Two decisions are easy to conflate. The first is how often the decoder sees the mouth. The fast stream targets 25 frames per second, capped at 4,096 frames [[1]](#ref-1). With eight frames merged, word error reaches 44.9%, compared with 38.5% for pairs [[1]](#ref-1). This supports keeping finer temporal detail under the tested conditions. It leaves open whether the gain comes from resolving short gestures or simply giving the decoder more tokens.
 
-The second decision is how to combine the evidence. The fast stream alone reaches 40.3% word error, compared with 38.5% when the slow stream joins it [[1]](#ref-1). But separating the streams instead of interleaving them gives 37.2%, and removing both addition and temporal merging gives 36.1% [[1]](#ref-1). The latter variant also expands the fast stream to 8,192 tokens [[1]](#ref-1). A gain from adding scene information does little to justify summing the motion and lip features before the language model sees them.
+The second decision is how to combine the evidence. The fast stream alone reaches 40.3% word error, compared with 38.5% when the slow stream joins it [[1]](#ref-1). But separating the streams instead of interleaving them gives 37.2%, and removing both addition and temporal merging gives 36.1% [[1]](#ref-1). The latter variant allows 8,192 fast tokens against a maximum of 2,048 in the full system [[1]](#ref-1). A gain from adding scene information does little to justify summing the motion and lip features before the language model sees them.
 
 ## The 13 components
 
@@ -25,7 +25,7 @@ The second decision is how to combine the evidence. The fast stream alone reache
 | M03 Training and adaptation | Frozen visual encoders | – | – | standard |
 | M04 Use-time action | Visible speech | – | – | standard |
 | M05 Sensors | Video | – | – | standard |
-| M06 Processing and decoding | Paired frame merging and feature addition | No recorded recognizer compression (262) | Auto-AVSR on a separate protocol [[2]](#ref-2) | standard |
+| M06 Processing and decoding | Paired frame merging and feature addition | Language-model decoder in historical sample (2) | F-16 for temporal grouping [[3]](#ref-3). No matched speech ranking. | standard |
 | M07 Lexicon and LM | Language decoder | – | – | standard |
 | M08 Output | Transcription | – | – | standard |
 | M09 Confirmation | – | – | – | not applicable |
@@ -36,7 +36,7 @@ The second decision is how to combine the evidence. The fast stream alone reache
 
 ## Where the claims outrun the evidence
 
-The best speech result among those comparisons comes from dropping motion features [[1]](#ref-1). That finding has a narrow interpretation. The lip encoder already sees moving mouths. Removing a second encoder dedicated to motion leaves temporal information available through the lip pathway. The result gives no reason to replace the video with still images.
+The authors’ motion-free variant also drops from 82.6% to 45.1% event-level captioning accuracy on FineGym [[1]](#ref-1). For speech, its 35.9% word error is only slightly lower than the 36.1% obtained without addition or merging [[1]](#ref-1). Paired uncertainty estimates would help distinguish them. Removing a second encoder dedicated to motion leaves temporal information available through the lip pathway. The result gives no reason to replace the video with still images.
 
 The evaluation uses LRS2 validation clips [[1]](#ref-1). Choosing a fusion rule on those clips and reporting the winning score on them would give an optimistic estimate of the selected design. The ordering on a separate test set is the practical question.
 
@@ -51,9 +51,9 @@ Which words become correct when motion is removed? Do those corrections cluster 
 
 ## Appendix: literature search
 
-### avsr-encoder-compression
+### llm-avsr-token-rate-elasticity
 
-Inclusion rule: sentence-level visual or audiovisual speech recognition classified by compression of the recognizer. Of 7,345 slot-filled studies, 83 were pattern matches. In the historical subset, 262 of 266 lacked a recorded compression stage. This count does not measure temporal token merging. Full texts: [[1]](#ref-1), [[2]](#ref-2), [[3]](#ref-3).
+Inclusion rule: visual and audiovisual speech recognition with a reported error rate or accuracy, classified by decoder input length. Of 7,345 slot-filled studies, 740 were pattern matches. In the historical subset of 445, eight mentions of language-model decoders resolved to two systems. Historical known-item recall was 1.0. Full texts: [[1]](#ref-1), [[2]](#ref-2), [[3]](#ref-3).
 
 ## References
 
