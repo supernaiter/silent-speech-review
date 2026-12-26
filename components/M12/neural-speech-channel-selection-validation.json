@@ -6079,6 +6079,60 @@
    "loc": "Methods",
    "quote": "from the training set only, with no selection of the input neurons or their features",
    "used_by": "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-D",
+   "quote": "EEG trials from all participants were pooled"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-A",
+   "quote": "20 % for /a/, /e/, /i/, /o/, and /u/, respectively"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "III-B",
+   "quote": "F1: 9.79 % for temporal and 35.29 % for spectral"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "III-C",
+   "quote": "no significant differences (all p -values > 0.2)"
+  },
+  {
+   "pid": "arxiv-2411.09243",
+   "role": "prior",
+   "loc": "II-A",
+   "quote": "The study involved ten healthy participants"
+  },
+  {
+   "pid": "arxiv-2411.09243",
+   "role": "prior",
+   "loc": "III-A",
+   "quote": "70 % for training, 20 % for testing"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-A",
+   "quote": "Each participant completed two recording days"
+  },
+  {
+   "pid": "arxiv-2411.09243",
+   "role": "prior",
+   "loc": "II-A",
+   "quote": "The data collection was conducted over three days"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-D",
+   "quote": "performance was evaluated using trial-level 10-fold cross-validation"
   }
  ],
  "known_item_recall": {
@@ -6284,7 +6338,8 @@
    "pmc-25146-brainwave",
    "pmc-2970568-lfpwords",
    "pmc-4853397-covertvowel",
-   "pmc-6775133-articulclass"
+   "pmc-6775133-articulclass",
+   "arxiv-2411.09243"
   ],
   "unread": 0,
   "confirmed_unique": 26,
@@ -6296,7 +6351,8 @@
   "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human",
   "ensemble-based-feature-engineering-mechanism-to-decode-imagined-speech-from-brain-signals",
   "joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals",
-  "meg-sensor-selection-for-neural-speech-decoding"
+  "meg-sensor-selection-for-neural-speech-decoding",
+  "toward-robust-eeg-based-speech-detection-using-vowel-specific-temporal-and-spectral-features"
  ],
  "inclusion_rule_classification-of-articulator-movements-and-movement-direction-from-se": "Published rule, unchanged (same population as M05); counted at the target time. Design compared: whether channel or patch selection is kept off the trials that score it (inner cross-validation, training folds, separate screening run), versus selection on the scored trials. A best-of-n null tests significance but does not remove the optimistic bias of selection on scored trials, so it is not counted as keeping selection off. The target is classified twice: its main decoder and its minimal-area estimate.",
  "target_time_population_classification-of-articulator-movements-and-movement-direction-from-se": {
@@ -6888,5 +6944,20 @@
   ],
   "found": 1,
   "of": 1
- }
+ },
+ "reuse": {
+  "source": "components/M12/neural-speech-channel-selection-validation.json",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "note": "Published aggregate counts describe the named topic population. No new population counts inferred from the partial snapshot."
+ },
+ "comparison": {
+  "question": "Do spectral EEG features preserve information about vowel presence when the channel montage is reduced?",
+  "prior": "Li et al. classified four vowel identities across speech modes and selected informative channels using perturbation. The target cites Lee et al. for its dataset.",
+  "boundary": "The cited Lee paper describes 10 participants and three recording days, whereas the target describes 17 and two days. The relationship needs clarification. Four-way vowel identity and binary presence are different outcomes.",
+  "advance": "The target directly contrasts raw temporal input with EEG-derived MFCCs for binary vowel presence under fixed channel subsets.",
+  "evidence": "The /o/ accuracy comparison is 62.28% versus 69.40% at the full montage. At 127, 64 and 22 channels spectral accuracy is 69.40%, 70.00% and 68.82%.",
+  "limits": "Trial-level folds pool participants. Class imbalance makes accuracy misleading for /u/, whose spectral F1 is 35.29%. Nonsignificance across montages does not establish equivalence.",
+  "next_test": "Resolve the dataset provenance, then compare matched temporal and spectral models on held-out participants and sessions with balanced vowel prevalence and calibrated precision-recall."
+ },
+ "matched_comparison": "Trials pooled across participants enter 10-fold cross-validation. Channel subsets are predefined, so data-driven selection leakage is not established. Participant-held-out performance is unreported."
 }

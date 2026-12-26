@@ -6153,6 +6153,84 @@
    "loc": "Table 3",
    "quote": "BrainStra.-Fine BrainStra.-Coarse 66.44±3.65",
    "for": "du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-A",
+   "quote": "17 participants performing 20 word speech tasks"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-C",
+   "quote": "we defined a localized subset"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-C",
+   "quote": "This subset included approximately 22 electrodes"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-B.2",
+   "quote": "Applying this procedure to each EEG channel produces"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "III-B",
+   "quote": "62.28 % \\rightarrow 69.40 %"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "III-C",
+   "quote": "69.40 %, 70.00 %, and 68.82 %"
+  },
+  {
+   "pid": "isca-li25j_interspeech",
+   "role": "prior",
+   "loc": "3.3",
+   "quote": "original predicted accuracy and the perturbed accuracy"
+  },
+  {
+   "pid": "isca-li25j_interspeech",
+   "role": "prior",
+   "loc": "Tables 1–2",
+   "quote": "34.95±2.34"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-A",
+   "quote": "127 channels were used for analysis [ 17 ]"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-C",
+   "quote": "a reduced 64-channel configuration"
+  },
+  {
+   "pid": "isca-li25j_interspeech",
+   "role": "prior",
+   "loc": "Dataset",
+   "quote": "EEG signals were recorded for four Mandarin vowels"
+  },
+  {
+   "pid": "isca-li25j_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "34.95% vs. 29.18% for imagined speech"
+  },
+  {
+   "pid": "arxiv-2612.21590",
+   "role": "target",
+   "loc": "II-A",
+   "quote": "this study used the whispered-speech condition"
   }
  ],
  "known_item_recall": {
@@ -6366,7 +6444,8 @@
    "isca-deng14b_interspeech",
    "isca-sridhar10_interspeech",
    "pmc-25146-brainwave",
-   "pmc-2970568-lfpwords"
+   "pmc-2970568-lfpwords",
+   "isca-li25j_interspeech"
   ],
   "unread": 0,
   "confirmed_unique": 26,
@@ -6377,7 +6456,8 @@
   "du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals",
   "meg-sensor-selection-for-neural-speech-decoding",
   "optimal-positioning-and-size-of-high-density-electrocorticography-grids-for-speech-brain-computer-in",
-  "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro",
+  "toward-robust-eeg-based-speech-detection-using-vowel-specific-temporal-and-spectral-features"
  ],
  "inclusion_rule_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": "Decoders of produced, attempted, imagined or covert speech from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array, or decode or rank single channels. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, artifact-only channel removal and non-neural sensors are excluded; a hardware-fixed montage is not a subset; versions count once.",
  "target_time_population_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
@@ -8998,5 +9078,20 @@
   ],
   "found": 3,
   "recall": 1.0
- }
+ },
+ "reuse": {
+  "source": "components/M05/neural-speech-channel-subset-selection.json",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "note": "Published aggregate counts describe the named topic population. No new population counts inferred from the partial snapshot."
+ },
+ "comparison": {
+  "question": "Do spectral EEG features preserve information about vowel presence when the channel montage is reduced?",
+  "prior": "Li et al. classified four vowel identities across speech modes and selected informative channels using perturbation. The target cites Lee et al. for its dataset.",
+  "boundary": "The cited Lee paper describes 10 participants and three recording days, whereas the target describes 17 and two days. The relationship needs clarification. Four-way vowel identity and binary presence are different outcomes.",
+  "advance": "The target directly contrasts raw temporal input with EEG-derived MFCCs for binary vowel presence under fixed channel subsets.",
+  "evidence": "The /o/ accuracy comparison is 62.28% versus 69.40% at the full montage. At 127, 64 and 22 channels spectral accuracy is 69.40%, 70.00% and 68.82%.",
+  "limits": "Trial-level folds pool participants. Class imbalance makes accuracy misleading for /u/, whose spectral F1 is 35.29%. Nonsignificance across montages does not establish equivalence.",
+  "next_test": "Resolve the dataset provenance, then compare matched temporal and spectral models on held-out participants and sessions with balanced vowel prevalence and calibrated precision-recall."
+ },
+ "matched_comparison": "The study compares 127, 64 and approximately 22 channels. The smallest set is anatomically specified. Data-driven selection studies in the reused population have different selection and decoding tasks."
 }
