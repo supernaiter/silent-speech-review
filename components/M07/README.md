@@ -1052,7 +1052,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`brain-to-text-n-best-rescoring-model.csv`](brain-to-text-n-best-rescoring-model.csv) (119 slot-filled, 19 pattern match, usual design in 5, 7 read in full)
 - Inclusion rule: Text decoders (sentence output) from the intracortical attempted-speech recordings of the Brain-to-Text benchmark participants, T12 (Willett 2023, '24 data) and T15 (Card 2024, '25 data), any decoder design, online or offline. Excluded: voice synthesis, cursor control, handwriting decoders of other participants, EEG and fMRI decoders, reviews. Versions of one study count once (merged by title). Timing by first-public month against the target (2026-09): prior before 2026-03, concurrent 2026-03 to 2027-03. Design compared: the model applied after the n-gram first pass and how it reads the candidates (per-candidate likelihood by a local open model; one call over the whole list by a hosted or local model; LLM as end-to-end decoder; none). A study counts under every design its text names.
-- Used in: [Jev matches 7B language models for speech-neuroprosthesis rescoring](../../reviews/jev-matches-7b-language-models-for-speech-neuroprosthesis-rescoring/)
+- Used in: [Adapting Pretrained ASR Models for Brain-to-Text Decoding](../../reviews/adapting-pretrained-asr-models-for-brain-to-text-decoding/), [Jev matches 7B language models for speech-neuroprosthesis rescoring](../../reviews/jev-matches-7b-language-models-for-speech-neuroprosthesis-rescoring/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
