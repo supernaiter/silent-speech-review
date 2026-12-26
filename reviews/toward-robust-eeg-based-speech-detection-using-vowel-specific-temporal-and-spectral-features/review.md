@@ -3,23 +3,23 @@ Seung-Han Kim and Seo-Hyun Lee · arXiv, 2026 · [arXiv:2612.21590](https://arxi
 
 ## Verdict
 
-At publication and today, the 34.95% four-way imagined-vowel result of Li and colleagues gives no common ranking for binary vowel detection in whispered words [[1]](#ref-1), [[2]](#ref-2). The informative comparison is internal. For /o/ with the full montage, accuracy rises from 62.28% on temporal input to 69.40% on spectral input [[1]](#ref-1). The more consequential finding is that much of this accuracy survives a large reduction in electrode count. That makes a smaller recording setup worth testing, although pooled trials leave its value for a new wearer open.
+At publication and today, the strongest matched evidence comes from the authors’ own recordings. For /o/, spectral accuracy was 69.40% with 127 channels and 68.82% with about 22, against 62.28% for the full temporal input [[1]](#ref-1). Li and colleagues reported 34.95% for four-way imagined-vowel identification, a different task from detecting a vowel in a whispered word [[2]](#ref-2), [[1]](#ref-1). Neither external standing nor performance with a physically smaller cap follows from those scores. The useful advance is a concrete layout to test on new wearers.
 
 ## Against the field, component by component
 
 ### M05 Sensors
 
-**Usual approach:** In a historical sample of eighteen studies of channel selection for neural speech decoding, seven used a data-driven filter before decoding. Kim and Lee predefine a local subset of about 22 electrodes [[1]](#ref-1).
-**State of the art:** The closest design comparison is Li and colleagues in 2025. They assessed channel importance through the change in predictive accuracy after perturbation [[2]](#ref-2). That tells a researcher which inputs a trained decoder relies on. The fixed subset asks a more practical question for hardware design. Can the same layout serve everyone without first fitting a full array to each person?
+**Usual approach:** In a historical sample of eighteen studies of channel selection for neural speech decoding, seven used a data-driven filter before decoding. Kim and Lee describe a local subset of about 22 electrodes [[1]](#ref-1).
+**State of the art:** The informative comparison here concerns design is Li and colleagues in 2025. They assessed channel importance through the change in predictive accuracy after perturbation [[2]](#ref-2). That tells a researcher which inputs a trained decoder relies on. A fixed subset asks a more practical question for hardware design. Can the same layout serve everyone without first fitting a full array to each person?
 
-For /o/, spectral accuracy is 69.40%, 70.00% and 68.82% with 127, 64 and about 22 channels respectively [[1]](#ref-1). The middle layout has the highest point estimate. Choosing it on that basis would make the comparison do double duty as a selection procedure. The stronger use of these results is to nominate the smallest layout for a prospective test.
+For /o/, spectral accuracy is 69.40%, 70.00% and 68.82% with 127, 64 and about 22 channels respectively [[1]](#ref-1). The spectral representation uses cepstral coefficients computed per EEG channel [[1]](#ref-1). The middle layout has the highest point estimate. Choosing it on that basis would make the comparison do double duty as a selection procedure. The stronger use of these results is to nominate the smallest layout for a prospective test.
 
 ### M12 Evaluation
 
-**Usual approach:** In five of the eighteen studies, the description of data-driven selection left its separation from scored data unclear. A fixed montage avoids that particular source of optimism. The split still determines whose performance the score describes.
-**State of the art:** The 2024 preprint of the 2025 paper cited for the recordings describes a stratified split with 70% for training and 20% for testing [[3]](#ref-3). Kim and Lee pool trials across participants for ten-fold validation [[1]](#ref-1). Neither percentage allocations nor the number of folds establishes generalization to unseen people.
+**Usual approach:** In the same historical sample, six studies used anatomical subsets chosen in advance. Among eleven data-driven selectors, four kept selection separate from scored data, two used scored data and five left the separation unclear. A fixed montage avoids selection bias only if chosen independently of the scored trials. The split still determines whose performance the score describes.
+**State of the art:** The relevant comparison concerns evaluation design. Reference 17 in Kim and Lee is a 2025 conference paper by Lee, Jo and Lee [[1]](#ref-1). Its 2024 preprint describes a stratified split with 70% for training and 20% for testing [[3]](#ref-3). Kim and Lee pool trials across participants for ten-fold validation [[1]](#ref-1). Neither percentage allocations nor the number of folds establishes generalization to unseen people.
 
-There is a second reason to be careful about the comparison. That preprint describes ten participants over three days [[3]](#ref-3). The present study describes seventeen over two days [[1]](#ref-1). An expanded cohort or a different selection of sessions could explain the discrepancy. A participant and session map would identify which recordings the studies actually share.
+There is a second reason to be careful about the comparison. That preprint describes ten participants over three days [[3]](#ref-3). Kim and Lee report seventeen participants over two days [[1]](#ref-1). An expanded cohort or a different selection of sessions could explain the discrepancy. A participant and session map would identify which recordings the studies actually share.
 
 ## The 13 components
 
@@ -43,7 +43,7 @@ There is a second reason to be careful about the comparison. That preprint descr
 
 The spectral comparisons across layouts yield no significant differences, with reported p-values above 0.2 [[1]](#ref-1). A test for a difference can miss a loss large enough to matter in use. The case for fewer electrodes needs an acceptable loss specified in advance and a confidence interval for the paired difference.
 
-The choice of metric matters even before taking electrodes away. Only 20% of trials contain /u/ [[1]](#ref-1). A detector that always predicts absence would score 80% accuracy <!--calc-->. Its positive detections would be useless. The move from temporal to spectral input raises /u/ F1 from 9.79% to 35.29% [[1]](#ref-1). This is a meaningful change in how the system handles the minority class, while leaving considerable room for missed vowels or false alarms.
+The choice of metric matters even before taking electrodes away. The authors report 20% occurrence for /u/ [[1]](#ref-1). At that prevalence, a detector that always predicts absence would score 80% accuracy while missing every occurrence <!--calc-->. That exceeds both the reported temporal accuracy of 79.15% and spectral accuracy of 78.57% [[1]](#ref-1). The move from temporal to spectral input raises /u/ F1 from 9.79% to 35.29% [[1]](#ref-1). The two metrics thus favor opposite inputs. Without the averaging rule and class-specific counts, the number of additional vowels detected remains open.
 
 ## What the field needs next
 

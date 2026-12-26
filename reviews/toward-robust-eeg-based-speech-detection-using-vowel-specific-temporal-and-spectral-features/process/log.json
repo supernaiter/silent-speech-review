@@ -1,13 +1,13 @@
 {
  "slug": "toward-robust-eeg-based-speech-detection-using-vowel-specific-temporal-and-spectral-features",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
    "by": "reader (language model)",
    "output": "notes.json",
    "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
-   "finished": "2026-12-26T11:05:07+00:00"
+   "finished": "2026-12-26T11:07:18+00:00"
   },
   {
    "step": "plan",
@@ -21,7 +21,7 @@
    "by": "script",
    "output": "topic tables under components/",
    "what": "ledger search per topic: population, usual approach, candidate state of the art",
-   "finished": "2026-12-26T11:05:27+00:00"
+   "finished": "2026-12-26T11:07:33+00:00"
   },
   {
    "step": "draft",
@@ -29,17 +29,36 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-26T11:05:30+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-26T11:06:47+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "9 recommendations addressed.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-26T11:07:34+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 31 found, 0 missing, 0 unchecked (unstated, figure-only or no source)",
+  "topic counts M05-neural-speech-channel-subset-selection": "ok",
+  "topic counts M12-neural-speech-channel-selection-validation": "ok"
+ },
  "inputs": {
-  "notes_sha256": "878152d6d53185b679dc2305674eedf43c93e80291b96373e8113eb79468653d",
+  "notes_sha256": "8202ffaf9501fdc2ed74ee58901430b9abfc6703c5f30a34345610c99aace90e",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
   "method_sha256": "21773c84b0ea49bd23a2b67635bfc40ccd8b6f38461600ba868022f77fad6bd1",
   "method": "pipeline/SKILL.md"
  },
  "body_chars": {
   "draft": 7250,
-  "final": null
+  "final": 7736
  }
 }
