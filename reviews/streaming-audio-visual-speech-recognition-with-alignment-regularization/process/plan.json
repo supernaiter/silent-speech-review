@@ -1,0 +1,79 @@
+{
+ "target": "arxiv-2211.02133",
+ "slots": {
+  "M01": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M02": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M03": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M04": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M05": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M06": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M07": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M08": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M09": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M10": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M11": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M12": {
+   "choice": "inherited",
+   "reason": "Inherited or outside main comparison"
+  },
+  "M13": {
+   "choice": "changed",
+   "reason": "The target evaluates a streamable visual-only Conformer alongside its offline counterpart on LRS3. WER rises from 38.6% to 50.6% under streaming conditions."
+  }
+ },
+ "topics": [
+  {
+   "slot": "M13",
+   "topic": "streaming-lip-reading-decoding",
+   "comparison": {
+    "target_condition": "Visual-only Conformer recognition on LRS3, comparing streaming and non-streaming inference.",
+    "prior_condition": "Visual-only Transformer CTC and Transformer sequence-to-sequence recognition on LRS2-BBC and LRS3-TED, with and without an external language model.",
+    "shared_benchmark": "LRS3-TED",
+    "target_wer": {
+     "offline": "38.6%",
+     "streaming": "50.6%"
+    },
+    "prior_wer": {
+     "ctc_without_external_lm": "74.7%",
+     "ctc_with_external_lm": "66.3%",
+     "seq2seq_without_external_lm": "59.9%",
+     "seq2seq_with_external_lm": "58.9%"
+    },
+    "conditions": "Both papers evaluate video-only speech transcription on LRS3. The earlier paper uses pretraining on multiple datasets, external language model variants and test-time augmentation. The target reports training using LRS3 only. The cross-paper WER differences therefore cannot be attributed solely to architecture or streaming. Neither paper establishes performance for deliberately unvoiced articulation."
+   }
+  }
+ ]
+}
