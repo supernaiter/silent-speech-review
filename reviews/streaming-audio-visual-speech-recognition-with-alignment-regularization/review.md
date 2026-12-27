@@ -3,16 +3,16 @@ Pingchuan Ma, Niko Moritz, Stavros Petridis, Christian Fuegen and Maja Pantic ·
 
 ## Verdict
 
-At publication and today, the clearest measure of the cost of streaming is the authors’ LRS3 comparison: visual-only word error rises from 38.6% offline to 50.6% online [[1]](#ref-1). The earlier 58.9% visual-only result from Afouras and colleagues has no matching delay constraint, leaving the external ranking open [[2]](#ref-2). The useful advance for a speech interface is a concrete estimate of how much recognition suffers when the decoder has to commit with limited future context. The paper’s low audiovisual error rate hides the scale of that problem for someone relying on the camera alone.
+Ma and colleagues report 50.6% word error for streaming lipreading on LRS3, against 38.6% for their offline model [[1]](#ref-1). At publication and today, the earlier 58.9% result from Afouras and colleagues leaves their rank at a fixed delay unresolved [[2]](#ref-2). The important result for a camera-only interface is how differently the streaming configuration affects the two input conditions. The audiovisual score moves little while the visual-only score deteriorates sharply. The experiment changes several parts of the recognizer together, so it leaves the cost of any one change open.
 
 ## Against the field, component by component
 
 ### M13 Device and cost
 
-**Usual approach:** Two of four reports in an early sample of online visual speech studies gave a latency, calculated delay or real-time factor. Both reports covered the same system. Ma and colleagues give enough timing detail to separate the wait for future frames from the time spent computing an answer [[1]](#ref-1).
-**State of the art:** In 2018 Afouras and colleagues reported 59.9% word error on LRS3-TED for their visual sequence decoder and 58.9% with an external language model [[2]](#ref-2). The streaming score in the newer study improves on both point estimates. Differences in training data, decoder and language support prevent assigning that difference to the streaming design.
+**Usual approach:** Two of four reports in an early sample of online visual speech studies gave a latency, calculated delay or real-time factor. That count measures reporting practice. Ma and colleagues specify the algorithmic wait for future frames [[1]](#ref-1).
+**State of the art:** The historical comparison concerns accuracy alone. In 2018 Afouras and colleagues reported 59.9% word error on LRS3-TED for their visual sequence decoder and 58.9% with an external language model [[2]](#ref-2). The streaming score in the newer study improves on both point estimates. Differences in training data, decoder and language support prevent assigning that difference to the streaming design.
 
-The more informative comparison holds the research group and benchmark fixed. Moving to streaming costs twelve percentage points of visual-only word error <!--calc-->. Even that result allows a substantial wait. The paper assigns 580 ms of algorithmic delay to the visual encoder, including 100 ms at the front end and 480 ms from the look-ahead window [[1]](#ref-1). The triggered attention decoder adds another 480 ms, giving 1,060 ms for the streaming audiovisual design [[1]](#ref-1). A user experiences the delay until a word becomes stable on screen. Encoder look-ahead measures only part of that interval.
+The more informative comparison holds the research group and benchmark fixed. The two visual-only results differ by twelve percentage points [[1]](#ref-1) <!--calc-->. The authors suggest that later frames help resolve ambiguous mouth shapes. The streaming encoder also uses chunked attention and causal convolution, and the decoder switches to triggered attention at inference [[1]](#ref-1). A controlled look-ahead sweep would separate the effect of later frames from the rest of that configuration. Even that result allows a substantial wait. The paper assigns 580 ms of algorithmic delay to the visual encoder, including 100 ms at the front end and 480 ms from the look-ahead window [[1]](#ref-1). The triggered attention decoder adds another 480 ms, giving 1,060 ms for the streaming audiovisual design [[1]](#ref-1). The paper gives this total for the combined system. Applying it to a camera-only product would require a separate timing measurement. A user experiences the delay until a word becomes stable on screen. Encoder look-ahead measures only part of that interval.
 
 The distinction matters because a system can process a minute of video in less than a minute and still make a person wait for each word. Throughput answers whether the system can keep up. A conversation also depends on how often the system revises words after displaying them.
 
@@ -21,12 +21,12 @@ The distinction matters because a system can process a minute of video in less t
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Spoken sentences | – | – | standard |
-| M02 Training-only supervision | Transcript labels | – | – | standard |
+| M02 Training-only supervision | Reference labels and joint CTC alignment for audiovisual training | – | – | standard |
 | M03 Training and adaptation | LRS3 training | – | – | standard |
 | M04 Use-time action | Visible speech | – | – | standard |
 | M05 Sensors | Mouth video | – | – | standard |
-| M06 Processing and decoding | Chunked attention and causal convolution | – | – | standard |
-| M07 Lexicon and LM | Triggered attention | – | – | standard |
+| M06 Processing and decoding | Chunked attention, causal convolution and triggered attention | – | – | standard |
+| M07 Lexicon and LM | External language model unspecified | – | – | not reported |
 | M08 Output | Sentence text | – | – | standard |
 | M09 Confirmation | – | – | – | not applicable |
 | M10 Correction | – | – | – | not applicable |
@@ -36,9 +36,9 @@ The distinction matters because a system can process a minute of video in less t
 
 ## Where the claims outrun the evidence
 
-The alignment result changes meaning when audio disappears. In the offline audiovisual comparison, adding the auxiliary losses moves word error from 2.2% to 2.0%. In the streaming audiovisual comparison both entries round to 2.6% [[1]](#ref-1). Those comparisons concern a decoder with access to both streams. The alignment targets draw on joint audiovisual evidence [[1]](#ref-1). They leave open whether a visual decoder alone would benefit from that supervision.
+The auxiliary-loss columns in Table 1 answer a question about audiovisual training. In the offline audiovisual comparison, adding the auxiliary losses moves word error from 2.2% to 2.0%. In the streaming audiovisual comparison both entries round to 2.6% [[1]](#ref-1). Those comparisons concern a decoder with access to both streams. In Section 3, the authors align the reference labels to the joint audio and video encoder’s CTC output and use that path to supervise the two streams [[1]](#ref-1). They leave open whether a visual decoder alone would benefit from that supervision.
 
-There is another change of conditions between the benchmark and a silent interface. Muting a video leaves the articulation of an audible utterance intact. A person deliberately mouthing the same words might use a different rhythm or range of movement. That distinction could change how much future context the decoder needs.
+The LRS3 videos show TED and TEDx talks [[1]](#ref-1). Muting a video leaves the articulation of an audible utterance intact. A person deliberately mouthing the same words might use a different rhythm or range of movement. That distinction could change how much future context the decoder needs.
 
 ## What the field needs next
 
