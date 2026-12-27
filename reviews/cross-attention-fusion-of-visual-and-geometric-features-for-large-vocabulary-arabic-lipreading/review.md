@@ -3,14 +3,14 @@ Samar Daou, Achraf Ben-Hamadou, Ahmed Rekik and Abdelaziz Kallel · arXiv, 2024 
 
 ## Verdict
 
-At publication and today, the most informative comparison for FusionNet’s 85.85% accuracy on LRW-AR is the authors’ 85.4% with separate attention on the same 33 landmarks [[1]](#ref-1). The earlier English sentence results of Auto-AVSR leave the external ranking on Arabic word recognition open [[2]](#ref-2). The contribution is a way to ask which facial movements add information once a decoder already sees the mouth. The reported advantage over separate attention is small. A more revealing finding is that the landmark set that works best on its own loses its lead when paired with pixels.
+At publication and today, external standing on LRW-AR remains unresolved. The closest internal comparison gives FusionNet 85.85% accuracy against 85.4% with separate attention on the same 33 landmarks [[1]](#ref-1). The contribution is a test of which landmark sets help when the decoder also sees mouth images. The reported advantage over separate attention is small. A more revealing finding is that the landmark set that works best on its own loses its lead when paired with pixels.
 
 ## Against the field, component by component
 
 ### M06 Processing and decoding
 
 **Usual approach:** In a historical sample of 156 studies on English and Mandarin word lipreading benchmarks, 106 mentioned three-dimensional convolution followed by a residual network. Daou and colleagues use this familiar visual front end and give the decoder a second representation of the same video [[1]](#ref-1).
-**State of the art:** In 2023 Auto-AVSR showed how scaling training data with automatic transcripts could bring visual-only word error on LRS3 down from 33.0% to 19.1% [[2]](#ref-2). That experiment changes the amount of training material. The Arabic comparison changes what the network receives from each clip. Word error over sentences and a fixed list of target words give no common measure of progress.
+**State of the art:** The 2023 Auto-AVSR result provides a historical example of data scaling. It showed how scaling training data with automatic transcripts could bring visual-only word error on LRS3 down from 33.0% to 19.1% [[2]](#ref-2). That experiment changes the amount of training material. The Arabic comparison changes what the network receives from each clip. Word error on English sentences and accuracy on Arabic word classes give no common ranking.
 
 The useful control starts with the 83.45% image baseline [[1]](#ref-1). Even this pathway uses landmarks to align the face before cropping the mouth [[1]](#ref-1). What the extra branch buys is continued access to coordinates after alignment. Calling the result a gain from using landmarks would miss the distinction between a preprocessing aid and a feature the classifier can use directly.
 
@@ -36,14 +36,14 @@ With coordinates alone, accuracy rises from 62.33% for 33 points to 65.45% for 6
 
 ## Where the claims outrun the evidence
 
-Concatenating the 33 points with image features gives 83.75% accuracy [[1]](#ref-1). The gap to cross-attention looks substantial against that baseline. It shrinks to 0.45 percentage points against separate attention <!--calc-->. A paired count of which clips each model gets right would tell us whether the difference rests on a few speakers or recurs across the sample.
+Concatenating the 33 points with image features gives 83.75% accuracy [[1]](#ref-1). The gain is 2.10 percentage points over concatenation but only 0.45 points over separate attention <!--calc-->. The latter comparison better isolates the choice of attention mechanism, although the parameter budgets could still differ. A paired count of which clips each model gets right would tell us whether the difference rests on a few speakers or recurs across the sample.
 
-LRW-AR contains 20,000 clips covering 100 word classes from 36 speakers [[1]](#ref-1). The reported division allocates 80% to training and 10% each to validation and test [[1]](#ref-1). These proportions tell us little about recognition of an unfamiliar face. A model can exploit stable facial geometry whenever the same speaker appears on both sides of a split. The protocol leaves that possibility unresolved.
+LRW-AR contains 20,000 clips covering 100 word classes from 36 speakers [[1]](#ref-1). The reported division allocates 80% to training and 10% each to validation and test [[1]](#ref-1). If the split is exact, the test set contains 2,000 clips and each correct prediction changes pooled accuracy by 0.05 percentage points <!--calc-->. The reported 62.33% for landmarks alone falls between those steps [[1]](#ref-1). An average across runs or a different denominator could explain the discrepancy. Without the underlying counts, small margins deserve caution.\n\nThese proportions tell us little about recognition of an unfamiliar face. A model can exploit stable facial geometry whenever the same speaker appears on both sides of a split. The protocol leaves that possibility unresolved.
 
 ## What the field needs next
 
 - M06. Hold out entire speakers and compare the two attention designs with the same parameter budget and several training seeds. Report paired differences for each speaker.
-- M06. Replace each landmark trajectory with its average shape over the clip. Then subtract that average from the original trajectory and test the residual movement alone. These controls separate identity cues from movement cues.
+- M06. Replace each landmark trajectory with its average shape over the clip. Then subtract that average from the original trajectory and test the residual movement alone. These controls test static shape and changing geometry separately. Movement patterns can still identify a speaker.
 
 ## Questions for the authors
 
@@ -53,7 +53,7 @@ Which word pairs account for the reversal between the two landmark sets? Does it
 
 ### word-lipreading-visual-frontend
 
-Inclusion rule: studies naming LRW or LRW-1000 and its CAS-VSR-W1K alias, classified by front-end mentions. Of 7,345 slot-filled studies, 156 were pattern matches. The historical count of 106 includes mentions and is an upper bound on confirmed use in that sample. Full texts: [[1]](#ref-1), [[2]](#ref-2).
+Inclusion rule: studies naming LRW or LRW-1000 and its CAS-VSR-W1K alias, classified by front-end mentions. Of 7,345 slot-filled studies, 156 were pattern matches. The 106 matches include related-work mentions. At most that many of the matched reports used the design. Full texts: [[1]](#ref-1), [[2]](#ref-2).
 
 ## References
 
