@@ -1,0 +1,63 @@
+{
+ "slug": "streaming-audio-visual-speech-recognition-with-alignment-regularization",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-27T03:08:15+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-27T03:05:08+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-27T03:08:15+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-27T03:05:28+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-27T03:07:44+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "six recommendations addressed.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-27T03:08:29+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 38 found, 0 missing, 0 unchecked (unstated, figure-only or no source)",
+  "topic counts M13-streaming-lip-reading-decoding": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "22ce33bdf9ad1de3e9dd696a1992f91af163238b57ef219422fa71f47a284631",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "21773c84b0ea49bd23a2b67635bfc40ccd8b6f38461600ba868022f77fad6bd1",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 6068,
+  "final": 6702
+ }
+}
