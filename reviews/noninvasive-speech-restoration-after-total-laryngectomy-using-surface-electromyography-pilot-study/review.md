@@ -3,16 +3,16 @@ Naresh K. Kaushal, Daniel C. Comstock, Peter C. Belafsky, Adolfo Ramirez-Aristiz
 
 ## Verdict
 
-The pilot’s 20.16% listener word error rate for one patient and the earlier 10.3% error for machine recognition measure different outcomes, leaving the pilot’s rank open at publication and today [[1]](#ref-1), [[2]](#ref-2). The useful advance is that a patient who can no longer phonate can train a system that produces speech without supplying a paired recording of their own postoperative voice. The score stops before the step that gives the voice a personal identity [[1]](#ref-1).
+The pilot reports 20.16% listener word error on generic speech from one patient, while the earlier eight-sensor system reported 10.3% machine recognition error [[1]](#ref-1), [[2]](#ref-2). These endpoints leave the pilot’s rank at publication and today unresolved by this comparison. The clinical advance is evidence that a patient can train a speech synthesis system without providing paired recordings of their own postoperative voice [[1]](#ref-1). The score stops before the step that gives the voice a personal identity [[1]](#ref-1).
 
 ## Against the field, component by component
 
 ### M06 Processing and decoding
 
-**Usual approach:** Among 83 surface electromyography (EMG) speech records, 18 mention hand-crafted time-domain features. The consequential design choice here lies at the other end of the decoder. What should the muscle signals predict when the intended speaker cannot record an audible target?
-**State of the art:** Meltzner and colleagues demonstrated text recognition from silent articulation in eight people after laryngectomy with a vocabulary of 2,500 words [[2]](#ref-2). Gowda and colleagues demonstrated synthesis from learned speech representations with a participant with ALS [[3]](#ref-3). These results establish separate precedents for clinical recognition and for synthesis from learned representations. They leave open whether such a synthesis target can work for a person without a larynx.
+**Usual approach:** Among 83 surface electromyography (EMG) speech records, 18 mention hand-crafted time-domain features. That count describes inputs. For a precedent on what the decoder predicts, consider the phoneme models that Meltzner and colleagues used to recognize words after laryngectomy [[2]](#ref-2).
+**State of the art:** The 2018 clinical study demonstrated word recognition from silent articulation in eight people after laryngectomy with a vocabulary of 2,500 words [[2]](#ref-2). In 2025 Gowda and colleagues demonstrated synthesis from learned speech representations with a participant with amyotrophic lateral sclerosis [[3]](#ref-3). These results establish separate precedents for clinical recognition and for synthesis from learned representations. They leave open whether such a synthesis target can work for a person without a larynx.
 
-Kaushal and colleagues predict speaker-independent speech units [[1]](#ref-1). The distinction between a speech unit and a speaker matters. The core decoder requires no patient audio [[1]](#ref-1). The muscle recordings still come from the person who will use the system. A successful recording session therefore supports a new way to train an individual system. It says little about whether a decoder trained on one patient can serve another.
+Kaushal and colleagues predict speaker-independent speech units [[1]](#ref-1). The distinction between a speech unit and a speaker matters. The core decoder requires no patient audio [[1]](#ref-1). The muscle recordings still come from the person who will use the system. The result supports the feasibility of training an individual speech-unit decoder after total laryngectomy. It says little about whether a decoder trained on one patient can serve another.
 
 The practical alternative is to decode words and have a speech synthesizer read them aloud. That route also avoids asking the patient to phonate. A fair comparison would give both systems the same muscle recordings and ask listeners to transcribe both outputs. Without that control, the pilot establishes feasibility while the benefit of predicting units remains open.
 
@@ -22,9 +22,9 @@ The practical alternative is to decode words and have a speech synthesizer read 
 |---|---|---|---|---|
 | M01 Training-time action | Silent articulation | – | – | standard |
 | M02 Training-only supervision | Speech units | – | – | standard |
-| M03 Training and adaptation | Individual training | – | – | standard |
+| M03 Training and adaptation | Individual training in one session | – | – | standard |
 | M04 Use-time action | Silent mouthing | – | – | standard |
-| M05 Sensors | Surface EMG | – | – | standard |
+| M05 Sensors | Nine selected patient channels | – | – | standard |
 | M06 Processing and decoding | Speech units to audio | Time-domain feature mentions (18) | Different endpoints | standard |
 | M07 Lexicon and LM | Dates and times | – | – | standard |
 | M08 Output | Generic speech | – | – | standard |
@@ -32,13 +32,13 @@ The practical alternative is to decode words and have a speech synthesizer read 
 | M10 Correction | – | – | – | not reported |
 | M11 Reference construction | Prompt words | – | – | standard |
 | M12 Evaluation | Listener word error | – | – | standard |
-| M13 Device and cost | Single visit | – | – | standard |
+| M13 Device and cost | Device cost | – | – | not reported |
 
 ## Where the claims outrun the evidence
 
-The study held out 19 of 499 date and time prompts and used five human transcribers [[1]](#ref-1). Their mean word error rate was 20.16% for the patient and 14.88% for the healthy reference [[1]](#ref-1). One person per condition leaves anatomy, articulation strategy and recording quality entangled. More listeners could sharpen the estimate for those recordings without adding evidence about variation among patients.
+The study held out 19 of 499 date and time prompts and used five human transcribers [[1]](#ref-1). Their mean word error rate was 20.16% for the patient and 14.88% for the healthy reference [[1]](#ref-1). One person per condition leaves anatomy, articulation strategy and recording quality entangled. Listeners also agreed less closely on which utterances were easy for the patient than for the reference speaker. The mean pairwise correlation of their per-utterance fractions of correct words was 0.48 versus 0.83 [[1]](#ref-1). That makes the distribution of errors across messages especially relevant.
 
-The recording session also defines the scope of the result [[1]](#ref-1). A user who removes the electrodes at night needs the system to work after putting them back on. Holding out phrases within a session leaves that problem untouched.
+The authors explicitly limit the data to a single recording session [[1]](#ref-1). A user who removes the electrodes at night needs the system to work after putting them back on. Holding out phrases within a session leaves that problem untouched.
 
 The personalized output passes through text and uses archived audio [[1]](#ref-1). A voice can sound familiar while saying the wrong date. The listener score for the generic output gives no estimate of how often the extra stage changes a word.
 
