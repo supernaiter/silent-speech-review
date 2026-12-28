@@ -2866,6 +2866,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations |  |  |
 | Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses |  |  |
 
+## speaker-independent
+
+- Table: [`speaker-independent.csv`](speaker-independent.csv) (6960 slot-filled, 232 pattern match, usual design in 82, 2 read in full)
+- Inclusion rule: Ledger mention of speaker-independent or held-out speaker evaluation; includes other speech modalities. Not confirmed use.
+- Used in: [Automated Classification of Phonetic Segments in Child Speech Using Raw Ultrasound Imaging](../../reviews/automated-classification-of-phonetic-segments-in-child-speech-using-raw-ultrasound-imaging/)
+
 ## speech-decoding-information-and-coverage-measure
 
 - Table: [`speech-decoding-information-and-coverage-measure.csv`](speech-decoding-information-and-coverage-measure.csv) (6960 slot-filled, 36 pattern match, usual design in 7, 4 read in full)
