@@ -15,7 +15,8 @@ This file is the authority on where things live in silent-speech-review. People 
 ## Layout
 
 ```
-README.md                          generated  component reviews first, then all papers by sensor, field figures
+README.md                          generated  component reviews first, then papers by sensor (newest rows of long sections), field figures
+sections/<sensor>.md               generated  full paper table of a section too long for the README
 CONTRIBUTING.md, CITATION.cff, LICENSE
 docs/STRUCTURE.md                  source     this file
 
