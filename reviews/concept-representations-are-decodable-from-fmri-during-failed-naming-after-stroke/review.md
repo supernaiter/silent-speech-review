@@ -4,17 +4,17 @@ Nicholas Riccardi, Chris Rorden, Julius Fridriksson, Leonardo Bonilha · Researc
 
 ## Verdict
 
-At publication and today, the advance over earlier work is a test of observed naming failure, with no matched benchmark for the whole-brain pairwise score of 0.598 against 0.50 chance on individual incorrect trials [[1]](#ref-1). Tang et al. had already decoded new stories from single-trial fMRI after stroke [[2]](#ref-2). Riccardi and colleagues could ask whether a picture that someone named on one visit still evoked a recognizable brain pattern on a visit when the name escaped them. The evidence supports discrimination of pictured concepts during failure. Whether the decoder can recover a word the speaker independently intended remains open.
+At publication and today, neither comparison study supplies a matched benchmark for the whole-brain pairwise score of 0.598 against 0.50 chance on individual naming errors [[1]](#ref-1). Tang et al. had already decoded the content of new stories from single-trial fMRI after stroke [[2]](#ref-2). Riccardi and colleagues took the evaluation a step further. When someone named a picture on one visit and failed on another, could a decoder still distinguish its meaning? The evidence supports discrimination of pictured concepts during failure. Whether the decoder can recover a word the speaker independently intended remains open.
 
 ## Against the field, component by component
 
 ### M12 Observed naming failure and the unit of evaluation
 
-**Usual approach:** Of the two comparison studies, one scored decoded text against story content. Tang et al. tested three people after stroke [[2]](#ref-2). Riccardi et al. attach the score to an independently observed naming outcome [[2]](#ref-2), [[1]](#ref-1).
+**Usual approach:** Both comparison studies scored a match to known content. In the earlier one, Tang et al. compared decoded text with a story heard by three participants with post-stroke aphasia [[2]](#ref-2). Riccardi et al. add a behavioral reference for each trial. Trained examiners scored the spoken responses and counted self-corrections as successes [[1]](#ref-1).
 
-**State of the art:** In 2026, Swiderski et al. [concurrent] tested whether two neural patterns averaged across runs could be assigned to two pictured meanings more accurately than the reverse assignment. Riccardi et al. score a single pattern from an unsuccessful attempt against a target and a distractor [[3]](#ref-3), [[1]](#ref-1).
+**State of the art:** In July 2026, Swiderski et al. [concurrent] tested whether two neural patterns averaged across runs could be assigned to two pictured meanings more accurately than the reverse assignment [[3]](#ref-3). Riccardi et al. score a single pattern from an unsuccessful attempt against a target and a distractor [[3]](#ref-3), [[1]](#ref-1).
 
-Swiderski’s 71.03% mean across six participants with aphasia measures joint assignments of pairs drawn from 57 nouns [[3]](#ref-3). A strong match for one noun can carry a weak match for the other in that joint score [[3]](#ref-3). Riccardi and colleagues refit the decoder for each of 38 comparisons per target. Each fit excludes the target and its current distractor from all training sources [[1]](#ref-1). The scores use different decision rules. Both leave open how often a listener would recover the intended word [[3]](#ref-3), [[1]](#ref-1).
+Swiderski’s 71.03% mean across six participants with aphasia measures joint assignments of pairs drawn from 57 nouns [[3]](#ref-3). A strong match for one noun can carry a weak match for the other in that joint score [[3]](#ref-3). Riccardi and colleagues refit the decoder for each of 38 comparisons per target [[1]](#ref-1). Each fit excludes the target and its current distractor from all training sources [[1]](#ref-1). The scores use different decision rules. Both leave open how often a listener would recover the intended word [[3]](#ref-3), [[1]](#ref-1).
 
 The strongest evidence comes from the 15–31 pictures per person that elicited both outcomes (Fig. 3d) [[1]](#ref-1). Holding picture and session effects constant, language-network semantic accuracy rose by 0.063 on failures relative to successes (group p = 0.046, individually significant in 2/5) [[1]](#ref-1). The contrast exceeded that in visual cortex by 0.075 (p = 0.009) [[1]](#ref-1). The measured difference between regions gives a stronger localization argument than a significant effect in one region alone [[1]](#ref-1).
 
@@ -22,27 +22,27 @@ The strongest evidence comes from the 15–31 pictures per person that elicited 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Earlier naming sessions | Participant data | – | standard |
-| M02 Training-only supervision | Picture names mapped to word vectors | Stimulus labels | – | standard |
-| M03 Training and adaptation | Participant fit with supplementary data | Cross-person transfer | – | standard |
-| M04 Use-time action | Attempted naming aloud | Listening or imagery | – | standard |
-| M05 Sensors | Sparse fMRI | Functional MRI | – | standard |
-| M06 Processing and decoding | Ridge prediction of meaning vectors | Semantic readout | – | standard |
-| M07 Lexicon and LM | Two reference meanings per test | Fixed alternatives | – | standard |
-| M08 Output | Pairwise match score | Semantic similarity | Continuous text in the story task | standard |
+| M01 Training-time action | Earlier naming sessions | – | – | standard |
+| M02 Training-only supervision | Picture names mapped to word vectors | – | – | standard |
+| M03 Training and adaptation | Participant fit with supplementary data | – | – | standard |
+| M04 Use-time action | Attempted naming aloud | Story listening | – | standard |
+| M05 Sensors | Sparse fMRI | fMRI in both comparators | – | standard |
+| M06 Processing and decoding | Ridge prediction of meaning vectors | Stimulus-based semantic decoding | – | standard |
+| M07 Lexicon and LM | Two reference meanings per test | – | – | standard |
+| M08 Output | Pairwise match score | Decoded text for stories | – | standard |
 | M09 Confirmation | Offline test | – | – | not applicable |
 | M10 Correction | Offline test | – | – | not applicable |
-| M11 Reference construction | Examiner scores and picture labels | Stimulus identity | Visual similarity control | standard |
-| M12 Evaluation | Within-picture failure contrast | Content match (1) | Two-item assignment in covert feature generation | ahead |
-| M13 Device and cost | Repeated scanner visits | Scanner acquisition | – | standard |
+| M11 Reference construction | Examiner scores and picture labels | Cue content in the story task | Image similarity control in feature generation | standard |
+| M12 Evaluation | Within-picture failure contrast | Story content in Tang et al. (1) | Joint assignment in Swiderski et al. | ahead |
+| M13 Device and cost | Repeated scanner visits | – | – | standard |
 
 ## Where the claims outrun the evidence
 
-Longer retrieval attempts could keep picture-specific activity detectable when the scanner samples it. That explanation survives the same-picture comparison and the removal of a common error pattern. With one delayed volume per attempt and no response latencies, the experiment cannot distinguish prolonged search from a more informative semantic representation [[1]](#ref-1).
+The authors identify a timing problem that survives the same-picture comparison. A longer retrieval attempt could keep activity detectable when the scanner samples it. With a single delayed volume and no response latencies, the study cannot distinguish prolonged search from a richer representation [[1]](#ref-1).
 
 The language-network contrast for the visual feature model was +0.005 (p = 0.431) [[1]](#ref-1). Establishing semantic specificity requires a direct test of the difference between the two models’ outcome effects [[1]](#ref-1).
 
-Omissions weaken the explanation that the decoder picked up a related word spoken aloud. Whole-brain accuracy reached 0.598, individually significant in 3/4 participants with at least five omissions [[1]](#ref-1). The picture still supplied the answer key even when the participant said nothing [[1]](#ref-1).
+The clearest test of a spoken-word explanation comes from omissions, when no overt response was recorded. In this subset, single-volume whole-brain accuracy also averaged 0.598 and exceeded chance individually in 3 of the 4 participants with at least five omissions [[1]](#ref-1). The picture still supplied the answer key even when the participant said nothing [[1]](#ref-1).
 
 ## What the field needs next
 
@@ -56,17 +56,25 @@ Omissions weaken the explanation that the decoder picked up a related word spoke
 
 ## Appendix: literature search
 
-**Topic:** `clinical-fmri-semantics-during-naming-failure`
+The topic was `clinical-fmri-semantics-during-naming-failure`.
 
-**Inclusion rule:** Human fMRI studies decoding concept identity or content in post-stroke aphasia during comprehension, imagination, feature generation or naming. Count duplicate versions once. Exclude diagnosis, severity prediction, generic language maps, acoustic speech recognition, reviews and healthy-only studies.
+**Inclusion rule**
 
-**Selection:** 8,995 folders scanned (7,388 unique studies), 8,381 slot-filled folders (6,960 unique studies), 5 pattern matches (5 unique studies), 0 full-text-only matches. One indexed study met the inclusion rule. One additional concurrent study came from the reference list.
+Include human fMRI studies decoding concept identity or content in post-stroke aphasia during comprehension, imagination, feature generation or naming. Count duplicate versions once. Exclude diagnosis, severity prediction, generic language maps, acoustic speech recognition, reviews and healthy-only studies.
 
-**Evidence level:** Confirmed. Scoring against stimulus content or prompted imagery occurred in 1/1 eligible indexed comparator. The estimate describes that comparator alone.
+**Selection**
 
-**Full texts:** Riccardi et al. [[1]](#ref-1), Tang et al. (prior) [[2]](#ref-2) and Swiderski et al. [concurrent] [[3]](#ref-3).
+The search covered 8,995 folders (7,388 unique studies), including 8,381 slot-filled folders (6,960 unique studies) and 5 pattern matches (5 unique studies). One indexed study met the inclusion rule. One additional concurrent study came from the reference list.
 
-**Known-item recall:** 1/1 indexed known item recovered (1.00).
+**Confirmed comparisons**
+
+Scoring against stimulus content or prompted imagery occurred in 1/1 eligible indexed comparator. The estimate describes that comparator alone.
+
+**Full texts and posting dates**
+
+Riccardi et al. (22 December 2026) [[1]](#ref-1), Tang et al. (8 April 2026, prior) [[2]](#ref-2) and Swiderski et al. (25 July 2026) [concurrent] [[3]](#ref-3).
+
+Known-item recall was 1/1 (1.00).
 
 ## References
 
