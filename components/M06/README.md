@@ -27,6 +27,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Visual-only or audio-visual speech recognizers of one filtered lip-reading decoder population (optical-camera input and a lip-reading, VSR or AVSR term in the study record, or such a term in the title), versions merged by real title, non-decoders removed; every prior decoder labelled from its main text by its own visual features (appearance features from mouth-region pixels: raw or subsampled pixels, PCA, DCT, LDA, sieves, appearance models; or shape and contour parameters only), by per-utterance mean removal of appearance features or of image intensity, and by any test or training procedure for mouth-region position errors. Boundary: features only cited in related work do not count; a study with both shape and appearance features counts as appearance; perception, synthesis, tracking-only and corpus papers are excluded; dated against 2005-07.
 - Used in: [Problems associated with current area-based visual speech feature extraction techniques](../../reviews/problems-associated-with-current-area-based-visual-speech-feature-extraction-techniques/)
 
+## articulation-alignment
+
+- Table: [`articulation-alignment.csv`](articulation-alignment.csv) (7345 slot-filled, 10 pattern match, usual design in 3, 3 read in full)
+- Inclusion rule: Broad ledger matches for EEG speech alignment or session evaluation. Match counts are discovery candidates, not full-text confirmed prevalence.
+- Used in: [Recovering Intention from Distorted Speech in Patients Using EEG](../../reviews/recovering-intention-from-distorted-speech-in-patients-using-eeg/)
+
 ## articulator-video-spatiotemporal-front-end
 
 - Table: [`articulator-video-spatiotemporal-front-end.csv`](articulator-video-spatiotemporal-front-end.csv) (7345 slot-filled, 1342 pattern match, usual design in 380, 5 read in full)
