@@ -3,18 +3,18 @@ Simeng Huang, Fengliang He, Xiubin Fan, Xiangyu Xu, Jiadi Yu and Hong-Ning Dai �
 
 ## Verdict
 
-At release and today, HushCast’s 95.2% personalized command accuracy has no matched ranking against MuteIt’s 94.8% on unvoiced words [[1]](#ref-1), [[2]](#ref-2). The advance is a hardware result. A single inertial sensor inside commercial glasses picks up enough motion to distinguish a small set of silently mouthed commands. The hardest test for that design came when four wearers walked. Even with training tailored to walking, their scores fell to roughly 31–47% (Fig. 14) [[1]](#ref-1). For someone who wants to issue a command on the move, that range matters more than the stationary average.
+At release and today, HushCast’s 95.2% personalized command accuracy has no matched ranking against MuteIt’s 94.8% on unvoiced words in noise-free conditions [[1]](#ref-1), [[2]](#ref-2). A single inertial sensor inside commercial glasses picks up enough motion to distinguish a small set of silently mouthed commands. The hardest test for that design came when four wearers walked. Even with training tailored to walking, their scores fell to roughly 31–47% (Fig. 14) [[1]](#ref-1). For someone who wants to issue a command on the move, that range matters more than the stationary average.
 
 ## Against the field, component by component
 
 ### M12 Which movements can the decoder ignore?
 
-**Usual approach:** A quiet recording tests whether the wearer can repeat a gesture. MuteIt also tested movement with ten users and a second inertial sensor to help cancel body motion [[2]](#ref-2). HushCast asks how far one frame sensor and motion-specific training can go [[1]](#ref-1).
-**State of the art:** The 2022 earable study reported a mean of 91% across motion scenarios [[2]](#ref-2). That pooled result leaves the walking score unresolved in this comparison. HushCast separates walking from head movement, which yielded about 75–91% in the four-person test [[1]](#ref-1).
+**Usual approach:** Both studies tested repeated commands and movement. MuteIt tested movement with ten users and a second inertial sensor to help cancel body motion [[2]](#ref-2). HushCast asks how far one frame sensor and motion-specific training can go [[1]](#ref-1).
+**State of the art:** The 2022 earable study reported 91.9% word recognition while walking (Fig. 20) [[2]](#ref-2). Its twin-sensor setup also beat three single-sensor alternatives in its own motion test (Fig. 19) [[2]](#ref-2). The difference between that study and HushCast mixes sensor placement, hardware, vocabulary and training. It does not measure the benefit of a second sensor on glasses. HushCast separates walking from head movement, which yielded about 75–91% in the four-person test [[1]](#ref-1).
 
 The cleanest evidence for a design choice comes from Table 3. Replacing selected articulation intervals with the full ten-second recording reduced overall accuracy from 95.2% to 89.6% [[1]](#ref-1). This control holds the position of the sensor fixed. It gives the timing step credit for discarding unhelpful parts of a recording. It says little about what happens when a step and a syllable move the frame at the same instant.
 
-The movement experiment makes that distinction testable. The training mixtures add separately recorded movements to stationary commands. The test uses people actually mouthing commands while walking [[1]](#ref-1). A person can change how they articulate as they walk, and the frame can shift on the nose. Adding signals recorded in isolation leaves both interactions untested. A comparison with training on real walking trials would tell us how much of the loss comes from the simulation.
+The movement experiment makes that distinction testable. The training mixtures add separately recorded movements to stationary commands. The test uses people actually mouthing commands while walking [[1]](#ref-1). A person can change how they articulate as they walk, and the frame can shift on the nose. The synthetic mixtures omit those interactions. The real walking test exposes the system to both without separating their effects. A comparison with training on real walking trials would tell us how much of the loss comes from the simulation.
 
 ## The 13 components
 
