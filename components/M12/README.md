@@ -444,6 +444,16 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Cross-brain transfer of high-performance intracortical speech and handwriting decoders |  |  |
 | Teaching Wav2Vec2 the language of the brain | 2025 |  |
 
+## clinical-fmri-semantics-during-naming-failure
+
+- Table: [`clinical-fmri-semantics-during-naming-failure.csv`](clinical-fmri-semantics-during-naming-failure.csv) (6960 slot-filled, 5 pattern match, usual design in 1, 3 read in full)
+- Inclusion rule: Human fMRI studies of post-stroke aphasia that decode the identity or content of concepts. Include comprehension, imagination, feature generation and naming. Count duplicate versions once. Compare a score attached to an observed naming failure against pooled content or task scores. Exclude diagnosis, symptom severity prediction, generic language activity maps, acoustic ASR, reviews and healthy-only studies.
+- Used in: [Concept representations are decodable from fMRI during failed naming after stroke](../../reviews/concept-representations-are-decodable-from-fmri-during-failed-naming-after-stroke/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding concept representations in aphasia after stroke | 2026 |  |
+
 ## cmlr-lipreading-comparison-coverage
 
 - Table: [`cmlr-lipreading-comparison-coverage.csv`](cmlr-lipreading-comparison-coverage.csv) (0 confirmed, 0 candidates read, 0 unread)

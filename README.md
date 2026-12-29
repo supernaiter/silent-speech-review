@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **935 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-29.
+Reviews of **936 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-29.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (33) · [Surface EMG](#surface-emg) (61) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (357) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (399) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (36) · [Other sensors](#other-sensors) (32)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (33) · [Surface EMG](#surface-emg) (61) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (358) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (399) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (36) · [Other sensors](#other-sensors) (32)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 913; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 914; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -147,7 +147,7 @@ Newest 15 of 61. **[All 61 papers](sections/emg.md)**
 
 ## Brain signals (EEG, MEG, intracortical)
 
-Newest 15 of 357. **[All 357 papers](sections/brain.md)**
+Newest 15 of 358. **[All 358 papers](sections/brain.md)**
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -164,8 +164,8 @@ Newest 15 of 357. **[All 357 papers](sections/brain.md)**
 | 2026 | [Brain2voice 2.0: High-performance voice synthesis brain-computer interface](reviews/brain2voice-2-0-high-performance-voice-synthesis-brain-computer-interface/) | Voice synthesis from attempted sentence speech (cued sentences) | Open (cued sentences) | One participant (ALS, severe dysarthria) | 195-day dataset; 128 held-out benchmark trials | Attempted speech | 5.24% mean naive-listener WER (median 0%), offline simulated causal inference |
 | 2026 | [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/) | Intracortical attempted-speech brain-to-text decoding (Brain-to-Text '25 data, with '24 and inner-speech data pooled) | Open vocabulary (benchmark sentences) | One test participant (T15); training adds T12 and inner-speech participants | Benchmark test split and hidden competition split | Attempted speech | 8.7% WER end-to-end on the '25 competition split (one model, no external LM); 5.2% with WFST and 5-gram rescoring |
 | 2026 | [Comparison of Lightweight EEG Pipelines for Silent Speech Interfaces](reviews/comparison-of-lightweight-eeg-pipelines-for-silent-speech-interfaces/) |  |  | Not stated | Not stated | Not stated |  |
+| 2026 | [Concept representations are decodable from fMRI during failed naming after stroke](reviews/concept-representations-are-decodable-from-fmri-during-failed-naming-after-stroke/) | Semantic decoding during failed picture naming | 39 test concepts | Five participants with chronic post-stroke aphasia | Repeated sessions within each participant | Attempted spoken naming, including omissions | 0.598 whole-brain pairwise accuracy on single volumes from incorrect trials |
 | 2026 | [Confidence-Ordering Reversal under Contextual Priors in Neural Decoding](reviews/confidence-ordering-reversal-under-contextual-priors-in-neural-decoding/) | Heard-speech retrieval of 3-s audio segments from MEG with a contextual prior and confidence-gated set output | Closed pools: 1,464 candidates from 123 sentences (MEG-MASC); 825 candidates (MOUS) | 27 (MEG-MASC) and 96 (MOUS) listeners; participants shared across splits | Stimulus-identity split | Offline | Top-1 58.82% (MEG-MASC) and 29.98% (MOUS) with the history prior; emission 74.5% vs 56.7% for the fused margin at 92.24% coverage |
-| 2026 | [Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model](reviews/constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis/) |  |  | Not stated | Not stated | Not stated |  |
 
 ## Radar, RF & Wi-Fi
 
