@@ -1265,6 +1265,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2024 |  |
 | Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network | 2021 |  |
 
+## inertial-glasses-commands
+
+- Table: [`inertial-glasses-commands.csv`](inertial-glasses-commands.csv) (6960 slot-filled, 15 pattern match, usual design in 3, 2 read in full)
+- Inclusion rule: Inertial sensing for silent or unvoiced command decoding. Broad ledger proximity matches are candidates, not confirmed studies. Compare single-frame sensing with jaw-proximal reference sensors.
+- Used in: [Can your glasses “hear” your silently mouthed commands?](../../reviews/can-your-glasses-hear-your-silently-mouthed-commands/)
+
 ## inner-speech-versus-rest-epoch-order
 
 - Table: [`inner-speech-versus-rest-epoch-order.csv`](inner-speech-versus-rest-epoch-order.csv) (7345 slot-filled, 5 pattern match, usual design in 4, 5 read in full)
