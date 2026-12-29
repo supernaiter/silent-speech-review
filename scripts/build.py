@@ -4,7 +4,7 @@
 Sources: data/reviews.jsonl, data/field.json, reviews/<slug>/{review.md, verdict.json, refs.bib, slots.json,
 figures.json, evaluation*.md, triage.md}, components/<Mxx>/<topic>.json.
 Generated: README.md, data/papers.csv, data/metadata.json, figures/ (field figures),
-reviews/<slug>/README.md, reviews/<slug>/figures/*.svg, components/README.md,
+reviews/<slug>/README.md, reviews/<slug>/figures/*.svg, sections/<sensor>.md, components/README.md,
 components/<Mxx>/README.md, components/<Mxx>/<topic>.csv.
 
     python3 scripts/build.py           # write files
@@ -464,7 +464,7 @@ def anchor(title):
     return s.replace(" ", "-")
 
 
-def table(rows):
+def table(rows, prefix="reviews/"):
     out = [
         "| Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -472,11 +472,33 @@ def table(rows):
     for p in rows:
         e = p["en"]
         out.append(
-            f"| {p['year']} | [{cell(p['title'])}](reviews/{p['slug']}/) | {cell(e['task'])} | "
+            f"| {p['year']} | [{cell(p['title'])}]({prefix}{p['slug']}/) | {cell(e['task'])} | "
             f"{cell(e['vocabulary'])} | {cell(e['speaker'])} | {cell(e['session'])} | {cell(e['mode'])} | "
             f"{cell(e['key_result'])} |"
         )
     return out
+
+
+# GitHub cuts a README off at 500 KiB, so a long section keeps its newest rows
+# there and its full table on sections/<sensor>.md.
+SECTION_MAX = 40
+SECTION_NEWEST = 15
+SECTIONS_DIR = ROOT / "sections"
+
+
+def section_pages(papers):
+    files = {}
+    for key, n in counts(papers):
+        if key == "surveys" or n <= SECTION_MAX:
+            continue
+        en, _ = SECTION_TITLES[key]
+        rows = [p for p in papers if section_of(p) == key]
+        out = [f"# {en}: silent speech papers", "",
+               f"All {n} reviewed papers in this section, newest first. "
+               "[How to read the table](../README.md#how-to-read-the-tables) · [All sections](../README.md)", "",
+               *table(rows, "../reviews/")]
+        files[SECTIONS_DIR / f"{key}.md"] = "\n".join(out) + "\n"
+    return files
 
 
 def has_component_review(p):
@@ -572,6 +594,9 @@ def readme(papers):
             out += [f"## {en}", ""]
             out += [f"- [{p['title']}](reviews/{p['slug']}/) ({p['year']}). {blurb(p)}" for p in rows]
             out.append("")
+        elif n > SECTION_MAX:
+            out += [f"## {en}", "", f"Newest {SECTION_NEWEST} of {n}. **[All {n} papers](sections/{key}.md)**", ""]
+            out += table(rows[:SECTION_NEWEST]) + [""]
         else:
             out += [f"## {en}", ""] + table(rows) + [""]
     out += [
@@ -582,6 +607,7 @@ def readme(papers):
         "| [`data/papers.csv`](data/papers.csv) | One row per paper with the English evaluation fields, links and tags. |",
         "| [`data/reviews.jsonl`](data/reviews.jsonl) | Bibliographic data, classification and English summary fields for every paper, plus the older itemized reviews. |",
         "| [`reviews/`](reviews/) | One folder per paper: the readable page, and for component reviews the review text, references, per-component verdicts, figures, and the independent evaluation with its triage. |",
+        "| [`sections/`](sections/) | The full paper table of each long section. |",
         "| [`components/`](components/) | The 13 components (M01–M13): for each topic searched across the field, every candidate paper with its include/exclude decision and reason. |",
         "| [`docs/STRUCTURE.md`](docs/STRUCTURE.md) | Where every file lives and which files are generated. |",
         "",
@@ -672,6 +698,7 @@ def outputs(papers):
         for fig in paper_figures(p):
             for mode, svg in (F.render(fig) or {}).items():
                 files[paper_dir(p) / "figures" / f"{fig['id']}-{mode}.svg"] = svg
+    files.update(section_pages(papers))
     files.update(component_outputs(papers))
     f = FIELD_JSON
     for fig in (json.loads(f.read_text(encoding="utf-8"))["figures"] if f.exists() else []):
@@ -692,6 +719,7 @@ def main():
     stale += [p for p in REVIEWS_DIR.glob("*/figures/*.svg") if p not in expected] if REVIEWS_DIR.exists() else []
     stale += [p for p in FIG_DIR.rglob("*.svg") if p not in expected] if FIG_DIR.exists() else []
     stale += [p for p in COMPONENTS_DIR.rglob("*") if p.suffix in (".md", ".csv") and p not in expected] if COMPONENTS_DIR.exists() else []
+    stale += [p for p in SECTIONS_DIR.glob("*.md") if p not in expected]
     if check:
         bad = [str(p.relative_to(ROOT)) for p, text in files.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
         bad += [str(p.relative_to(ROOT)) + " (not in data)" for p in stale]
@@ -706,7 +734,7 @@ def main():
         p.unlink()
     for path, text in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8", newline="\n")
     print(f"Wrote {len(files)} files for {len(papers)} papers.")
 
 
