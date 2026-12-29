@@ -3,18 +3,18 @@ Shuran Du, Senyuan Ye, Zhiyong Peng, Chong Gao, Zhe Lv, Keshuai Liu, Can Ge, Yin
 
 ## Verdict
 
-At publication and today, the 95.9% accuracy on five silent vowels has no matched ranking against the 87.53% reported for 100 silent words [[1]](#ref-1), [[2]](#ref-2). Can a sensor on the throat distinguish vowels when the wearer makes the movements of speech silently? Du and colleagues show that it can, and display the decoded vowel as the wearer articulates [[1]](#ref-1). The contribution is a demonstration at a different sensing site. Whether the decoder works for a new wearer remains open.
+At publication and today, 95.9% on five silent vowels and 87.53% on 100 silent words leave the two systems unranked because the tasks differ [[1]](#ref-1), [[2]](#ref-2). Can a sensor on the throat distinguish vowels when the wearer makes the movements of speech silently? Du and colleagues show that it can, and display the decoded vowel as the wearer articulates [[1]](#ref-1). The contribution is a demonstration at a different sensing site. Whether the decoder works for a new wearer remains open.
 
 ## Against the field, component by component
 
 ### M12 What counts as a new example?
 
-**Usual approach:** Both studies ask a classifier to pick one label from a fixed list [[1]](#ref-1), [[2]](#ref-2). A random split can test whether the system recognizes another repetition of a familiar movement. A test on an unfamiliar throat asks a different question.
-**State of the art:** In 2022 Kim and colleagues placed four strain sensors around the mouth and used a 3D convolutional network to distinguish 100 words [[2]](#ref-2). Two people supplied 100 repetitions per word between them. The researchers randomly divided the datasets into five folds, with one person contributing 58 datasets and the other 42 [[2]](#ref-2). The 87.53% word score therefore measures performance under that partition [[2]](#ref-2).
+**Usual approach:** Both studies ask a classifier to pick one label from a fixed list [[1]](#ref-1), [[2]](#ref-2). The standard ratings here refer to the shared use of skin strain and closed-set accuracy. The search counts span other tasks and give no estimate of how common throat sensors are. A random split can test whether the system recognizes another repetition of a familiar movement. A test on an unfamiliar throat asks a different question.
+**State of the art:** In the earlier comparison study from 2022, Kim and colleagues placed four strain sensors around the mouth and used a 3D convolutional network to distinguish 100 words [[2]](#ref-2). Two people supplied 100 repetitions per word between them [[2]](#ref-2). The researchers randomly divided the datasets into five folds, with one person contributing 58 datasets and the other 42 [[2]](#ref-2). Accuracy ranged from 80.1% to 91.55% across the five folds and averaged 87.53% [[2]](#ref-2).
 
-Du and colleagues built a strain sensor with two spirals and spokes pointing in several directions [[1]](#ref-1). On the throat, the electrical resistance changes as the skin moves. The researchers converted the traces into spectrograms and used recurrent networks to follow changes over time [[1]](#ref-1). The five possible answers were A, E, I, O and U [[1]](#ref-1).
+Du and colleagues built a strain sensor with two spirals and spokes pointing in several directions [[1]](#ref-1). On the throat, the electrical resistance changes as the skin moves. Figure 6a shows spectrograms of the resistance traces. Figure 5a describes recurrent networks for voice signals [[1]](#ref-1). The diagram leaves unclear which processing steps the silent trials share. The five possible answers were A, E, I, O and U [[1]](#ref-1).
 
-Figure 6c gives the 95.9% silent vowel score. Figure 6d describes ten volunteers and the authors report accuracy above 90% for both normal and silent speech [[1]](#ref-1). Those panels answer how often the system picked the right vowel. They leave out the detail needed to interpret the result for a new wearer. Whose recordings did the model learn from before each prediction?
+Figure 6c gives the 95.9% silent vowel score [[1]](#ref-1). Figure 6d describes ten volunteers and the authors report accuracy above 90% for both normal and silent speech [[1]](#ref-1). Those panels answer how often the system picked the right vowel. They leave out the detail needed to interpret the result for a new wearer. Whose recordings did the model learn from before each prediction?
 
 ## The 13 components
 
@@ -22,17 +22,17 @@ Figure 6c gives the 95.9% silent vowel score. Figure 6d describes ten volunteers
 |---|---|---|---|---|
 | M01 Training-time action | Silent vowel trials | Silent words in Kim et al. | – | standard |
 | M02 Training-only supervision | Vowel labels | Word labels in Kim et al. | – | standard |
-| M03 Training and adaptation | Split unspecified | – | – | not reported |
+| M03 Training and adaptation | Split unclear in Fig. 6 | – | – | not reported |
 | M04 Use-time action | Mouth a vowel | Silent articulation in Kim et al. | – | standard |
 | M05 Sensors | Throat strain sensor | Four facial gauges in Kim et al. | – | standard |
-| M06 Processing and decoding | Spectrograms and recurrent processing | 3D convolution in Kim et al. | – | standard |
+| M06 Processing and decoding | Spectrograms, silent decoder unclear | 3D convolution in Kim et al. | – | standard |
 | M07 Lexicon and LM | Five vowels | Closed word list in Kim et al. | – | standard |
 | M08 Output | Vowel display | Word prediction in Kim et al. | – | standard |
 | M09 Confirmation | No confirmation task | – | – | not applicable |
 | M10 Correction | No correction task | – | – | not applicable |
 | M11 Reference construction | Vowel identity | Word identity in Kim et al. | – | standard |
 | M12 Evaluation | Silent vowel confusion matrix | Offline evaluation label (91) | Kim et al. random folds on 100 words | standard |
-| M13 Device and cost | Deployment cost unspecified | – | – | not reported |
+| M13 Device and cost | Cost unclear in demonstration | – | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -57,7 +57,7 @@ Figure 6e shows the predicted vowel on a screen during a simulation of speech im
 
 Inclusion rule: include classification of silent articulation from skin strain with explicit accuracy. Exclude voiced speech alone and sensing without decoding.
 
-The search covered 8,995 folders representing 7,388 unique studies. The evaluation slot was filled for 6,960 studies. A broad pattern match returned 298 unique candidates. Of 280 candidates with evaluation mode recorded, 91 carried an offline label. These counts describe search results across tasks. The full texts compared here are the throat sensor study [[1]](#ref-1) and the facial gauge study [[2]](#ref-2).
+The search covered 8,995 folders representing 7,388 unique studies. The evaluation slot was filled for 6,960 studies. A broad pattern match returned 298 unique candidates. Of 280 candidates with evaluation mode recorded, 91 carried an offline label. These counts describe search results across tasks. For the comparison I used the throat sensor study [[1]](#ref-1) and the facial gauge study [[2]](#ref-2).
 
 ## References
 

@@ -2856,6 +2856,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that report recognition or reconstruction results on the Silent Speech Challenge archive (single speaker, silent TIMIT training, 100 WSJ0 5k test sentences) or that test on the same 100 SSC sentences with a new recording. Boundary: exclude studies that only cite the SSC, surveys that restate its numbers (kept in the pattern match), and studies on other ultrasound corpora; count versions once.
 - Used in: [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../../reviews/denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/), [Updating the Silent Speech Challenge benchmark with deep learning](../../reviews/updating-the-silent-speech-challenge-benchmark-with-deep-learning/)
 
+## silent-strain-classification-evaluation
+
+- Table: [`silent-strain-classification-evaluation.csv`](silent-strain-classification-evaluation.csv) (6960 slot-filled, 298 pattern match, usual design in 91, 2 read in full)
+- Inclusion rule: Silent articulation classification from skin strain sensors with explicit accuracy evaluation; exclude voiced-only tasks and sensing without decoding. Pattern matches are candidates only.
+- Used in: [Spider Web‐Inspired Strain Sensor for Subtle Deformation Monitoring](../../reviews/spider-web-inspired-strain-sensor-for-subtle-deformation-monitoring/)
+
 ## spanish-avsr-benchmark-uncertainty-reporting
 
 - Table: [`spanish-avsr-benchmark-uncertainty-reporting.csv`](spanish-avsr-benchmark-uncertainty-reporting.csv) (0 confirmed, 0 candidates read, 0 unread)
