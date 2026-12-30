@@ -2139,6 +2139,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | 2022 |  |
 | A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
 
+## neural-semantic-decoding
+
+- Table: [`neural-semantic-decoding.csv`](neural-semantic-decoding.csv) (6960 slot-filled, 172 pattern match, usual design in 28, 2 read in full)
+- Inclusion rule: Broad ledger screen for neural semantic or language decoding and brain-to-text. Count distinct studies once. Includes heard speech and motor decoders as possible matches; these are not confirmed intended-meaning evaluations. Exclude surveys and non-decoding analyses on full-text review.
+- Used in: [A high-performance language neuroprosthesis using precentral gyrus activity](../../reviews/a-high-performance-language-neuroprosthesis-using-precentral-gyrus-activity/)
+
 ## neural-speech-channel-selection-validation
 
 - Table: [`neural-speech-channel-selection-validation.csv`](neural-speech-channel-selection-validation.csv) (6960 slot-filled, 37 pattern match, usual design in 5, 7 read in full)

@@ -3,16 +3,16 @@ Zachery M. Fogg, Nicholas S. Card, Jeremy D. Yeaton, Carrina Iacobacci, Tiffany 
 
 ## Verdict
 
-At release and today, the 87% meaning score for generated replies and the earlier 92% sentence correctness rating at home do not rank the two decoders because the speaker judged different things [[1]](#ref-1), [[2]](#ref-2). Can a decoder give someone different words for what they wanted to say? One speaker with ALS judged that 39 of 45 replies conveyed all or most of his meaning, with 62% of all replies conveying it fully [[1]](#ref-1). The advance is a live test in which the speaker could accept a paraphrase. He had intact language, so the study leaves open whether this approach helps someone with aphasia [[1]](#ref-1).
+The 87% meaning score has no established rank at release or today because the earlier 92% home rating measures sentence correctness [[1]](#ref-1), [[2]](#ref-2). Can a decoder give someone different words for what they wanted to say? One speaker with ALS judged that 39 of 45 replies conveyed all or most of his meaning, with 62% of all replies conveying it fully [[1]](#ref-1). The advance is a live test in which the speaker could accept a paraphrase. He had intact language, so the study leaves open whether this approach helps someone with aphasia [[1]](#ref-1).
 
 ## Against the field, component by component
 
 ### M12 Who decides whether the message survived?
 
-**Usual approach:** Card and colleagues converted brain activity into probabilities for speech sounds every 80 ms and used a language model to turn them into words [[2]](#ref-2). In the new experiment the same speaker judged meaning even when the wording changed [[1]](#ref-1). Consider a request to close a window. A reply asking someone to shut it could succeed under that rule.
-**State of the art:** The 2026 home study [concurrent] documented more than 3,800 hours with a system supporting speech and cursor control. In that concurrent study the participant rated 92% of sentences at least mostly correct [[2]](#ref-2). That experience makes the earlier system a useful comparison for independent use. The new score comes from responses to scenarios written by researchers [[1]](#ref-1).
+**Usual approach:** The home study asked the user to judge sentence correctness [[2]](#ref-2). Card and colleagues converted brain activity into probabilities for speech sounds every 80 ms and used a language model to turn them into words [[2]](#ref-2). In the new experiment the speaker judged meaning even when the wording changed [[1]](#ref-1). Consider a request to close a window. A reply asking someone to shut it could succeed under that rule.
+**State of the art:** The 2026 home study [concurrent] documented more than 3,800 hours with a system supporting speech and cursor control [[2]](#ref-2). The participant rated 92% of sentences at least mostly correct [[2]](#ref-2). The home study provides a comparison for independent use. Neither study establishes how common these rating methods are. The new score comes from responses to scenarios written by researchers [[1]](#ref-1).
 
-A second comparison helps isolate the change. Landau and colleagues reconstructed text from a representation of sentence meaning using magnetoencephalography in one listener [concurrent] [[3]](#ref-3). The listener heard the sentence. Fogg and colleagues let the participant choose his reply. They mapped activity from 256 electrodes in the left precentral gyrus to a numerical representation of the sentence, then generated text from it [[1]](#ref-1).
+The decoder comparisons also involve different tasks. Landau and colleagues reconstructed text from a representation of sentence meaning using magnetoencephalography in one listener [concurrent] [[3]](#ref-3). The listener heard the sentence. Fogg and colleagues let the participant choose his reply. They mapped activity from 256 electrodes in the left precentral gyrus to a numerical representation of the sentence, then generated text from it [[1]](#ref-1).
 
 What evidence puts meaning within reach of that encoder? The team withheld a test word along with words sharing its root or a similar sound sequence. Across 54 words, neural representations supported 76% accuracy on six categories against 19% by chance [[1]](#ref-1). The representations also distinguished words that sound alike, with an isolated repetition test covering ten pairs in 158 trials [[1]](#ref-1). These controls make a simple lookup of familiar sound sequences less plausible. A category still gives a reader far less information than a request.
 
@@ -25,18 +25,18 @@ What evidence puts meaning within reach of that encoder? The team withheld a tes
 | M03 Training and adaptation | Adaptation in live test unclear | – | – | not reported |
 | M04 Use-time action | Attempt a reply | Attempted speech in Card et al. | – | standard |
 | M05 Sensors | Precentral microelectrodes | Intracortical arrays in Card et al. | – | standard |
-| M06 Processing and decoding | Neural sentence embeddings | Sentence embeddings in Landau et al. | – | standard |
+| M06 Processing and decoding | Neural sentence embeddings | Sentence embeddings in Landau et al. | – | not reported |
 | M07 Lexicon and LM | Generative language decoding | Language model in Card et al. | – | standard |
 | M08 Output | Displayed text | Text in Card et al. | – | standard |
 | M09 Confirmation | Meaning rating | User feedback in Card et al. | – | not applicable |
 | M10 Correction | No editing test | – | – | not applicable |
 | M11 Reference construction | Participant judgment | User feedback in Card et al. | – | standard |
-| M12 Evaluation | Closed-loop scenarios | Executed evaluation label (28) | Independent use in Card et al. | standard |
+| M12 Evaluation | Closed-loop scenarios | Executed evaluation label (28) | Independent use in Card et al. | not reported |
 | M13 Device and cost | Deployment cost unclear | – | – | not reported |
 
 ## Where the claims outrun the evidence
 
-Figure 1B reports 88% retrieval among 122,074 candidate sentences from independent use [[1]](#ref-1). In retrieval the answer is on the list. In the live test the decoder has to compose a reply and the speaker judges it before seeing the speech decoder’s transcript [[1]](#ref-1).
+Figure 1B reports 88% retrieval by picking the closest sentence representation among 122,074 candidate sentences from independent use [[1]](#ref-1). In retrieval the answer is on the list. In the live test the decoder has to compose a reply and the speaker judges it before seeing the speech decoder’s transcript [[1]](#ref-1).
 
 The authors also report a mean BERTScore F1 of 0.76 against a permutation baseline of 0.25 for 33 trials where the participant rated the speech decoder correct [[1]](#ref-1). That selection gives the comparison a usable reference. It also leaves out the very cases where a second route to communication could be most valuable.
 
