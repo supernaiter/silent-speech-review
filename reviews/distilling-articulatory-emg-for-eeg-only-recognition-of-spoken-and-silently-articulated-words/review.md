@@ -3,18 +3,18 @@ Beichen Hu, Haonian Zhao, Jianhao Sun, Pengxiang Dong and Ran Wang · bioRxiv, 2
 
 ## Verdict
 
-At release and today, the 44.63% balanced accuracy on ten silently articulated Mandarin words has no matched ranking against 85.10% accuracy on four silent tones with two sensors [[1]](#ref-1), [[2]](#ref-2). Can muscle recordings improve an EEG word decoder even if the user leaves the muscle sensors off? Yes, in a development test that kept word labels fixed, adding a muscle signal teacher raised silent balanced accuracy from 33.11% to 38.95% [[1]](#ref-1). The practical gain is that the teacher can stay in the lab. New speakers still supplied labeled EEG, and the scalp recordings could themselves carry facial muscle activity [[1]](#ref-1).
+At release and today, the standing of 44.63% balanced accuracy on ten silently articulated Mandarin words remains unresolved because the comparison here reports 85.10% accuracy on four tones using both EEG and EMG [[1]](#ref-1), [[2]](#ref-2). Can muscle recordings improve an EEG word decoder even if the user leaves the muscle sensors off? Yes, in a development test that kept word labels fixed, adding a muscle signal teacher raised silent balanced accuracy from 33.11% to 38.95% [[1]](#ref-1). The practical gain is that the teacher can stay in the lab. New speakers still supplied labeled EEG, and the scalp recordings could themselves carry facial muscle activity [[1]](#ref-1).
 
 ## Against the field, component by component
 
 ### M05 When can the wearer take the muscle sensors off?
 
-**Usual approach:** Researchers who record both scalp electrical activity (EEG) and muscle activity (EMG) face two different choices. They can use EMG to check for contamination or feed both signals to the decoder. Both patterns appear in the search reported in the Appendix.
+**Usual approach:** Researchers who record both scalp electrical activity (EEG) and muscle activity (EMG) face two different choices. They can use EMG to check for contamination or feed both signals to the decoder. Both patterns appear in the Appendix. The comparisons below identify specific designs, with no claim to field leadership.
 **State of the art:** In 2025 Zhuang and colleagues combined EEG and EMG to identify four Mandarin tones [[2]](#ref-2). Their fusion system keeps both signals in the decision. A user who removes the EMG electrodes loses one of its inputs.
 
 Hu and colleagues pair each EEG recording with muscle activity from the same attempt. A fixed teacher turns that EMG into a pattern of numbers. The EEG student learns to reproduce the pattern, a training procedure called distillation. Calibration and prediction then use EEG alone [[1]](#ref-1).
 
-Table 2A asks whether the teacher adds anything that the word label could not supply. All students learned to reconstruct EEG. With word supervision, adding distillation raised overt balanced accuracy from 46.36% to 52.42% and silent accuracy from 33.11% to 38.95% [[1]](#ref-1). In the other direction, a student with distillation but no direct word supervision reached 39.27% on silent trials [[1]](#ref-1). The evidence for adding the teacher to labels is stronger than the case for adding labels to the teacher.
+Table 2A asks whether the teacher adds anything that the word label could not supply. All students learned to reconstruct EEG. With word supervision, adding distillation raised overt balanced accuracy from 46.36% to 52.42% and silent accuracy from 33.11% to 38.95% [[1]](#ref-1). For comparison, a student with distillation but no direct word supervision reached 39.27% on silent trials [[1]](#ref-1). On these means, adding the teacher helped the word-supervised student. Adding word labels to the distilled student gave no corresponding benefit on silent trials.
 
 ### M12 Which recordings were new?
 
@@ -26,22 +26,22 @@ Table 2A asks whether the teacher adds anything that the word label could not su
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt and silent articulation | Silent and audible trials in Zhuang et al. | – | standard |
-| M02 Training-only supervision | Paired EMG features | Tone labels in Zhuang et al. | – | standard |
-| M03 Training and adaptation | Labeled EEG calibration | Held-out speaker testing in Zhuang et al. | – | standard |
+| M02 Training-only supervision | Paired EMG features | Tone labels in Zhuang et al. | – | not reported |
+| M03 Training and adaptation | Labeled EEG calibration | Held-out speaker testing in Zhuang et al. | – | not reported |
 | M04 Use-time action | Speak or silently articulate | Silent articulation in Zhuang et al. | – | standard |
-| M05 Sensors | EEG at use | Artifact control matches (11) | EEG and EMG for tone recognition | standard |
-| M06 Processing and decoding | Teacher representation matching | Cross-attention fusion in Zhuang et al. | – | standard |
+| M05 Sensors | EEG at use | Artifact control matches (11) | EEG and EMG for tone recognition | not reported |
+| M06 Processing and decoding | Teacher representation matching | Cross-attention fusion in Zhuang et al. | – | not reported |
 | M07 Lexicon and LM | Ten Mandarin words | Four tones in Zhuang et al. | – | standard |
 | M08 Output | Word classification | Tone classification in Zhuang et al. | – | standard |
 | M09 Confirmation | No confirmation task | – | – | not applicable |
 | M10 Correction | No editing task | – | – | not applicable |
 | M11 Reference construction | Word identity | Tone identity in Zhuang et al. | – | standard |
-| M12 Evaluation | Within-speaker trials | Executed evaluation label (8) | Held-out speaker tone test | standard |
+| M12 Evaluation | Within-speaker trials | Leave one speaker out in Zhuang et al. | Held-out speaker tone test | not reported |
 | M13 Device and cost | Deployment cost unspecified | – | – | not reported |
 
 ## Where the claims outrun the evidence
 
-Section 3.1 allows trials from one session to cross the split [[1]](#ref-1). A person putting the cap back on tomorrow could produce a different signal. The authors also found that one speaker’s audio patterns often matched the next retained label. Whether a training window included a held-out utterance remains unresolved [[1]](#ref-1).
+Section 3.1 allows trials from one session to cross the split [[1]](#ref-1). A person putting the cap back on tomorrow could produce a different signal. The authors describe low audio contrast for one speaker and a possible timing offset for another whose audio often matched the next retained label [[1]](#ref-1). Whether a training window included a held-out utterance remains unresolved [[1]](#ref-1).
 
 Even perfect alignment would leave another question. Facial activity can reach the scalp electrodes during deliberate articulation [[1]](#ref-1). A decoder could learn that signal and still satisfy the EEG-only equipment requirement. The result says little about imagining a word without moving the mouth.
 
@@ -68,7 +68,7 @@ The search scanned 8,995 folders representing 7,388 unique studies. The sensor s
 
 Inclusion rule: screen EEG speech alignment and session evaluation studies. Distinguish new trials from new people.
 
-Across the same 8,995 folders and 7,388 unique studies, the evaluation slot was filled for 6,960 studies. A broad pattern match returned 27 unique candidates. Eight carried an executed evaluation label. That count gives no estimate of session independence. The two protocols compared here come from the word study [[1]](#ref-1) and the tone study [[2]](#ref-2).
+Across the same 8,995 folders and 7,388 unique studies, the evaluation slot was filled for 6,960 studies. A broad pattern match returned 27 unique candidates. Of these, 8 carried an executed evaluation label. That count gives no estimate of session independence. The two protocols compared here come from the word study [[1]](#ref-1) and the tone study [[2]](#ref-2).
 
 ## References
 

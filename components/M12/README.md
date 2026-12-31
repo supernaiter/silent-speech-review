@@ -3382,7 +3382,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`within-session-evaluation.csv`](within-session-evaluation.csv) (6960 slot-filled, 27 pattern match, usual design in 8, 3 read in full)
 - Inclusion rule: Broad ledger matches for EEG speech alignment or session evaluation. Match counts are discovery candidates, not full-text confirmed prevalence.
-- Used in: [Recovering Intention from Distorted Speech in Patients Using EEG](../../reviews/recovering-intention-from-distorted-speech-in-patients-using-eeg/)
+- Used in: [Distilling articulatory EMG for EEG-only recognition of spoken and silently articulated words](../../reviews/distilling-articulatory-emg-for-eeg-only-recognition-of-spoken-and-silently-articulated-words/), [Recovering Intention from Distorted Speech in Patients Using EEG](../../reviews/recovering-intention-from-distorted-speech-in-patients-using-eeg/)
 
 ## word-lipreading-baseline-and-run-spread
 
