@@ -3,20 +3,20 @@ Byung-Kwan Ko and Jun-Young Kim · arXiv, 2026 · [arXiv](https://arxiv.org/abs/
 
 ## Verdict
 
-At release and today, the strongest matched comparison is inside the paper. On a held-out day, balanced accuracy rose from 62.01% to 71.78% for spoken words and from 53.14% to 61.08% for whispers against the stronger raw EEG baseline [[1]](#ref-1). The decoder could distinguish abstract from concrete words without recalibration on the test day [[1]](#ref-1). The gain belongs to the combination of a new input representation and a new encoder. Both baselines used the same strategy for suppressing session differences [[1]](#ref-1). The result leaves open whether a person could use the system without moving their mouth.
+The comparisons examined here leave the external ranking unresolved at release and today. On a held-out day, balanced accuracy rose from 62.01% to 71.78% for spoken words and from 53.14% to 61.08% for whispers against the stronger raw EEG baseline [[1]](#ref-1). The decoder could distinguish abstract from concrete words without recalibration on the test day [[1]](#ref-1). The gain belongs to the combination of a new input representation and a new encoder. Both baselines used the same strategy for suppressing session differences [[1]](#ref-1). The result leaves open whether a person could use the system without moving their mouth.
 
 ## Against the field, component by component
 
 ### M12 What does a different recording day test?
 
-**Usual approach:** Simanova and colleagues asked which category a person was perceiving when presented with pictures, spoken words or written words. They divided each person’s data into five random folds [[2]](#ref-2). Such a split tests another sample from the recording pool. It gives little guidance on whether an electrode cap can come off overnight and go back on the next day.
-**State of the art:** In 2023 Lee and colleagues tested voice reconstruction from imagined speech with a five-fold split. Their imagined EEG row reports a character error rate of 68.26% [[3]](#ref-3). Reconstructing the sounds of a word and assigning it to a category have different success criteria. Neither earlier protocol supplies a matched score for this test.
+**Usual approach:** One example of a random trial split comes from perception. Simanova and colleagues asked which category a person was perceiving when presented with pictures, spoken words or written words. They divided each person’s data into five random folds [[2]](#ref-2). Such a split tests another sample from the recording pool. It gives little guidance on whether an electrode cap can come off overnight and go back on the next day.
+**State of the art:** For comparison across speech modes, in 2023 Lee and colleagues tested voice reconstruction from imagined speech with a five-fold split. Their imagined EEG row reports a character error rate of 68.26% [[3]](#ref-3). Reconstructing the sounds of a word and assigning it to a category have different success criteria. Neither earlier protocol supplies a matched score for this test. In the component table, “not reported” in the verdict column means the comparative standing is unknown. The study design appears in the paper column.
 
 Ko and Kim used recordings from ten people across three days. Sessions 1 and 3 supplied the training data and session 2 supplied the test trials [[1]](#ref-1). This is a test on an unseen day between two known days. A device trained today for use next month would also have to cope with changes beyond the training period.
 
 Consider the difference between “peach” and “mango.” Both earn the same answer, concrete. “Sad” belongs to the abstract class. The task compresses 20 words from five categories into two classes [[1]](#ref-1). A correct prediction can tell a listener which side of that divide a word falls on while leaving the word itself unknown.
 
-The proposed decoder tracks how power at different frequencies changes over time. During training, an opposing objective makes it harder to tell which session produced the features [[1]](#ref-1). Table III provides the useful control. With the same adversarial strategy, the two raw EEG models scored 50.51% and 53.14% for whispers against a 50% chance level [[1]](#ref-1). The proposed combination reached 61.08% [[1]](#ref-1).
+The proposed decoder tracks how power at different frequencies changes over time. During training, an opposing objective aims to make it harder to tell which session produced the features [[1]](#ref-1). Table III provides the useful control. With the same adversarial strategy, the two raw EEG models scored 50.51% and 53.14% for whispers against a 50% chance level [[1]](#ref-1). The proposed combination reached 61.08% [[1]](#ref-1).
 
 ## The 13 components
 
@@ -40,7 +40,7 @@ The proposed decoder tracks how power at different frequencies changes over time
 
 Section III.B changes the encoder along with the input representation [[1]](#ref-1). A comparison holding one fixed would tell us how much the other contributes. The spectral illustration in Section III.C draws on correctly classified trials from two people [[1]](#ref-1). Selecting successes leaves us unable to see whether a similar pattern occurs on mistakes.
 
-The authors excluded ten muscle recording channels from the classifier [[1]](#ref-1). Muscle activity could still reach the scalp electrodes [[1]](#ref-1). Whispering gives that activity a way to predict the label, especially if the same words recur across sessions.
+The authors excluded ten muscle recording channels from the classifier [[1]](#ref-1). The authors caution that muscle activity could still reach the scalp electrodes [[1]](#ref-1). One hypothesis is that the movement of whispering helps predict the label, especially if the same words recur across sessions.
 
 ## What the field needs next
 
