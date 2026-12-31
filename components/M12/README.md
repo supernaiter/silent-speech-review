@@ -2143,7 +2143,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`neural-semantic-decoding.csv`](neural-semantic-decoding.csv) (6960 slot-filled, 172 pattern match, usual design in 28, 2 read in full)
 - Inclusion rule: Broad ledger screen for neural semantic or language decoding and brain-to-text. Count distinct studies once. Includes heard speech and motor decoders as possible matches; these are not confirmed intended-meaning evaluations. Exclude surveys and non-decoding analyses on full-text review.
-- Used in: [A high-performance language neuroprosthesis using precentral gyrus activity](../../reviews/a-high-performance-language-neuroprosthesis-using-precentral-gyrus-activity/), [Spatio-Spectral Domain-Adversarial Learning for Cross-Session Semantic EEG Decoding](../../reviews/spatio-spectral-domain-adversarial-learning-for-cross-session-semantic-eeg-decoding/)
+- Used in: [A high-performance language neuroprosthesis using precentral gyrus activity](../../reviews/a-high-performance-language-neuroprosthesis-using-precentral-gyrus-activity/), [Neuro-Composer: Bridging Intention and Articulation via Dual-Stream Predictive Coding and Metacognitive Feedback](../../reviews/neuro-composer-bridging-intention-and-articulation-via-dual-stream-predictive-coding-and-metacognitive-feedback/), [Spatio-Spectral Domain-Adversarial Learning for Cross-Session Semantic EEG Decoding](../../reviews/spatio-spectral-domain-adversarial-learning-for-cross-session-semantic-eeg-decoding/)
 
 ## neural-speech-channel-selection-validation
 
