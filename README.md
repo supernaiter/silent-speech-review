@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **942 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-31.
+Reviews of **943 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-31.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (33) · [Surface EMG](#surface-emg) (62) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (361) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (399) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (38) · [Other sensors](#other-sensors) (32)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (33) · [Surface EMG](#surface-emg) (62) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (362) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (399) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (38) · [Other sensors](#other-sensors) (32)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 920; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 921; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -147,7 +147,7 @@ Newest 15 of 62. **[All 62 papers](sections/emg.md)**
 
 ## Brain signals (EEG, MEG, intracortical)
 
-Newest 15 of 361. **[All 361 papers](sections/brain.md)**
+Newest 15 of 362. **[All 362 papers](sections/brain.md)**
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
