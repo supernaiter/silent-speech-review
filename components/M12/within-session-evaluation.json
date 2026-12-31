@@ -433,13 +433,74 @@
    "role": "prior",
    "loc": "§4.1 p.4",
    "quote": "leave-one-out cross-validation scheme"
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "3.1",
+   "quote": "We formed five folds stratified by speaker, condition and word."
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "Table 1",
+   "quote": "EMG distillation (ours) 59.05 ± 13.80 44.63 ± 14.28"
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "5.1",
+   "quote": "Adding the EMG teacher raised BA by 6.06 pp for overt speech"
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "3.1",
+   "quote": "Trials from a session could enter different sets."
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "3.1",
+   "quote": "Whether any training window contained a held-out utterance remains unresolved."
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "7",
+   "quote": "EEG-Conformer had the highest mean at the full calibration budget"
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "Table 4",
+   "quote": "All labels +9.40 [5.64, 13.53] +11.06 [4.97, 18.38] +8.73 [5.02, 13.08] +1.95 [−2.47, 6.28]"
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "7",
+   "quote": "which can include facial muscle activity during deliberate articulation"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "role": "prior",
+   "loc": "Generalization Across Subjects",
+   "quote": "We withheld data from a single subject as the"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "role": "prior",
+   "loc": "Table 4 discussion",
+   "quote": "from 88.08% to 85.10%"
   }
  ],
  "state_of_the_art": {
   "pid": "doi-10.3390-life14111501",
   "confirmed_in_text": true,
   "comparison": "Closest inspected scalp EEG word classifier; its imagined speech and subject-dependent split do not establish articulation-condition robustness. DAIS is a contextual state classifier.",
-  "value": "Closest inspected scalp EEG word classifier; its imagined speech and subject-dependent split do not establish articulation-condition robustness. DAIS is a contextual state classifier."
+  "value": "Closest inspected scalp EEG word classifier; its imagined speech and subject-dependent split do not establish articulation-condition robustness. DAIS is a contextual state classifier.",
+  "year": 2025
  },
  "tally": {
   "slot_filled_unique": 6960,
@@ -455,17 +516,34 @@
    "pid": "doi-10.3390-life14111501",
    "confirmed_in_text": true,
    "comparison": "Closest inspected scalp EEG word classifier; its imagined speech and subject-dependent split do not establish articulation-condition robustness. DAIS is a contextual state classifier.",
-   "value": "Closest inspected scalp EEG word classifier; its imagined speech and subject-dependent split do not establish articulation-condition robustness. DAIS is a contextual state classifier."
+   "value": "Closest inspected scalp EEG word classifier; its imagined speech and subject-dependent split do not establish articulation-condition robustness. DAIS is a contextual state classifier.",
+   "year": 2025
   },
   "read": 3,
   "read_prior": [
-   "doi-10.1109-icassp49357.2023.10096145"
+   "doi-10.1109-icassp49357.2023.10096145",
+   "arxiv-2511.10935"
   ],
   "unread": 30,
   "confirmed_unique": 0,
   "known_item_recall": null
  },
  "used_by": [
+  "distilling-articulatory-emg-for-eeg-only-recognition-of-spoken-and-silently-articulated-words",
   "recovering-intention-from-distorted-speech-in-patients-using-eeg"
- ]
+ ],
+ "reuse": {
+  "source": "components/M12/within-session-evaluation.json",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "note": "Published aggregate at pinned revision; no new population inferred."
+ },
+ "comparison_distilling-articulatory-emg-for-eeg-only-recognition-of-spoken-and-silently-articulated-words": {
+  "question": "Does paired articulatory EMG improve EEG-only word recognition beyond direct word supervision?",
+  "prior": "CAT-Net fuses EEG and EMG for four-tone classification and tests held-out subjects. Its inference inputs and labels differ.",
+  "boundary": "Fusion requires both modalities. The target uses paired EMG during pretraining, then EEG-only calibration and inference.",
+  "advance": "A matched 2×2 experiment adds EMG distillation with word supervision fixed. It does not establish priority over all prior privileged-sensor methods.",
+  "evidence": "Table 2A: 46.36 to 52.42% overt and 33.11 to 38.95% silent in internal evaluation. Table 1 within-speaker 59.05 and 44.63% BA.",
+  "limits": "Session overlap, possible audio alignment offset and muscle contamination. New speakers need labeled EEG. Table 4 Spanish fine-tuning gain CI includes zero.",
+  "next_test": "Hold out days and speakers, verify acoustic alignment, compare matched EEG-only supervision and shuffled EMG pairs, and measure facial contamination."
+ }
 }

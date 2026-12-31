@@ -700,6 +700,24 @@
    "role": "target",
    "loc": "Sec. II-B",
    "quote": "For EEG data, a band-pass filter between 0.5–200 Hz was applied, while for EMG data, a high-pass filter with a cutoff of 2 Hz was used."
+  },
+  {
+   "pid": "doi-10.64898-2026.12.21.775780",
+   "role": "target",
+   "loc": "Abstract",
+   "quote": "Calibration and inference used only EEG."
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "fuses EEG and EMG signals to classify four Mandarin tones"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "role": "prior",
+   "loc": "Table 4 discussion",
+   "quote": "from 88.08% to 85.10%"
   }
  ],
  "known_item_recall": {
@@ -716,9 +734,11 @@
   "metric": "ASR CER of EEG+sEMG silent-speech synthesis, 8 speakers, held-out repeats of training sentences (EEG only 38.85%, sEMG only 10.52%)",
   "value": 7.22,
   "unit": "%",
-  "timing": "prior"
+  "timing": "prior",
+  "confirmed_in_text": true
  },
  "used_by": [
+  "distilling-articulatory-emg-for-eeg-only-recognition-of-spoken-and-silently-articulated-words",
   "reconstructing-unseen-sentences-from-speech-related-biosignals-for-open-vocabulary-neural-commun",
   "sentence-level-silent-speech-recognition-using-a-wearable-emg-eeg-sensor-system-with-ai-driven-sensor-fusion-and-language-model"
  ],
@@ -836,5 +856,43 @@
   ],
   "found": 3,
   "recall": 1.0
+ },
+ "reuse": {
+  "source": "components/M05/eeg-emg-fusion-speech-decoding.json",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "note": "Published aggregate at pinned revision; no new population inferred."
+ },
+ "tally": {
+  "slot_filled_unique": 7329,
+  "string_match_unique": 30,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "EMG recorded with EEG as an artifact or contamination source (11) rather than fused for decoding (10)",
+   "n": 11,
+   "tier": "pattern match",
+   "population_unique": 30
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2511.10935",
+   "confirmed_in_text": true,
+   "year": 2025,
+   "value": "85.10% silent four-tone accuracy with fusion and a held-out subject. Different inputs and labels."
+  },
+  "read": 2,
+  "read_prior": [
+   "arxiv-2511.10935"
+  ],
+  "unread": 0,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ },
+ "comparison_distilling-articulatory-emg-for-eeg-only-recognition-of-spoken-and-silently-articulated-words": {
+  "question": "Does paired articulatory EMG improve EEG-only word recognition beyond direct word supervision?",
+  "prior": "CAT-Net fuses EEG and EMG for four-tone classification and tests held-out subjects. Its inference inputs and labels differ.",
+  "boundary": "Fusion requires both modalities. The target uses paired EMG during pretraining, then EEG-only calibration and inference.",
+  "advance": "A matched 2×2 experiment adds EMG distillation with word supervision fixed. It does not establish priority over all prior privileged-sensor methods.",
+  "evidence": "Table 2A: 46.36 to 52.42% overt and 33.11 to 38.95% silent in internal evaluation. Table 1 within-speaker 59.05 and 44.63% BA.",
+  "limits": "Session overlap, possible audio alignment offset and muscle contamination. New speakers need labeled EEG. Table 4 Spanish fine-tuning gain CI includes zero.",
+  "next_test": "Hold out days and speakers, verify acoustic alignment, compare matched EEG-only supervision and shuffled EMG pairs, and measure facial contamination."
  }
 }

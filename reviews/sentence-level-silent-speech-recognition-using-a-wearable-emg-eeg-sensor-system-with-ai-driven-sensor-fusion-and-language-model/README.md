@@ -134,7 +134,7 @@ Data behind this review. Full texts of the papers are not included.
 - [`process/draft.md`](process/draft.md): the review as first written, before the independent evaluation
 - [`process/claims-draft.md`](process/claims-draft.md): claim table of the draft: every claim mapped to a note or a count
 - [`process/claims.md`](process/claims.md): claim table of the published review
-- [`components/M05/eeg-emg-fusion-speech-decoding.csv`](../../components/M05/eeg-emg-fusion-speech-decoding.csv): M05 topic "eeg-emg-fusion-speech-decoding", every candidate paper with its decision (0 confirmed, 0 candidates read, 0 unread)
+- [`components/M05/eeg-emg-fusion-speech-decoding.csv`](../../components/M05/eeg-emg-fusion-speech-decoding.csv): M05 topic "eeg-emg-fusion-speech-decoding", every candidate paper with its decision (7329 slot-filled, 30 pattern match, usual design in 11, 2 read in full)
 - [`components/M06/silent-emg-eeg-sentence-decoding-word-boundaries.csv`](../../components/M06/silent-emg-eeg-sentence-decoding-word-boundaries.csv): M06 topic "silent-emg-eeg-sentence-decoding-word-boundaries", every candidate paper with its decision (0 confirmed, 0 candidates read, 0 unread)
 - [`components/M07/emg-recognition-grammar-and-language-model.csv`](../../components/M07/emg-recognition-grammar-and-language-model.csv): M07 topic "emg-recognition-grammar-and-language-model", every candidate paper with its decision (119 slot-filled, 64 pattern match, usual design in 21, 2 read in full)
 

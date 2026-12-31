@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **940 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-30.
+Reviews of **941 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-31.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (33) · [Surface EMG](#surface-emg) (61) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (360) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (399) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (38) · [Other sensors](#other-sensors) (32)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (33) · [Surface EMG](#surface-emg) (62) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (360) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (399) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (38) · [Other sensors](#other-sensors) (32)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 918; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 919; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -125,7 +125,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 
 ## Surface EMG
 
-Newest 15 of 61. **[All 61 papers](sections/emg.md)**
+Newest 15 of 62. **[All 62 papers](sections/emg.md)**
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -138,12 +138,12 @@ Newest 15 of 61. **[All 61 papers](sections/emg.md)**
 | 2026 | [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](reviews/cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) | Speech synthesis from sEMG and video | Spanish sentences; about 30 phoneme classes | Not stated | Not stated | Offline | Not reported |
 | 2026 | [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](reviews/cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) | Speech synthesis from EMG | Open-vocabulary EMG corpus; size not specified | Speaker-dependent | Not stated | Offline | 41.26% WER vs 42.20% baseline; 32.03M parameters |
 | 2026 | [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](reviews/darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) | Offline classification of fifteen Moroccan Darija words, imagined and articulated | Fifteen care-giving words (15 classes) | One native speaker (team member); per-participant decoders | Eight sessions on separate days; leave-one-session-out benchmark | Offline | Articulated 30.5% balanced accuracy across sessions (chance 6.67%); imagined 7.62% under nested selection (p = 0.056), below the 8.13% detectability bound |
+| 2026 | [Distilling articulatory EMG for EEG-only recognition of spoken and silently articulated words](reviews/distilling-articulatory-emg-for-eeg-only-recognition-of-spoken-and-silently-articulated-words/) | EEG-only isolated word classification after EMG distillation | Ten Mandarin words | 30 speakers | Five within-speaker folds | Overt and silent articulation | 44.63% silent and 59.05% overt balanced accuracy within speakers |
 | 2026 | [EMG-to-Speech with Fewer Channels](reviews/emg-to-speech-with-fewer-channels/) | Speech synthesis from EMG | Open vocabulary; size not reported | Speaker-dependent | Not stated | Offline | 47.2% WER, best 4-channel subset (full-channel ~35%) |
 | 2026 | [GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition](reviews/gets-guiding-emg-to-speech-synthesis-via-silent-speech-recognition/) | Speech synthesis from silent facial EMG (EMG-to-speech), open vocabulary | Open vocabulary (Gaddy and Klein book sentences) | One speaker (Gaddy and Klein corpus) | Multiple sessions of one speaker; benchmark split | Silent articulation at test; vocalized EMG with audio for training | 11.89% WER (Whisper-medium) and 21.32% (DeepSpeech) on the silent EMG test set; 32.78% with text guidance off |
 | 2026 | [Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding](reviews/multi-subject-pretraining-enables-short-calibration-personalization-for-closed-corpus-surface-emg-speech-decoding/) | Closed-corpus sEMG-to-text decoding | 50 closed TIMIT-based sentences | Both | Not stated | Offline | 21.7% CER / 31.9% WER, pretrain + fine-tune, closed 50 sentences; 78.6% CER on unseen sentences |
 | 2026 | [MyoCodec: A Streaming Neural Codec for Electromyography](reviews/myocodec-a-streaming-neural-codec-for-electromyography/) | EMG codec evaluated on typing, hand pose, speech synthesis from vocalized EMG and speech-to-EMG | Open vocabulary (Gaddy corpus) | One speaker for speech | Not stated | Vocalized | 21.12% WER (Whisper large-v3), causal, 100 ms lookahead |
 | 2026 | [Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework](reviews/semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework/) |  |  | Not stated | Not stated | Not stated |  |
-| 2026 | [SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition](reviews/silentwear-an-ultra-low-power-wearable-system-for-emg-based-silent-speech-recognition/) | Closed-set command recognition | 8 commands plus rest | Speaker-dependent | Cross-day | Offline | 59.3% silent balanced accuracy on held-out days (77.5% pooled-day), 9 classes; 2.47 ms inference |
 
 ## Brain signals (EEG, MEG, intracortical)
 
